@@ -31,8 +31,10 @@ import { Toaster, toast } from "./components/Toast"
 import { formatDayMonth, formatTime, hoursUntil, relativeDay } from "./lib/format"
 import { BugReportModal } from "./components/BugReportModal"
 import { ScrollToHash } from "./components/ScrollToHash"
+import { useRouteMeta } from "./lib/pageMeta"
 
 function Layout() {
+  useRouteMeta()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [bookingOpen, setBookingOpen] = useState(false)
   const { user, logout, refreshUser } = useAuth()

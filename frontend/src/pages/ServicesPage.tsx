@@ -1,243 +1,311 @@
-import { t } from "@/lib/i18n"
-import { useEffect, useState } from "react"
-import { useOutletContext } from "react-router"
-import heroPhoto from "@/imports/image-1.png"
-import detailPhoto from "@/imports/image-1.png"
-import { catalogApi, SERVICE_TAGS, type ServiceTag } from "@/api/api"
+
+import { useMemo } from "react"
+import { NavLink } from "react-router"
+import { ArrowUpRight, Download, Sparkles } from "lucide-react"
+
+import { catalogApi, type Service } from "@/api/api"
 import { useApi } from "@/api/useApi"
-import { useCompare } from "@/lib/compare"
-import { formatDuration } from "@/lib/format"
-import { useHighlight } from "@/lib/highlight"
-import { PriceTag } from "../components/PriceTag"
-import { ErrorMessage } from "../components/ErrorMessage"
-import { ImageWithFallback } from "../components/ImageWithFallback"
-import { Check, Clock, Download, Scale } from "lucide-react"
-import { ShareButtons } from "../components/ShareButtons"
-import { SuggestServiceForm } from "../components/SuggestServiceForm"
-import { ColoringCalculator } from "../components/ColoringCalculator"
+import { t } from "@/lib/i18n"
 
-import { TagChips, tagName } from "../components/TagChips"
-import { toast } from "../components/Toast"
-import { Breadcrumbs, type Crumb } from "../components/Breadcrumbs"
+import hairImage from "@/imports/Rostova.png"
+import nailsImage from "@/imports/kravchova.png"
+import skinImage from "@/imports/lin.png"
+import massageImage from "@/imports/tarasov.png"
+import interiorImage from "@/imports/image.png"
 
-const CATEGORIES = ["Все", "Волосы", "Ногти", "Кожа", "Массаж"]
+import { Breadcrumbs } from "@/components/Breadcrumbs"
+import { ErrorMessage } from "@/components/ErrorMessage"
+import { ImageWithFallback } from "@/components/ImageWithFallback"
+import { SuggestServiceForm } from "@/components/SuggestServiceForm"
+
+type CategoryInfo = {
+  name: string
+  slug: string
+  description: string
+  image: string
+}
+
+const CATEGORY_PRESETS: Array<CategoryInfo & { keys: string[] }> = [
+  {
+    name: "Волосы",
+    slug: "hair",
+    description:
+      "Стрижки, укладки и окрашивания для образа, в котором вы чувствуете себя собой.",
+    image: hairImage,
+    keys: ["волос", "парикмах", "стриж", "окраш", "уклад"],
+  },
+  {
+    name: "Ногти",
+    slug: "nails",
+    description:
+      "Маникюр и педикюр, аккуратный уход и эстетика до кончиков пальцев.",
+    image: nailsImage,
+    keys: ["ногт", "маник", "педик"],
+  },
+  {
+    name: "Кожа и уход",
+    slug: "skin-care",
+    description:
+      "Уходовые процедуры для свежести, комфорта и естественного сияния кожи.",
+    image: skinImage,
+    keys: ["кож", "лиц", "космет", "чистк", "пилинг", "бров", "ресниц"],
+  },
+  {
+    name: "Массаж",
+    slug: "massage",
+    description:
+      "Расслабляющие и уходовые процедуры, чтобы переключиться и восстановить силы.",
+    image: massageImage,
+    keys: ["массаж", "спа", "spa", "тело"],
+  },
+]
+
+function normalizeCategory(value: string) {
+  return value.trim().toLowerCase().replace(/ё/g, "е")
+}
+
+function getCategoryInfo(category: string): CategoryInfo {
+  const normalized = normalizeCategory(category)
+
+  const preset = CATEGORY_PRESETS.find(
+    (item) =>
+      item.keys.some((key) => normalized.includes(key)) ||
+      normalizeCategory(item.name) === normalized,
+  )
+
+  if (preset) return preset
+
+  const slug = normalized
+    .replace(/[^a-zа-я0-9]+/gi, "-")
+    .replace(/^-|-$/g, "")
+
+  return {
+    name: category.trim(),
+    slug: slug || "other",
+    description: `Профессиональные процедуры категории «${category}» в Allure Beauty Salon.`,
+    image: interiorImage,
+  }
+}
 
 export function ServicesPage() {
-  const [activeCategory, setActiveCategory] = useState("Все")
-  const [activeTag, setActiveTag] = useState<ServiceTag | null>(null) // один тег за раз, вместе с категорией
-  const compare = useCompare()
-  const { openBooking } = useOutletContext<{ openBooking: () => void }>()
-
   const { data, loading, error, reload } = useApi(catalogApi.services)
 
-  const services = (data ?? []).map((s) => ({
-    id: s.id,
-    category: s.category,
-    name: t(s.name),
-    desc: t(s.description),
-    time: formatDuration(s.duration_minutes),
-    price: s.price,
-    priceToday: s.price_today,
-    discount: s.discount_percent,
-    image: s.image, // <-- картинка из API
-    tags: s.tags,
-  }))
+  const services = data ?? []
 
-  const filteredServices = services.filter(
-    (s) => (activeCategory === "Все" || s.category === activeCategory) && (!activeTag || s.tags.includes(activeTag)),
-  )
-  // в ряду фильтра — только теги, которые есть у услуг, в порядке общего списка
-  const usedTags = (Object.keys(SERVICE_TAGS) as ServiceTag[]).filter((tag) => services.some((s) => s.tags.includes(tag)))
-  const pickTag = (tag: ServiceTag) => setActiveTag(activeTag === tag ? null : tag)
+  const categories = useMemo(() => {
+    const categoryMap = new Map<
+      string,
+      {
+        info: CategoryInfo
+        services: Service[]
+      }
+    >()
 
-  // переход из поиска: если карточку скрывают фильтры — сначала показываем все услуги
-  const { target, active } = useHighlight("service", (id) => filteredServices.some((s) => s.id === id))
-  useEffect(() => {
-    if (target && !filteredServices.some((s) => s.id === target)) {
-      setActiveCategory("Все")
-      setActiveTag(null)
-    }
-  }, [target, data])
+    services.forEach((service) => {
+      const rawCategory = service.category?.trim()
 
-  // крошки: Главная › Услуги › категория › тег; «Услуги» сбрасывает фильтры, категория — только тег
-  const crumbs: Crumb[] = [
-    { label: t("Главная"), to: "/" },
-    { label: t("Услуги"), to: "/services", onClick: () => (setActiveCategory("Все"), setActiveTag(null)) },
-  ]
-  if (activeCategory !== "Все") crumbs.push({ label: t(activeCategory), to: "/services", onClick: () => setActiveTag(null) })
-  if (activeTag) crumbs.push({ label: tagName(activeTag) })
+      if (!rawCategory) return
 
-  const toggleCompare = (id: number) => {
-    if (!compare.toggle(id)) toast(t("Сравнить можно не больше 4 услуг. Уберите одну из сравнения."))
-  }
+      const info = getCategoryInfo(rawCategory)
+      const existing = categoryMap.get(info.slug)
+
+      if (existing) {
+        existing.services.push(service)
+      } else {
+        categoryMap.set(info.slug, {
+          info,
+          services: [service],
+        })
+      }
+    })
+
+    return Array.from(categoryMap.values()).map(
+      ({ info, services: categoryServices }) => ({
+        ...info,
+        count: categoryServices.length,
+        image:
+          categoryServices.find((service) => service.image)?.image ||
+          info.image,
+      }),
+    )
+  }, [services])
 
   return (
-    <div className="flex-1 bg-pearl pb-24">
-      {/* Header */}
-      <div className="bg-rose-50 border-b border-rose-100 py-16 px-6 text-center">
-        <Breadcrumbs items={crumbs} />
-        <h1 className="text-4xl md:text-5xl font-serif text-foreground mb-4">
-          {t("Наши услуги")}
-        </h1>
-
-        <p className="text-muted-foreground max-w-2xl mx-auto">
-          {t("Загляните в меню роскошных процедур, созданных, чтобы поднять вашу красоту и заботу о себе на новый уровень.")}
-        </p>
-
-        <a
-          href="/price-list.pdf"
-          download="Allure-price-list.pdf"
-          className="inline-flex items-center gap-2 mt-6 border-2 border-gold text-gold hover:bg-gold hover:text-white px-6 py-2.5 rounded-full text-sm font-medium transition-colors"
-        >
-          <Download className="size-4" />
-          {t("Скачать прайс-лист")}
-        </a>
-      </div>
-
-      <div className="max-w-5xl mx-auto px-6 pt-12">
-        {/* Filters */}
-        <div className="flex flex-wrap justify-center gap-3 mb-16">
-          {CATEGORIES.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setActiveCategory(cat)}
-              className={`px-6 py-2 rounded-full text-sm font-medium transition-all duration-300 border ${
-                activeCategory === cat
-                  ? "bg-gold text-white border-gold shadow-md"
-                  : "bg-white text-muted-foreground border-rose-200 hover:border-gold/50 hover:text-gold"
-              }`}
-            >
-              {t(cat)}
-            </button>
-          ))}
+    <main className="allure-services-page flex-1 min-h-screen bg-[#171619] pb-24 text-[#f3f0eb]">
+      {/* Intro */}
+      <section className="relative isolate overflow-hidden border-b border-white/[0.06]">
+        <div className="pointer-events-none absolute inset-0 -z-10">
+          <div className="absolute -top-48 left-1/2 h-[440px] w-[700px] -translate-x-1/2 rounded-full bg-[#c6a66b]/[0.07] blur-[130px]" />
+          <div className="absolute -right-32 top-20 h-72 w-72 rounded-full bg-[#d99aae]/[0.035] blur-[110px]" />
         </div>
 
-        {usedTags.length > 0 && (
-          <div className="flex flex-wrap justify-center items-center gap-2 -mt-10 mb-16">
-            <span className="text-sm text-muted-foreground mr-1">{t("Теги:")}</span>
-            {usedTags.map((tag) => (
-              <button
-                key={tag}
-                onClick={() => pickTag(tag)}
-                aria-pressed={activeTag === tag}
-                className={`px-4 py-1.5 rounded-full text-sm font-medium border transition-colors ${
-                  activeTag === tag
-                    ? "bg-gold text-white border-gold"
-                    : "bg-gold/5 text-gold-dark border-gold/30 hover:border-gold"
-                }`}
-              >
-                {tagName(tag)}
-              </button>
+        <div className="relative mx-auto max-w-7xl px-6 pb-16 pt-9 md:pb-24 md:pt-12">
+          <Breadcrumbs
+            items={[
+              { label: t("Главная"), to: "/" },
+              { label: t("Услуги") },
+            ]}
+          />
+
+          <div className="mx-auto mt-12 max-w-3xl text-center md:mt-16">
+            <div className="mb-6 flex items-center justify-center gap-3">
+              <span className="h-px w-9 bg-[#c6a66b]/60" />
+              <span className="text-[10px] font-medium uppercase tracking-[0.3em] text-[#c6a66b] md:text-xs">
+                {t("Allure Beauty Salon")}
+              </span>
+              <span className="h-px w-9 bg-[#c6a66b]/60" />
+            </div>
+
+            <h1 className="font-serif text-4xl leading-[1.12] tracking-tight text-[#f3f0eb] md:text-6xl">
+              {t("Пространство вашей красоты")}
+            </h1>
+
+            <p className="mx-auto mt-6 max-w-2xl text-sm leading-7 text-[#bdb4b8] md:text-base">
+              {t(
+                "Откройте для себя процедуры, созданные с вниманием к деталям. Выберите направление, чтобы познакомиться с услугами, стоимостью и продолжительностью каждой процедуры.",
+              )}
+            </p>
+
+            <a
+              href="/price-list.pdf"
+              download="Allure-price-list.pdf"
+              className="group mt-9 inline-flex items-center gap-2.5 rounded-full border border-[#dfc58f] bg-[#c6a66b] px-7 py-3.5 text-sm font-semibold text-[#17130e] shadow-[0_5px_24px_rgba(198,166,107,0.12)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#d8bd8c] hover:shadow-[0_8px_30px_rgba(198,166,107,0.2)]"
+            >
+              <Download className="size-4 transition-transform duration-300 group-hover:translate-y-0.5" />
+              {t("Скачать прайс-лист")}
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Categories */}
+      <section className="mx-auto max-w-7xl px-6 pt-14 md:pt-20">
+        <div className="mb-8 flex flex-col gap-4 md:mb-10 md:flex-row md:items-end md:justify-between">
+          <div>
+            <div className="mb-3 flex items-center gap-3">
+              <span className="h-px w-7 bg-[#c6a66b]" />
+              <span className="text-[10px] font-medium uppercase tracking-[0.25em] text-[#c6a66b]">
+                {t("Выберите направление")}
+              </span>
+            </div>
+
+            <h2 className="font-serif text-3xl leading-tight text-[#f3f0eb] md:text-4xl">
+              {t("Категории услуг")}
+            </h2>
+          </div>
+
+          <p className="max-w-md text-sm leading-6 text-[#a9a0a5] md:text-right">
+            {t(
+              "Откройте интересующую категорию, чтобы посмотреть полный список процедур, их стоимость и продолжительность.",
+            )}
+          </p>
+        </div>
+
+        {/* Loading */}
+        {loading && (
+          <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-2">
+            {Array.from({ length: 4 }).map((_, index) => (
+              <div
+                key={index}
+                className="h-[340px] animate-pulse rounded-2xl border border-white/[0.07] bg-[#211f22] md:h-[390px]"
+              />
             ))}
           </div>
         )}
 
-        {loading && (
-          <p className="text-center text-muted-foreground">{t("Загрузка…")}</p>
-        )}
-
+        {/* Error */}
         {error && <ErrorMessage error={error} onRetry={reload} />}
 
-        {!loading && !error && filteredServices.length === 0 && (
-          <p className="text-center text-muted-foreground">
-            {activeTag ? t("Нет услуг с такими фильтрами.") : t("В этой категории пока нет услуг.")}
-          </p>
+        {/* Empty state */}
+        {!loading && !error && categories.length === 0 && (
+          <div className="rounded-2xl border border-white/[0.08] bg-[#211f22] px-6 py-14 text-center">
+            <Sparkles className="mx-auto mb-4 size-7 text-[#c6a66b]" />
+
+            <p className="font-serif text-xl text-[#f3f0eb]">
+              {t("Категории услуг скоро появятся.")}
+            </p>
+          </div>
         )}
 
-        {/* List */}
-        <div className="flex flex-col gap-6">
-          {filteredServices.map((service) => (
-            <div
-              key={service.id}
-              id={`service-${service.id}`}
-              className={`flex flex-col md:flex-row bg-white rounded-3xl overflow-hidden border border-rose-100 shadow-sm hover:shadow-md transition-shadow group${
-                active === service.id ? " ring-2 ring-gold ring-offset-4 ring-offset-pearl" : ""
-              }`}
-            >
-              <div className="w-full md:w-48 lg:w-64 h-48 md:h-auto overflow-hidden">
+        {/* Category cards */}
+        {!loading && !error && categories.length > 0 && (
+          <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-2">
+            {categories.map((category, index) => (
+              <NavLink
+                key={category.slug}
+                to={`/services/${category.slug}`}
+                className="group relative isolate block h-[340px] overflow-hidden rounded-2xl border border-[#c6a66b]/25 bg-[#211f22] transition-all duration-500 hover:-translate-y-1 hover:border-[#c6a66b]/60 hover:shadow-[0_14px_38px_rgba(0,0,0,0.25)] md:h-[390px]"
+                style={{ animationDelay: `${index * 70}ms` }}
+              >
                 <ImageWithFallback
-                  src={
-                    service.image ??
-                    (service.category === "Волосы" || service.category === "Кожа"
-                      ? detailPhoto
-                      : heroPhoto)
-                  }
-                  alt={service.name}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  src={category.image}
+                  alt={category.name}
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
                 />
-              </div>
 
-              <div className="flex-1 p-6 md:p-8 flex flex-col justify-center">
-                <div className="flex justify-between items-start mb-2 gap-4">
-                  <h3 className="text-2xl font-serif text-foreground">
-                    {service.name}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#100d0d] via-[#100d0d]/45 to-[#100d0d]/5 transition-opacity duration-500 group-hover:opacity-95" />
+
+                <div className="absolute inset-x-0 bottom-0 p-5 md:p-7">
+                  <div className="mb-3 flex items-center justify-between gap-3">
+                    <span className="text-[9px] font-medium uppercase tracking-[0.23em] text-[#d9bb82]">
+                      {t("Allure collection")}
+                    </span>
+
+                    <span className="grid size-9 shrink-0 place-items-center rounded-full border border-[#c6a66b]/55 text-[#e2c58f] transition-all duration-300 group-hover:border-[#c6a66b] group-hover:bg-[#c6a66b] group-hover:text-[#17130e]">
+                      <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </span>
+                  </div>
+
+                  <h3 className="font-serif text-2xl leading-tight text-[#f3f0eb] md:text-3xl">
+                    {t(category.name)}
                   </h3>
 
-                  <PriceTag
-                    base={service.price}
-                    price={service.priceToday}
-                    discount={service.discount}
-                    className="text-xl font-medium text-gold-dark shrink-0 justify-end"
-                  />
-                </div>
+                  <p className="mt-2 line-clamp-3 max-w-xl text-xs leading-5 text-[#d0c8c8] md:text-sm">
+                    {t(category.description)}
+                  </p>
 
-                <div className="mb-3">
-                  <TagChips tags={service.tags} active={activeTag} onPick={pickTag} />
-                </div>
+                  <div className="mt-4 flex items-center justify-between border-t border-white/15 pt-3">
+                    <span className="text-[11px] text-[#c9c0c4]">
+                      {category.count} {t("услуг")}
+                    </span>
 
-                <p className="text-muted-foreground mb-6 line-clamp-2 md:line-clamp-none">
-                  {service.desc}
-                </p>
-
-                <div className="flex items-center justify-between mt-auto">
-                  <div className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
-                    <Clock className="size-4" /> {service.time}
-                  </div>
-
-                  <div className="flex items-center gap-2">
-                    <button
-                      onClick={() => toggleCompare(service.id)}
-                      aria-pressed={compare.has(service.id)}
-                      className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-medium border transition-colors ${
-                        compare.has(service.id)
-                          ? "bg-gold/10 border-gold text-gold-dark"
-                          : "border-rose-200 text-muted-foreground hover:border-gold hover:text-gold-dark"
-                      }`}
-                    >
-                      {compare.has(service.id) ? <Check className="size-4" /> : <Scale className="size-4" />}
-                      {compare.has(service.id) ? t("В сравнении") : t("Сравнить")}
-                    </button>
-                    <button
-                      onClick={openBooking}
-                      className="bg-white border-2 border-gold text-gold hover:bg-gold hover:text-white px-6 py-2 rounded-full text-sm font-medium transition-colors"
-                    >
-                      {t("Выбрать")}
-                    </button>
+                    <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#dfc58f] transition-colors group-hover:text-[#f3d9a6]">
+                      {t("Подробнее")}
+                    </span>
                   </div>
                 </div>
+              </NavLink>
+            ))}
+          </div>
+        )}
 
-                <div className="mt-4">
-                  <ShareButtons
-                    url={`${window.location.origin}/services`}
-                    title={service.name}
-                  />
-                </div>
-              </div>
+        {/* Suggest service */}
+        <div className="mt-20 border-t border-white/[0.08] pt-14 md:mt-24 md:pt-16">
+          <div className="mx-auto mb-9 max-w-2xl text-center">
+            <div className="mb-4 flex items-center justify-center gap-3">
+              <span className="h-px w-7 bg-[#c6a66b]/60" />
+              <span className="text-[10px] font-medium uppercase tracking-[0.25em] text-[#c6a66b]">
+                {t("Индивидуальный подход")}
+              </span>
+              <span className="h-px w-7 bg-[#c6a66b]/60" />
             </div>
-          ))}
-        </div>
-        
-        {/* Калькулятор окрашивания */}
-        <div className="mt-16">
-          <ColoringCalculator onBook={openBooking} />
-        </div>
 
-        {/* Предложить услугу */}
-        <div className="mt-16">
-          <SuggestServiceForm />
+            <h2 className="font-serif text-3xl leading-tight text-[#f3f0eb] md:text-4xl">
+              {t("Не нашли нужную процедуру?")}
+            </h2>
+
+            <p className="mt-4 text-sm leading-6 text-[#aaa0a5]">
+              {t(
+                "Расскажите нам, какую услугу вы хотели бы видеть в Allure. Мы рассмотрим ваше предложение.",
+              )}
+            </p>
+          </div>
+
+          <div className="mx-auto max-w-3xl">
+            <SuggestServiceForm />
+          </div>
         </div>
-      
-      </div>
-    </div>
+      </section>
+    </main>
   )
 }

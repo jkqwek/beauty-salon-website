@@ -12,6 +12,7 @@ import { useEffect, useState } from "react"
 import { HomePage } from "./pages/HomePage"
 import { MastersPage } from "./pages/MastersPage"
 import { ServicesPage } from "./pages/ServicesPage"
+import { ServiceCategoryPage } from "./pages/ServiceCategoryPage"
 import { ProfilePage } from "./pages/ProfilePage"
 import { ComparePage } from "./pages/ComparePage"
 import { AboutPage } from "./pages/AboutPage"
@@ -285,6 +286,7 @@ const router = createBrowserRouter([
     children: [
       { index: true, Component: HomePage },
       { path: "services", Component: ServicesPage },
+      { path: "services/:categorySlug", Component: ServiceCategoryPage },
       { path: "masters", Component: MastersPage },
       { path: "reviews", Component: ReviewsPage },
       { path: "profile", Component: ProfilePage },

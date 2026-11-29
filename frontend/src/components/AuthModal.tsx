@@ -93,7 +93,7 @@ export function AuthModal({ onClose, onSuccess }: Props) {
         onChange={set(name)}
         autoComplete={autoComplete}
         aria-invalid={Boolean(errors[name])}
-        className={`w-full px-4 py-3 rounded-xl border bg-white focus:outline-none focus:ring-1 transition-shadow ${
+        className={`allure-modal-input w-full px-4 py-3 rounded-xl border focus:outline-none focus:ring-1 transition-shadow ${
           errors[name]
             ? "border-rose-400 focus:border-rose-500 focus:ring-rose-500"
             : "border-rose-200 focus:border-gold focus:ring-gold"
@@ -104,9 +104,9 @@ export function AuthModal({ onClose, onSuccess }: Props) {
   )
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm">
-      <div className="bg-rose-50 w-full max-w-md rounded-[2rem] shadow-2xl overflow-hidden">
-        <div className="bg-white p-6 border-b border-rose-100 flex items-center justify-between">
+    <div className="allure-modal-theme fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+      <div className="allure-modal-panel w-full max-w-md rounded-[2rem] shadow-2xl overflow-hidden">
+        <div className="allure-modal-header p-6 border-b flex items-center justify-between">
           <h2 className="text-2xl font-serif text-foreground">
             {mode === "login" ? t("Вход") : t("Регистрация")}
           </h2>

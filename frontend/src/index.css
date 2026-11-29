@@ -177,3 +177,739 @@ h6,
   .help-tooltip::after { transition: none; }
   .page-loading-track.is-loading span { animation-duration: 2.5s; }
 }
+
+
+/* Allure Dark Premium: scoped only to admin panel and employee cabinet. */
+.allure-admin-theme {
+  --color-background: #171719;
+  --color-foreground: #f3f0eb;
+  --color-primary: #c6a66b;
+  --color-primary-foreground: #171719;
+  --color-muted: #302d31;
+  --color-muted-foreground: #c0b9bf;
+  --color-card: #242326;
+  --color-card-foreground: #f3f0eb;
+  --color-border: #51474d;
+  color: #f3f0eb;
+  background: #171719;
+  color-scheme: dark;
+}
+
+.allure-admin-theme .bg-pearl,
+.allure-admin-theme .bg-white {
+  background-color: #242326 !important;
+}
+.allure-admin-theme .bg-rose-50,
+.allure-admin-theme .bg-rose-50\/50,
+.allure-admin-theme .bg-rose-100 {
+  background-color: #352d33 !important;
+}
+.allure-admin-theme .bg-rose-100\/50 {
+  background-color: rgb(53 45 51 / 55%) !important;
+}
+.allure-admin-theme .text-foreground,
+.allure-admin-theme .text-card-foreground {
+  color: #f3f0eb !important;
+}
+.allure-admin-theme .text-muted-foreground {
+  color: #c0b9bf !important;
+}
+.allure-admin-theme .text-gold {
+  color: #e0c28b !important;
+}
+.allure-admin-theme .text-rose-700,
+.allure-admin-theme .text-rose-800,
+.allure-admin-theme .text-rose-900 {
+  color: #f0b8c8 !important;
+}
+.allure-admin-theme .border-rose-50,
+.allure-admin-theme .border-rose-100,
+.allure-admin-theme .border-rose-200,
+.allure-admin-theme .border-rose-300 {
+  border-color: #51474d !important;
+}
+.allure-admin-theme .border-gold\/40 {
+  border-color: rgb(198 166 107 / 55%) !important;
+}
+.allure-admin-theme .bg-gold {
+  background-color: #c6a66b !important;
+  color: #171719 !important;
+}
+.allure-admin-theme .hover\:bg-rose-50:hover,
+.allure-admin-theme .hover\:bg-rose-50\/50:hover {
+  background-color: #3b3239 !important;
+}
+.allure-admin-theme input:not([type="checkbox"]):not([type="radio"]),
+.allure-admin-theme textarea,
+.allure-admin-theme select {
+  background-color: #1d1c20;
+  color: #f3f0eb;
+  border-color: #62545d;
+}
+.allure-admin-theme input::placeholder,
+.allure-admin-theme textarea::placeholder {
+  color: #b8afb6;
+  opacity: 1;
+}
+.allure-admin-theme option {
+  background: #242326;
+  color: #f3f0eb;
+}
+.allure-admin-theme button:focus-visible,
+.allure-admin-theme a:focus-visible,
+.allure-admin-theme input:focus-visible,
+.allure-admin-theme textarea:focus-visible,
+.allure-admin-theme select:focus-visible {
+  outline: 2px solid #e0c28b;
+  outline-offset: 3px;
+}
+.allure-admin-theme table thead {
+  background-color: #302b30 !important;
+  color: #e4dce1 !important;
+}
+.allure-admin-theme table tbody tr {
+  border-color: #484047 !important;
+}
+.allure-admin-theme table tbody tr:hover {
+  background-color: rgb(217 154 174 / 7%);
+}
+.allure-admin-theme .shadow-sm,
+.allure-admin-theme .shadow-md,
+.allure-admin-theme .shadow-lg {
+  --tw-shadow-color: rgb(0 0 0 / 28%);
+}
+.allure-admin-theme .recharts-cartesian-grid line {
+  stroke: #51474d;
+}
+.allure-admin-theme .recharts-text,
+.allure-admin-theme .recharts-cartesian-axis-tick-value {
+  fill: #c0b9bf;
+}
+.allure-admin-theme .recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: #242326 !important;
+  border: 1px solid #62545d !important;
+  color: #f3f0eb !important;
+}
+.allure-admin-theme ::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+}
+.allure-admin-theme ::selection {
+  background: rgb(198 166 107 / 35%);
+  color: #fff;
+}
+
+
+/* Dark Premium refinements: low-stock warning and consistent booking status pills. */
+.allure-admin-theme tr.stock-low-row {
+  background-color: #382832 !important;
+  box-shadow: inset 3px 0 0 #d99aae;
+}
+.allure-admin-theme tr.stock-low-row:hover {
+  background-color: #44303b !important;
+}
+.allure-admin-theme .stock-low-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border: 1px solid #a9667d;
+  border-radius: 9999px;
+  background: #563443;
+  color: #ffe0e9;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+}
+
+.allure-admin-theme .booking-status {
+  border-width: 1px;
+  box-shadow: none;
+  text-decoration: none;
+}
+.allure-admin-theme .booking-status--pending {
+  background: #493b25 !important;
+  border-color: #9a783e !important;
+  color: #f4d28a !important;
+}
+.allure-admin-theme .booking-status--confirmed {
+  background: #203b31 !important;
+  border-color: #477e65 !important;
+  color: #b7e8ce !important;
+}
+.allure-admin-theme .booking-status--completed {
+  background: #443820 !important;
+  border-color: #a88945 !important;
+  color: #f0d69a !important;
+}
+.allure-admin-theme .booking-status--cancelled {
+  background: #482b32 !important;
+  border-color: #985363 !important;
+  color: #f2b8c5 !important;
+}
+.allure-admin-theme .booking-status__select {
+  background: transparent !important;
+  color: inherit !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  outline-offset: 2px;
+  font: inherit;
+}
+.allure-admin-theme .booking-status__select option {
+  background: #242326;
+  color: #f3f0eb;
+}
+
+/* ALLURE DARK PREMIUM — consistent public-site finish.
+   The admin/employee theme remains isolated in .allure-admin-theme. */
+.allure-site {
+  background: #171719 !important;
+  color: #f3f0eb;
+  color-scheme: dark;
+}
+.allure-site:not(:has(.allure-admin-theme)) main { background-color: #171719; }
+.allure-site:not(:has(.allure-admin-theme)) main .bg-pearl,
+.allure-site:not(:has(.allure-admin-theme)) main .bg-white,
+.allure-site:not(:has(.allure-admin-theme)) main [class~="bg-white"] {
+  background-color: #242326 !important;
+}
+.allure-site:not(:has(.allure-admin-theme)) main .bg-rose-50,
+.allure-site:not(:has(.allure-admin-theme)) main .bg-rose-100,
+.allure-site:not(:has(.allure-admin-theme)) main .bg-rose-50\/50,
+.allure-site:not(:has(.allure-admin-theme)) main .bg-rose-100\/50 {
+  background-color: #30272d !important;
+}
+.allure-site:not(:has(.allure-admin-theme)) main .bg-rose-50\/30,
+.allure-site:not(:has(.allure-admin-theme)) main .bg-rose-100\/30 { background-color: rgb(217 154 174 / 8%) !important; }
+.allure-site:not(:has(.allure-admin-theme)) main .text-foreground,
+.allure-site:not(:has(.allure-admin-theme)) main .text-card-foreground,
+.allure-site:not(:has(.allure-admin-theme)) main .text-black,
+.allure-site:not(:has(.allure-admin-theme)) main .text-gray-900,
+.allure-site:not(:has(.allure-admin-theme)) main .text-gray-800 { color: #f3f0eb !important; }
+.allure-site:not(:has(.allure-admin-theme)) main .text-muted-foreground,
+.allure-site:not(:has(.allure-admin-theme)) main .text-gray-600,
+.allure-site:not(:has(.allure-admin-theme)) main .text-gray-500,
+.allure-site:not(:has(.allure-admin-theme)) main .text-gray-400 { color: #bdb4b8 !important; }
+.allure-site:not(:has(.allure-admin-theme)) main .text-gold-dark,
+.allure-site:not(:has(.allure-admin-theme)) main .text-gold { color: #d9bb82; }
+.allure-site:not(:has(.allure-admin-theme)) main .text-rose-500,
+.allure-site:not(:has(.allure-admin-theme)) main .text-rose-600,
+.allure-site:not(:has(.allure-admin-theme)) main .text-rose-700,
+.allure-site:not(:has(.allure-admin-theme)) main .text-rose-800 { color: #e4aabd !important; }
+.allure-site:not(:has(.allure-admin-theme)) main .border-rose-50,
+.allure-site:not(:has(.allure-admin-theme)) main .border-rose-100,
+.allure-site:not(:has(.allure-admin-theme)) main .border-rose-200,
+.allure-site:not(:has(.allure-admin-theme)) main .border-gray-100,
+.allure-site:not(:has(.allure-admin-theme)) main .border-gray-200,
+.allure-site:not(:has(.allure-admin-theme)) main .border-gray-300 { border-color: #51474d !important; }
+.allure-site:not(:has(.allure-admin-theme)) main article,
+.allure-site:not(:has(.allure-admin-theme)) main .rounded-2xl.bg-white,
+.allure-site:not(:has(.allure-admin-theme)) main .rounded-3xl.bg-white,
+.allure-site:not(:has(.allure-admin-theme)) main .rounded-xl.bg-white,
+.allure-site:not(:has(.allure-admin-theme)) main [class*="shadow"].bg-white {
+  background: #242326 !important;
+  border-color: rgb(198 166 107 / 24%) !important;
+  box-shadow: 0 16px 40px rgb(0 0 0 / 18%);
+}
+.allure-site:not(:has(.allure-admin-theme)) main .rounded-full.bg-rose-50,
+.allure-site:not(:has(.allure-admin-theme)) main .rounded-full.bg-rose-100,
+.allure-site:not(:has(.allure-admin-theme)) main .size-16.bg-rose-50 {
+  background: #3a2b33 !important;
+  color: #e4b1c0 !important;
+}
+.allure-site:not(:has(.allure-admin-theme)) main input:not([type="checkbox"]):not([type="radio"]),
+.allure-site:not(:has(.allure-admin-theme)) main textarea,
+.allure-site:not(:has(.allure-admin-theme)) main select {
+  background: #211e21 !important;
+  color: #f3f0eb !important;
+  border-color: #62515a !important;
+}
+.allure-site:not(:has(.allure-admin-theme)) main input::placeholder,
+.allure-site:not(:has(.allure-admin-theme)) main textarea::placeholder { color: #bdb4b8 !important; opacity: 1; }
+.allure-site:not(:has(.allure-admin-theme)) main input:disabled,
+.allure-site:not(:has(.allure-admin-theme)) main textarea:disabled,
+.allure-site:not(:has(.allure-admin-theme)) main select:disabled { color: #a6a1a5 !important; background: #292629 !important; }
+.allure-site:not(:has(.allure-admin-theme)) main button:focus-visible,
+.allure-site:not(:has(.allure-admin-theme)) main a:focus-visible,
+.allure-site:not(:has(.allure-admin-theme)) main input:focus-visible,
+.allure-site:not(:has(.allure-admin-theme)) main textarea:focus-visible,
+.allure-site:not(:has(.allure-admin-theme)) main select:focus-visible {
+  outline: 2px solid #d9bb82 !important;
+  outline-offset: 3px;
+}
+.allure-site:not(:has(.allure-admin-theme)) main button[class*="bg-gold"],
+.allure-site:not(:has(.allure-admin-theme)) main a[class*="bg-gold"] {
+  background: #c6a66b !important;
+  color: #171719 !important;
+  border-color: #c6a66b !important;
+}
+.allure-site:not(:has(.allure-admin-theme)) main button[class*="bg-gold"]:hover,
+.allure-site:not(:has(.allure-admin-theme)) main a[class*="bg-gold"]:hover {
+  background: #d9bb82 !important;
+  color: #171719 !important;
+}
+.allure-site:not(:has(.allure-admin-theme)) main button[class*="border-gold"],
+.allure-site:not(:has(.allure-admin-theme)) main a[class*="border-gold"] { color: #e4c98f; }
+.allure-site:not(:has(.allure-admin-theme)) main hr { border-color: rgb(198 166 107 / 22%); }
+.allure-site:not(:has(.allure-admin-theme)) main table th { color: #e4c98f; background: #292629; }
+.allure-site:not(:has(.allure-admin-theme)) main table td { color: #f3f0eb; border-color: #51474d; }
+.allure-site:not(:has(.allure-admin-theme)) main ::selection { background: rgb(217 154 174 / 35%); color: #fff; }
+
+/* Header: premium graphite glass, champagne wordmark and rose details. */
+.allure-header {
+  background: rgb(23 23 25 / 94%) !important;
+  border-bottom: 1px solid rgb(198 166 107 / 28%) !important;
+  box-shadow: 0 12px 34px rgb(0 0 0 / 24%);
+}
+.allure-brand { color: #c6a66b !important; }
+.allure-brand svg { color: #d99aae !important; }
+.allure-nav {
+  background: rgb(36 35 38 / 82%) !important;
+  border-color: rgb(198 166 107 / 25%) !important;
+}
+.allure-nav a { color: #d7d0d2 !important; }
+.allure-nav a:hover { color: #d9bb82 !important; }
+.allure-nav a[aria-current="page"] {
+  color: #f3f0eb !important;
+  background: rgb(198 166 107 / 16%) !important;
+  border: 1px solid rgb(198 166 107 / 45%);
+  padding: 7px 13px;
+}
+.allure-header button[class*="bg-gold"] {
+  background: #c6a66b !important;
+  color: #171719 !important;
+  border: 1px solid #c6a66b !important;
+}
+.allure-header button[class*="bg-gold"]:hover { background: #d9bb82 !important; }
+.allure-header button:not([class*="bg-gold"]),
+.allure-header a:not(.allure-brand) { color: #d7d0d2; }
+.allure-header button:hover,
+.allure-header a:hover { color: #d9bb82; }
+.allure-mobile-menu {
+  background: #201e20 !important;
+  border-color: rgb(198 166 107 / 28%) !important;
+}
+.allure-mobile-menu a,
+.allure-mobile-menu button { color: #f3f0eb !important; }
+
+/* Footer and floating controls use the same graphite/champagne language. */
+.allure-footer {
+  background: #121113 !important;
+  border-top: 1px solid rgb(198 166 107 / 25%) !important;
+}
+.allure-footer .text-muted-foreground { color: #bdb4b8 !important; }
+.allure-footer a:hover,
+.allure-footer button:hover { color: #d99aae !important; }
+.allure-site:not(:has(.allure-admin-theme)) [class*="BackToTop"],
+.allure-site:not(:has(.allure-admin-theme)) .back-to-top { border-color: rgb(198 166 107 / 45%); }
+
+/* Public homepage: section rhythm and editorial surfaces. */
+.allure-home > section:not(.allure-hero) { position: relative; }
+.allure-home > section:nth-of-type(even):not(.allure-hero) { background-color: #1d1b1e !important; }
+.allure-home > section:nth-of-type(odd):not(.allure-hero) { background-color: #171719 !important; }
+.allure-home .section-title { color: #f3f0eb !important; }
+.allure-home .section-lead { color: #bdb4b8 !important; }
+.allure-home .allure-hero { min-height: min(850px, calc(100vh - 5rem)); }
+.allure-home .allure-hero-frame { border-color: rgb(198 166 107 / 48%) !important; }
+.allure-home .allure-hero h1 span { color: #d99aae !important; }
+.allure-home .allure-hero button { background: #c6a66b !important; color: #171719 !important; }
+.allure-home .allure-hero button:hover { background: #d9bb82 !important; }
+.allure-home .allure-hero a { border-color: rgb(198 166 107 / 65%) !important; }
+.allure-home .allure-hero a:hover { background: rgb(198 166 107 / 15%) !important; }
+.allure-home .allure-hero p { color: #f3f0eb; }
+.allure-home .allure-hero .text-rose-300 { color: #d99aae !important; }
+.allure-home .allure-hero .bg-rose-100 { background: #3a2b33 !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .allure-site *, .allure-site *::before, .allure-site *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* Final visual polish: cohesive editorial rhythm across every public route. */
+.allure-site {
+  --color-pearl: #171719;
+  --color-background: #171719;
+  --color-foreground: #f3f0eb;
+  --color-primary: #c6a66b;
+  --color-primary-foreground: #171719;
+  --color-muted: #292629;
+  --color-muted-foreground: #bdb4b8;
+  --color-card: #242326;
+  --color-card-foreground: #f3f0eb;
+  --color-border: #51474d;
+  min-height: 100%;
+  background: #171719 !important;
+  color: #f3f0eb;
+}
+
+/* Glass header with a subtle champagne edge and restrained hover motion. */
+.allure-header {
+  position: sticky;
+  isolation: isolate;
+  background: rgb(23 23 25 / 76%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  backdrop-filter: blur(22px) saturate(145%);
+  border-bottom: 1px solid rgb(198 166 107 / 30%) !important;
+  box-shadow: 0 10px 36px rgb(0 0 0 / 22%), inset 0 1px rgb(255 255 255 / 4%);
+  transition: background-color .25s ease, box-shadow .25s ease;
+}
+.allure-header::after {
+  content: "";
+  position: absolute;
+  inset: auto 5% -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(198 166 107 / 65%), rgb(217 154 174 / 45%), transparent);
+  pointer-events: none;
+}
+.allure-header-inner { min-height: 84px; }
+.allure-brand {
+  font-size: 1.8rem !important;
+  letter-spacing: .035em;
+  text-shadow: 0 0 24px rgb(198 166 107 / 13%);
+}
+.allure-brand svg { filter: drop-shadow(0 0 8px rgb(217 154 174 / 24%)); }
+.allure-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.8vw, 25px) !important;
+  padding: 8px 13px;
+  border: 1px solid rgb(198 166 107 / 21%);
+  border-radius: 999px;
+  background: rgb(36 35 38 / 58%) !important;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  box-shadow: inset 0 1px rgb(255 255 255 / 4%);
+}
+.allure-nav a {
+  position: relative;
+  color: #e3dcdf !important;
+  font-size: 13px !important;
+  transition: color .2s ease, background-color .2s ease, transform .2s ease;
+}
+.allure-nav a:hover { color: #e5c995 !important; transform: translateY(-1px); }
+.allure-nav a[aria-current="page"] {
+  color: #f3f0eb !important;
+  background: rgb(198 166 107 / 16%) !important;
+  border: 1px solid rgb(198 166 107 / 42%);
+  border-radius: 999px;
+  padding: 7px 12px;
+}
+.allure-header button[class*="bg-gold"] {
+  background: linear-gradient(135deg, #d7bb83, #c6a66b) !important;
+  color: #171719 !important;
+  border: 1px solid rgb(245 224 184 / 35%) !important;
+  box-shadow: 0 7px 22px rgb(198 166 107 / 18%);
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+}
+.allure-header button[class*="bg-gold"]:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 28px rgb(198 166 107 / 26%);
+}
+.allure-header button:not([class*="bg-gold"]),
+.allure-header a:not(.allure-brand) { color: #d7d0d2; }
+.allure-header button:hover,
+.allure-header a:hover { color: #e5c995; }
+.allure-mobile-menu {
+  background: rgb(28 26 29 / 96%) !important;
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+  border-color: rgb(198 166 107 / 28%) !important;
+  box-shadow: 0 22px 48px rgb(0 0 0 / 42%) !important;
+}
+.allure-mobile-menu a,
+.allure-mobile-menu button { color: #f3f0eb !important; }
+
+/* Shared page headings, cards, forms and data surfaces. */
+.allure-site main { background: #171719; }
+.allure-site main h1,
+.allure-site main h2,
+.allure-site main h3 { color: #f3f0eb; }
+.allure-site main .section-title { color: #f3f0eb !important; }
+.allure-site main .section-lead { color: #c4bcc0 !important; }
+.allure-site main .bg-pearl { background-color: #1b191c !important; }
+.allure-site main .bg-white { background-color: #242326 !important; }
+.allure-site main .bg-rose-50,
+.allure-site main .bg-rose-100 { background-color: #30272d !important; }
+.allure-site main [class*="border-rose-"] { border-color: #514047 !important; }
+.allure-site main [class*="text-muted-foreground"] { color: #c4bcc0 !important; }
+.allure-site main [class*="text-gold-dark"],
+.allure-site main [class*="text-gold"] { color: #dfc18a; }
+.allure-site main .rounded-2xl.bg-white,
+.allure-site main .rounded-3xl.bg-white,
+.allure-site main article {
+  border-color: rgb(198 166 107 / 22%);
+  box-shadow: 0 14px 36px rgb(0 0 0 / 17%);
+}
+.allure-site main button:not([class*="bg-gold"]),
+.allure-site main a { transition: color .2s ease, border-color .2s ease, background-color .2s ease, transform .2s ease; }
+.allure-site main input,
+.allure-site main textarea,
+.allure-site main select {
+  color: #f3f0eb !important;
+  background: #211e21 !important;
+  border-color: #66545d !important;
+}
+.allure-site main input::placeholder,
+.allure-site main textarea::placeholder { color: #c4bcc0 !important; opacity: 1; }
+.allure-site main :focus-visible,
+.allure-site header :focus-visible,
+.allure-site footer :focus-visible {
+  outline: 2px solid #e0c28b !important;
+  outline-offset: 3px;
+}
+.allure-footer {
+  background: #121113 !important;
+  border-top: 1px solid rgb(198 166 107 / 28%) !important;
+}
+.allure-footer a,
+.allure-footer button { color: #c4bcc0; }
+.allure-footer a:hover,
+.allure-footer button:hover { color: #e4b1c0 !important; }
+
+@media (max-width: 1023px) {
+  .allure-nav { display: none; }
+  .allure-header-inner { min-height: 74px; }
+}
+@media (max-width: 640px) {
+  .allure-brand { font-size: 1.55rem !important; }
+  .allure-home .allure-hero { min-height: 78vh; }
+}
+
+/* Public dialogs follow the graphite, champagne and ivory site palette. */
+.allure-modal-theme { color: #f3f0eb; }
+.allure-modal-theme .allure-modal-panel {
+  background: #1d1b1e !important;
+  border: 1px solid rgb(198 166 107 / 58%);
+  color: #f3f0eb !important;
+}
+.allure-modal-theme .allure-modal-header {
+  background: #171719 !important;
+  border-color: rgb(198 166 107 / 30%) !important;
+}
+.allure-modal-theme h2,
+.allure-modal-theme h3,
+.allure-modal-theme label,
+.allure-modal-theme .text-foreground { color: #f3f0eb !important; }
+.allure-modal-theme .text-muted-foreground { color: #bdb4b8 !important; }
+.allure-modal-theme .bg-white,
+.allure-modal-theme .bg-rose-50,
+.allure-modal-theme .bg-rose-100 { background-color: #292629 !important; }
+.allure-modal-theme [class*="border-rose-"] { border-color: #51474d !important; }
+.allure-modal-theme .allure-modal-input,
+.allure-modal-theme input:not([type="checkbox"]):not([type="radio"]),
+.allure-modal-theme textarea,
+.allure-modal-theme select {
+  background: #242326 !important;
+  border-color: rgb(198 166 107 / 42%) !important;
+  color: #f3f0eb !important;
+}
+.allure-modal-theme input::placeholder,
+.allure-modal-theme textarea::placeholder { color: #a9a0a5 !important; }
+.allure-modal-theme .text-rose-600,
+.allure-modal-theme .text-rose-700,
+.allure-modal-theme .text-rose-800 { color: #e4aabd !important; }
+.allure-modal-theme button[class*="bg-gold"] { color: #171719 !important; }
+.allure-modal-theme button:focus-visible,
+.allure-modal-theme input:focus-visible,
+.allure-modal-theme select:focus-visible,
+.allure-modal-theme textarea:focus-visible {
+  outline: 2px solid #c6a66b !important;
+  outline-offset: 2px;
+}
+
+/* Fine champagne frames separate every homepage section like the hero frame. */
+.allure-home > section:not(.allure-hero)::after {
+  content: "";
+  position: absolute;
+  inset: 12px 16px;
+  border: 1px solid rgb(198 166 107 / 38%);
+  border-radius: 1.25rem;
+  pointer-events: none;
+  z-index: 0;
+}
+.allure-home > section:not(.allure-hero) > *:not(.allure-decor) {
+  position: relative;
+  z-index: 1;
+}
+/* Декоративные элементы секций должны оставаться вне потока (absolute) */
+.allure-home > section > .allure-decor { position: absolute; pointer-events: none; }
+@media (max-width: 640px) {
+  .allure-home > section:not(.allure-hero)::after { inset: 8px; border-radius: 1rem; }
+}
+
+/* Homepage section separators: keep the individual champagne frames, remove hard divider rules. */
+.allure-home > section { border-top: 0 !important; border-bottom: 0 !important; }
+.allure-home > section:not(.allure-hero) { box-shadow: none !important; }
+.allure-home .allure-services-image { border-color: rgb(198 166 107 / 48%); }
+.allure-home .allure-service-choice {
+  background: #242326;
+  border-color: rgb(198 166 107 / 24%);
+  color: #f3f0eb;
+}
+.allure-home .allure-service-choice > span:first-child {
+  background: rgb(198 166 107 / 12%);
+  color: #dfc18a;
+}
+.allure-home .allure-service-choice .service-description { color: #bdb4b8; }
+.allure-home .allure-service-choice .service-arrow { color: #c6a66b; opacity: .55; transition: transform .25s ease, opacity .25s ease; }
+.allure-home .allure-service-choice:hover,
+.allure-home .allure-service-choice.is-active {
+  background: linear-gradient(110deg, rgb(198 166 107 / 16%), #242326 72%);
+  border-color: rgb(198 166 107 / 72%);
+  box-shadow: 0 10px 28px rgb(0 0 0 / 18%);
+}
+.allure-home .allure-service-choice:hover .service-arrow,
+.allure-home .allure-service-choice.is-active .service-arrow { opacity: 1; transform: translateX(4px); }
+
+
+/* Services showcase: bring the content closer to the frame and use more of its width. */
+.allure-home .allure-services-section > .allure-services-inner {
+  max-width: none !important;
+  width: 100%;
+  padding-left: clamp(1.5rem, 4vw, 4.5rem);
+  padding-right: clamp(1.5rem, 4vw, 4.5rem);
+}
+.allure-home .allure-services-section .allure-services-showcase {
+  width: 100%;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  gap: clamp(1.5rem, 3vw, 3rem);
+}
+.allure-home .allure-services-section .allure-service-choice {
+  min-height: 6.25rem;
+}
+.allure-home .allure-services-section .allure-services-image {
+  min-width: 0;
+  aspect-ratio: 1.08 / 1;
+}
+@media (max-width: 1023px) {
+  .allure-home .allure-services-section .allure-services-showcase {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .allure-home .allure-services-section .allure-services-image {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+/* Consistent, restrained route transitions. The page remains fully accessible and reduced-motion friendly. */
+@keyframes allure-page-enter {
+  from { opacity: 0; transform: translate3d(0, 12px, 0); filter: blur(2px); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); filter: blur(0); }
+}
+.page-transition { min-height: 100%; animation: allure-page-enter .42s cubic-bezier(.2,.7,.2,1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .page-transition { animation: none; }
+}
+
+/* Pull the Services showcase close to its surrounding gold frame. */
+.allure-home .allure-services-section > .allure-services-inner {
+  width: 100% !important;
+  max-width: none !important;
+  margin-inline: 0 !important;
+  padding-inline: clamp(16px, 2vw, 30px) !important;
+}
+.allure-home .allure-services-section .allure-services-inner > * { max-width: none; }
+
+@media print {
+  @page { size: auto; margin: 12mm; }
+  body, html { background: #fff !important; color: #111 !important; }
+  body * { visibility: hidden !important; }
+  .bookings-admin-page, .bookings-admin-page * { visibility: visible !important; }
+  .allure-header, .allure-footer, .page-loading-track, .bookings-admin-page button,
+  .bookings-admin-page input, .bookings-admin-page select, .allure-admin-theme aside,
+  .allure-admin-theme nav, .allure-admin-theme > div > aside { display: none !important; }
+  .allure-admin-theme, .allure-admin-theme > div, .allure-admin-theme > div > div,
+  .bookings-admin-page { display: block !important; width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important; background: #fff !important; color: #111 !important; }
+  .bookings-admin-page h1 { display: block !important; color: #111 !important; font-size: 22pt !important; margin: 0 0 10mm !important; }
+  .bookings-admin-page p { color: #333 !important; }
+  .bookings-admin-page > div { break-inside: avoid; }
+  .bookings-admin-page table { width: 100% !important; border-collapse: collapse !important; color: #111 !important; font-size: 9pt !important; }
+  .bookings-admin-page th, .bookings-admin-page td { border: 1px solid #bbb !important; padding: 6px !important; color: #111 !important; background: #fff !important; }
+  .bookings-admin-page thead, .bookings-admin-page tr { break-inside: avoid; }
+  .bookings-admin-page .overflow-x-auto { overflow: visible !important; }
+}
+
+
+/* Секция «Наши услуги»: ровные отступы от золотой рамки (рамка — inset 12px).
+   Раньше сверху появлялась пустота ~256px из-за декоративного блока, который
+   правило `section > * { position: relative }` вытаскивало в поток. */
+.allure-home > section.allure-services-section {
+  display: block;
+  min-height: 0;
+  height: auto;
+  padding-block: 56px 64px;
+}
+.allure-home > section.allure-services-section > .allure-services-inner {
+  display: block;
+  margin-top: 0;
+  padding-top: 0;
+}
+.allure-home .allure-services-section .allure-services-inner > div:first-child {
+  margin-top: 0;
+  margin-bottom: 0; /* отступ задаёт mb-12 внутри блока заголовка */
+}
+@media (max-width: 640px) {
+  .allure-home > section.allure-services-section { padding-block: 36px 40px; }
+  .allure-home .allure-services-section .allure-services-inner > div:first-child { margin-bottom: 0; }
+}
+/* ===== Запись: даты и время — контрастные состояния на тёмной теме =====
+   Состояния: обычная / наведена / в фокусе / выбрана / выбрана+наведена / недоступна / праздник.
+   Классы намеренно не содержат подстрок "bg-gold" и "border-gold", чтобы на них не влияли
+   глобальные правила `button[class*="bg-gold"] { color: #171719 !important }`. */
+.allure-day,
+.allure-slot {
+  --ad-text: #f3f0eb;          /* ~13:1 на #292629 */
+  --ad-text-hover: #ffffff;
+  --ad-gold: #c6a66b;
+  --ad-gold-hover: #d9bb82;
+  --ad-on-gold: #171719;       /* ~8:1 на золоте */
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+
+/* --- Дни календаря --- */
+.allure-day { border: 1px solid transparent; font-variant-numeric: tabular-nums; }
+.allure-day.is-free { color: var(--ad-text); background: transparent; cursor: pointer; }
+.allure-day.is-free:hover:not(:disabled),
+.allure-day.is-free:focus-visible:not(:disabled) {
+  background: rgb(198 166 107 / 24%);   /* тёмно-золотой, не белый */
+  border-color: rgb(229 201 149 / 75%);
+  color: var(--ad-text-hover);
+}
+.allure-day.is-selected,
+.allure-day.is-selected:disabled {
+  background: var(--ad-gold);
+  border-color: var(--ad-gold);
+  color: var(--ad-on-gold);
+  font-weight: 700;
+  box-shadow: 0 0 0 3px rgb(198 166 107 / 28%);
+  opacity: 1;
+}
+.allure-day.is-selected:hover:not(:disabled) { background: var(--ad-gold-hover); color: var(--ad-on-gold); }
+.allure-day.is-off { color: #8f878c; background: transparent; cursor: not-allowed; }   /* недоступно, но читаемо (~4:1) */
+.allure-day.is-holiday { color: #e4aabd; background: rgb(217 154 174 / 12%); cursor: not-allowed; }
+
+/* --- Кнопки времени --- */
+.allure-slot { background: #242326; border-color: var(--ad-gold); color: var(--ad-text); cursor: pointer; }
+.allure-slot:hover,
+.allure-slot:focus-visible {
+  background: rgb(198 166 107 / 24%);
+  border-color: #e5c995;
+  color: var(--ad-text-hover);
+}
+.allure-slot.is-selected {
+  background: var(--ad-gold);
+  border-color: var(--ad-gold);
+  color: var(--ad-on-gold);
+  font-weight: 700;
+  box-shadow: 0 0 0 3px rgb(198 166 107 / 28%);
+}
+.allure-slot.is-selected:hover,
+.allure-slot.is-selected:focus-visible { background: var(--ad-gold-hover); border-color: var(--ad-gold-hover); color: var(--ad-on-gold); }
+
+@media print {
+  .bookings-admin-page .print\:hidden,
+  .bookings-admin-page button { display: none !important; }
+}

@@ -108,6 +108,15 @@ export function HomePage() {
   const [loadingServices, setLoadingServices] = useState(true)
   const [loadingMasters, setLoadingMasters] = useState(true)
   const [specialty, setSpecialty] = useState<string | null>(null) // ключ в нижнем регистре, null — все
+  const [activeServiceIndex, setActiveServiceIndex] = useState(0)
+
+  useEffect(() => {
+    if (services.length < 2) return
+    const timer = window.setInterval(() => {
+      setActiveServiceIndex((current) => (current + 1) % services.length)
+    }, 5000)
+    return () => window.clearInterval(timer)
+  }, [services.length])
 
   // кнопки фильтра: уникальные специализации без учёта регистра, в порядке появления
   const specialtyOptions = new Map<string, string>()
@@ -153,48 +162,63 @@ export function HomePage() {
   }, [])
 
   return (
-    <div className="flex flex-col flex-1">
+    <div className="allure-home flex flex-col flex-1">
       <ClosureBanner />
 
-      {/* Hero Section (без анимации: первый экран должен быть виден сразу) */}
-      <section className="relative min-h-[85vh] flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 z-0">
+      {/* Luxury editorial hero */}
+      <section className="allure-hero relative min-h-[min(850px,calc(100vh-5rem))] flex items-center overflow-hidden">
+        <div className="absolute inset-0">
           <ImageWithFallback
             src={heroPhoto}
-            alt={t("Роскошный интерьер салона Allure с мягким светом и элегантной мебелью")}
-            className="w-full h-full object-cover blur-[2px]"
+            alt={t("Атмосфера и эстетика Allure Beauty Salon")}
+            className="h-full w-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-black/55"></div>
-          <div className="absolute inset-0 bg-gradient-to-t from-pearl to-transparent to-30%"></div>
+          <div className="absolute inset-0 bg-gradient-to-r from-[#100d0d]/95 via-[#100d0d]/65 to-[#100d0d]/10" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#100d0d]/65 via-transparent to-[#100d0d]/15" />
         </div>
-
-        <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
-          {/* на тёмной подложке нужен светлый text-gold, а не gold-dark */}
-          <span className="inline-block px-4 py-1 mb-6 rounded-full border border-gold/70 text-gold font-medium text-sm tracking-widest uppercase">
-            {t("Добро пожаловать в Allure")}
-          </span>
-          <h1 className="text-[clamp(2.5rem,6vw,4.5rem)] font-serif text-white mb-6 leading-[1.1] tracking-tight">
-            {t("Перезагрузка")} <br />
-            <span className="text-gold-gradient italic">{t("за один визит.")}</span>
-          </h1>
-          <p className="text-lg md:text-xl text-white/90 max-w-2xl mx-auto mb-10 font-medium leading-relaxed text-pretty">
-            {t("Погрузитесь в мир изысканного ухода — в спокойном современном пространстве, созданном исключительно для вашего благополучия.")}
-          </p>
-          <button
-            onClick={openBooking}
-            className="bg-gradient-to-br from-gold to-gold-hover hover:brightness-105 text-white px-10 py-4 rounded-full text-lg font-semibold hover:shadow-[0_10px_30px_rgba(212,175,55,0.3)] hover:-translate-y-1 transition-all duration-300"
-          >
-            {t("Записаться")}
-          </button>
+        <div className="allure-hero-frame absolute inset-4 md:inset-7 rounded-[1.75rem] border border-[#c6a66b]/35 pointer-events-none" />
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-8 md:px-16 lg:px-20 py-28">
+          <div className="max-w-3xl">
+            <span className="inline-flex items-center gap-3 text-[#e5c995] text-xs md:text-sm tracking-[0.28em] uppercase mb-8">
+              <span className="w-10 h-px bg-[#c6a66b]" />
+              {t("Allure Beauty Salon")}
+            </span>
+            <h1 className="font-serif text-white text-[clamp(3.6rem,8vw,7.5rem)] leading-[0.98] tracking-[-0.045em] mb-8">
+              {t("Искусство")}<br />
+              <span className="italic text-[#d99aae]">{t("быть собой.")}</span>
+            </h1>
+            <p className="max-w-xl text-[#f3f0eb]/85 text-base md:text-lg leading-relaxed mb-10">
+              {t("Пространство красоты, где внимание к деталям, мастерство и забота превращают каждый визит в особенный ритуал.")}
+            </p>
+            <div className="flex flex-wrap items-center gap-4">
+              <button
+                onClick={openBooking}
+                className="inline-flex items-center justify-center rounded-full bg-[#f3f0eb] text-[#171719] px-8 py-3.5 text-sm font-semibold hover:bg-[#d99aae] transition-colors duration-300"
+              >
+                {t("Записаться")}
+              </button>
+              <NavLink
+                to="/services"
+                className="inline-flex items-center gap-2 rounded-full border border-[#c6a66b]/70 text-[#f3f0eb] px-7 py-3.5 text-sm hover:bg-[#c6a66b]/15 transition-colors"
+              >
+                {t("Наши услуги")} <ArrowRight className="size-4 text-[#c6a66b]" />
+              </NavLink>
+            </div>
+          </div>
+          <div className="hidden md:block absolute right-[9%] bottom-16 max-w-[230px] border-l border-[#c6a66b]/70 pl-5 text-[#f3f0eb]/85">
+            <p className="font-serif text-xl mb-2">{t("Красота в деталях")}</p>
+            <p className="text-xs leading-relaxed text-[#f3f0eb]/65">
+              {t("Персональный подход и эстетика, которая начинается с заботы о себе.")}
+            </p>
+          </div>
         </div>
       </section>
 
       <PromotionsSection onBook={openBooking} />
 
       {/* Services Preview */}
-      <section className="section-y bg-pearl relative">
-        <div className="absolute top-0 left-0 w-64 h-64 bg-rose-100 rounded-full blur-3xl opacity-40 -translate-x-1/2 -translate-y-1/2"></div>
-        <div className="max-w-7xl mx-auto px-6 relative z-10">
+      <section className="allure-services-section section-y bg-pearl relative">
+        <div className="allure-services-inner max-w-none w-full mx-auto px-10 md:px-12 xl:px-16 relative z-10">
           <Reveal>
             <div className="flex flex-col md:flex-row items-end justify-between mb-12 md:mb-16 gap-6">
               <div>
@@ -230,35 +254,54 @@ export function HomePage() {
               {t("Услуги скоро появятся.")}
             </p>
           ) : (
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
-              {services.map((service, i) => {
-                const Icon = iconForService(service)
-                return (
-                  // задержка по кругу в пределах ряда: карточки не ждут по секунде
-                  <Reveal key={service.id} delay={(i % 4) * 80} className="h-full">
-                    <div className="group flex flex-col items-center text-center p-8 rounded-3xl bg-white border border-rose-100 shadow-sm hover:shadow-lg hover:border-gold/30 transition-all duration-300 cursor-pointer h-full">
-                      <div className="size-16 rounded-full bg-rose-50 text-gold-dark flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-                        <Icon className="size-8 stroke-[1.5]" />
-                      </div>
-                      <h3 className="text-xl font-serif text-foreground mb-2">
-                        {t(service.name)}
-                      </h3>
-                      {service.description && (
-                        <p className="text-sm text-muted-foreground">
-                          {service.description}
-                        </p>
-                      )}
-                    </div>
-                  </Reveal>
-                )
-              })}
+            <div className="allure-services-showcase grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-8 lg:gap-12 items-stretch">
+              <div className="flex flex-col gap-3">
+                {services.map((service, i) => {
+                  const Icon = iconForService(service)
+                  const active = activeServiceIndex === i
+                  return (
+                    <button
+                      key={service.id}
+                      type="button"
+                      onMouseEnter={() => setActiveServiceIndex(i)}
+                      onFocus={() => setActiveServiceIndex(i)}
+                      onClick={() => setActiveServiceIndex(i)}
+                      aria-pressed={active}
+                      className={`allure-service-choice group w-full flex items-center gap-4 text-left rounded-2xl px-5 py-5 border transition-all duration-300 ${active ? "is-active" : ""}`}
+                    >
+                      <span className="size-12 shrink-0 rounded-full flex items-center justify-center transition-colors">
+                        <Icon className="size-6 stroke-[1.5]" />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block font-serif text-lg md:text-xl">{t(service.name)}</span>
+                        {service.description && <span className="block text-sm mt-1 service-description">{service.description}</span>}
+                      </span>
+                      <ArrowRight className="size-4 shrink-0 service-arrow" />
+                    </button>
+                  )
+                })}
+              </div>
+              <div className="allure-services-image relative min-h-[320px] lg:min-h-[520px] overflow-hidden rounded-[1.5rem] border">
+                <ImageWithFallback
+                  key={services[activeServiceIndex]?.id ?? "service-preview"}
+                  src={services[activeServiceIndex]?.image || heroPhoto}
+                  alt={services[activeServiceIndex]?.name || t("Наши услуги")}
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-700"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#100d0d]/85 via-[#100d0d]/10 to-transparent" />
+                <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8">
+                  <p className="text-xs tracking-[0.24em] uppercase text-[#e5c995] mb-2">{t("Allure Beauty Salon")}</p>
+                  <h3 className="font-serif text-2xl md:text-3xl text-white">{t(services[activeServiceIndex]?.name || "Наши услуги")}</h3>
+                  {services[activeServiceIndex]?.description && <p className="text-sm text-white/80 mt-2 max-w-xl">{services[activeServiceIndex].description}</p>}
+                </div>
+              </div>
             </div>
           )}
         </div>
       </section>
 
       {/* Meet the Masters */}
-      <section className="section-y bg-rose-50 border-y border-rose-100 overflow-hidden">
+      <section className="section-y bg-rose-50 overflow-hidden">
         <div className="max-w-7xl mx-auto px-6">
           <Reveal>
             <div className="text-center mb-12 md:mb-16">

@@ -5,6 +5,7 @@ import {
   Outlet,
   NavLink,
   useNavigation,
+  useLocation,
 } from "react-router"
 import { Sparkles, Calendar, Menu, X, LogOut, Globe, Search } from "lucide-react"
 import { useEffect, useState } from "react"
@@ -36,6 +37,7 @@ import { useRouteMeta } from "./lib/pageMeta"
 
 function Layout() {
   useRouteMeta()
+  const location = useLocation()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [bookingOpen, setBookingOpen] = useState(false)
   const { user, logout, refreshUser } = useAuth()
@@ -69,19 +71,19 @@ function Layout() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col relative overflow-x-clip bg-pearl text-foreground selection:bg-gold/20 selection:text-gold">
+    <div className="allure-site min-h-screen flex flex-col relative overflow-x-clip bg-pearl text-foreground selection:bg-gold/20 selection:text-gold">
       <LoadingIndicator />
       <ScrollToHash /> 
 
       {/* Header */}
-      <header className="sticky top-0 z-50 w-full bg-pearl/90 backdrop-blur-md border-b border-rose-100/50">
-        <div className="max-w-7xl mx-auto px-6 h-20 grid grid-cols-[1fr_auto_1fr] items-center gap-4">
-          <NavLink to="/" className="text-2xl font-serif text-gold flex items-center gap-2 justify-self-start">
+      <header className="allure-header sticky top-0 z-50 w-full backdrop-blur-xl border-b">
+        <div className="allure-header-inner max-w-7xl mx-auto px-6 h-20 grid grid-cols-[1fr_auto_1fr] items-center gap-4">
+          <NavLink to="/" className="allure-brand text-2xl font-serif flex items-center gap-2 justify-self-start">
             <Sparkles className="size-5" />
             <span>Allure</span>
           </NavLink>
 
-          <nav className="hidden lg:flex items-center justify-center gap-8">
+          <nav className="allure-nav hidden lg:flex items-center justify-center gap-8">
             <NavLink to="/" className={({ isActive }) => `text-sm font-medium whitespace-nowrap transition-colors hover:text-gold ${isActive ? "text-gold" : "text-muted-foreground"}`}>{t("Главная")}</NavLink>
             <NavLink to="/services" className={({ isActive }) => `text-sm font-medium whitespace-nowrap transition-colors hover:text-gold ${isActive ? "text-gold" : "text-muted-foreground"}`}>{t("Услуги")}</NavLink>
             <NavLink to="/masters" className={({ isActive }) => `text-sm font-medium whitespace-nowrap transition-colors hover:text-gold ${isActive ? "text-gold" : "text-muted-foreground"}`}>{t("Мастера")}</NavLink>
@@ -123,7 +125,7 @@ function Layout() {
         </div>
 
         {mobileMenuOpen && (
-          <div className="lg:hidden absolute top-20 left-0 w-full bg-pearl border-b border-rose-100 p-6 flex flex-col gap-4 shadow-lg">
+          <div className="allure-mobile-menu lg:hidden absolute top-20 left-0 w-full border-b p-6 flex flex-col gap-4 shadow-lg backdrop-blur-xl">
             <button onClick={() => { setSearchOpen(true); setMobileMenuOpen(false); }} className="text-lg font-medium text-foreground text-left flex items-center gap-2">
               <Search className="size-5" /> {t("Поиск")}
             </button>
@@ -158,11 +160,13 @@ function Layout() {
       </header>
 
       <main className="flex-1 flex flex-col">
-        <Outlet context={{ openBooking, rebook, openAuth: () => setAuthOpen(true) }} />
+        <div key={location.pathname} className="page-transition">
+          <Outlet context={{ openBooking, rebook, openAuth: () => setAuthOpen(true) }} />
+        </div>
       </main>
 
       {/* Footer */}
-      <footer className="bg-rose-50 border-t border-rose-100 py-12 px-6">
+      <footer className="allure-footer py-12 px-6">
         <div className="max-w-7xl mx-auto flex flex-col md:grid md:grid-cols-3 items-center gap-6 md:gap-0">
           <div className="flex justify-center md:justify-self-start">
             <div className="text-xl font-serif text-gold flex items-center gap-2">

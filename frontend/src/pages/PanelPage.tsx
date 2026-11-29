@@ -17,6 +17,7 @@ import {
   LayoutGrid,
   MessageSquareText,
   Package,
+  Printer,
   Receipt,
   RotateCcw,
   Scissors,
@@ -135,15 +136,15 @@ const chipCls = (active: boolean) =>
 
 /** Статус прямо в строке: цветная «таблетка» с иконкой, внутри — выпадающий список */
 function StatusSelect({ status, onChange }: { status: Booking["status"]; onChange: (s: Booking["status"]) => void }) {
-  const { cls, icon: Icon } = BOOKING_STATUS[status]
+  const { icon: Icon } = BOOKING_STATUS[status]
   return (
-    <span className={`inline-flex items-center gap-1 pl-2.5 pr-1 rounded-full border text-xs font-medium ${cls}`}>
+    <span className={`booking-status booking-status--${status} inline-flex items-center gap-1 pl-2.5 pr-2 rounded-full border text-xs font-semibold`}>
       <Icon className="size-3.5 shrink-0" />
       <select
         value={status}
         onChange={(e) => onChange(e.target.value as Booking["status"])}
         aria-label="Статус записи"
-        className="bg-transparent py-1 focus:outline-none cursor-pointer"
+        className="booking-status__select appearance-none bg-transparent py-1 focus:outline-none cursor-pointer"
       >
         {Object.entries(BOOKING_STATUS).map(([value, s]) => (
           <option key={value} value={value}>
@@ -201,7 +202,7 @@ function BookingsSection() {
     ])
 
   return (
-    <div>
+    <div className="bookings-admin-page">
       <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
         <h1 className="text-3xl font-serif text-foreground">Записи</h1>
         <div className="flex flex-wrap items-center gap-2">
@@ -255,7 +256,17 @@ function BookingsSection() {
           {periodLabel(mode, range)} · {rows.length} зап. · {formatPrice(String(revenue))}
           {pending > 0 && <span className="ml-2 text-yellow-800">· ждут подтверждения: {pending}</span>}
         </p>
-        {exportButton(exportCsv, rows.length === 0)}
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => window.print()}
+            disabled={rows.length === 0}
+            className="inline-flex items-center gap-2 rounded-full border border-gold/50 px-4 py-2 text-sm font-medium text-gold-dark hover:bg-gold/10 disabled:cursor-not-allowed disabled:opacity-40 print:hidden"
+          >
+            <Printer className="size-4" /> Печать
+          </button>
+          {exportButton(exportCsv, rows.length === 0)}
+        </div>
       </div>
 
       {!data && <Loader q={{ error, reload }} />}
@@ -1187,7 +1198,7 @@ function StockSection() {
     <CrudTable
       title="Склад"
       endpoint="/finance/stock/"
-      rowClass={(r) => (isLow(r) ? "bg-rose-50/60" : "")}
+      rowClass={(r) => (isLow(r) ? "stock-low-row" : "")}
       fields={[
         { name: "name", label: "Название", validate: required },
         {
@@ -1205,7 +1216,7 @@ function StockSection() {
           type: "number",
           render: (r) => (
             <span className="whitespace-nowrap">
-              {r.quantity} {r.unit} {isLow(r) && badge("заканчивается", "ml-2 bg-rose-50 text-rose-600 border-rose-200")}
+              {r.quantity} {r.unit} {isLow(r) && badge("Мало на складе", "stock-low-badge ml-2")}
             </span>
           ),
         },
@@ -1271,7 +1282,7 @@ export function PanelLayout() {
   }
 
   return (
-    <div className="flex-1 bg-pearl pb-24">
+    <div className="allure-admin-theme flex-1 pb-24">
       <div className="max-w-7xl mx-auto px-6 pt-10 flex flex-col md:flex-row gap-8">
         <aside className="md:w-60 shrink-0">
           <p className="hidden md:block px-4 mb-3 text-xs font-medium uppercase tracking-wider text-muted-foreground">

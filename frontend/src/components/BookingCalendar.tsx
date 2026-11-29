@@ -96,14 +96,8 @@ export function BookingCalendar({ serviceId, employeeId, bookingId, value, onCha
               title={hint}
               aria-label={`${formatDayMonth(iso)}${hint ? `: ${hint}` : ""}`}
               aria-pressed={iso === value}
-              className={`relative aspect-square rounded-full flex items-center justify-center text-sm ${
-                iso === value
-                  ? "bg-gold text-white font-medium"
-                  : free
-                    ? "hover:bg-rose-50 text-foreground"
-                    : holiday
-                      ? "bg-rose-50 text-rose-300 cursor-not-allowed"
-                      : "text-muted-foreground/40 cursor-not-allowed"
+              className={`allure-day relative aspect-square rounded-full flex items-center justify-center text-sm ${
+                iso === value ? "is-selected" : free ? "is-free" : holiday ? "is-holiday" : "is-off"
               }`}
             >
               {i + 1}
@@ -136,9 +130,7 @@ export function SlotPicker({ slots, value, onChange }: { slots: string[]; value:
           key={t}
           onClick={() => onChange(t)}
           aria-pressed={t === value}
-          className={`px-5 py-2.5 rounded-full text-sm font-medium border transition-colors ${
-            t === value ? "bg-gold border-gold text-white" : "bg-white border-gold text-gold hover:bg-gold/10"
-          }`}
+          className={`allure-slot px-5 py-2.5 rounded-full text-sm font-medium border ${t === value ? "is-selected" : ""}`}
         >
           {t}
         </button>

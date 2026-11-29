@@ -190,10 +190,10 @@ export function BookingWizard({ onClose, onBooked, onLogin, prefill }: BookingWi
   }
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-black/40 backdrop-blur-sm">
-      <div className="bg-rose-50 w-full max-w-2xl rounded-[2rem] shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+    <div className="allure-modal-theme fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-black/70 backdrop-blur-sm">
+      <div className="allure-modal-panel w-full max-w-2xl rounded-[2rem] shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
         {/* Header */}
-        <div className="bg-white p-6 border-b border-rose-100 flex items-center justify-between shrink-0">
+        <div className="allure-modal-header p-6 border-b flex items-center justify-between shrink-0">
           <div className="flex flex-col">
             <h2 className="text-2xl font-serif text-foreground">{t("Запись")}</h2>
             <div className="flex items-center gap-2 mt-2">

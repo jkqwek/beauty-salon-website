@@ -7,7 +7,7 @@ import {
   useNavigation,
   useLocation,
 } from "react-router"
-import { Sparkles, Calendar, Menu, X, LogOut, Globe, Search } from "lucide-react"
+import { Calendar, Menu, X, LogOut, Globe, Search } from "lucide-react"
 import { useEffect, useState } from "react"
 import { HomePage } from "./pages/HomePage"
 import { MastersPage } from "./pages/MastersPage"
@@ -52,10 +52,17 @@ function Layout() {
   const next = user?.next_booking
   const soon =
     next && hoursUntil(next.date, next.start_time) <= 24
-      ? t("Запись {day} в {time}", { day: relativeDay(next.date), time: formatTime(next.start_time) })
+      ? t("Запись {day} в {time}", {
+          day: relativeDay(next.date),
+          time: formatTime(next.start_time),
+        })
       : null
+
   const dot = (
-    <span className="absolute top-0 right-0 size-3 rounded-full bg-gold ring-2 ring-pearl" aria-hidden="true" />
+    <span
+      className="absolute top-0 right-0 size-3 rounded-full bg-gold ring-2 ring-pearl"
+      aria-hidden="true"
+    />
   )
 
   const openBooking = () => setBookingOpen(true)
@@ -74,86 +81,276 @@ function Layout() {
   return (
     <div className="allure-site min-h-screen flex flex-col relative overflow-x-clip bg-pearl text-foreground selection:bg-gold/20 selection:text-gold">
       <LoadingIndicator />
-      <ScrollToHash /> 
+      <ScrollToHash />
 
       {/* Header */}
       <header className="allure-header sticky top-0 z-50 w-full backdrop-blur-xl border-b">
         <div className="allure-header-inner max-w-7xl mx-auto px-6 h-20 grid grid-cols-[1fr_auto_1fr] items-center gap-4">
-          <NavLink to="/" className="allure-brand text-2xl font-serif flex items-center gap-2 justify-self-start">
-            <Sparkles className="size-5" />
-            <span>Allure</span>
+          <NavLink
+            to="/"
+            className="allure-brand flex items-center gap-3 justify-self-start"
+          >
+            <img
+              src="/logo.png"
+              alt="Allure"
+              className="h-11 w-11 object-contain"
+            />
+            <span className="text-2xl font-serif">Allure</span>
           </NavLink>
 
           <nav className="allure-nav hidden lg:flex items-center justify-center gap-8">
-            <NavLink to="/" className={({ isActive }) => `text-sm font-medium whitespace-nowrap transition-colors hover:text-gold ${isActive ? "text-gold" : "text-muted-foreground"}`}>{t("Главная")}</NavLink>
-            <NavLink to="/services" className={({ isActive }) => `text-sm font-medium whitespace-nowrap transition-colors hover:text-gold ${isActive ? "text-gold" : "text-muted-foreground"}`}>{t("Услуги")}</NavLink>
-            <NavLink to="/masters" className={({ isActive }) => `text-sm font-medium whitespace-nowrap transition-colors hover:text-gold ${isActive ? "text-gold" : "text-muted-foreground"}`}>{t("Мастера")}</NavLink>
-            <NavLink to="/reviews" className={({ isActive }) => `text-sm font-medium whitespace-nowrap transition-colors hover:text-gold ${isActive ? "text-gold" : "text-muted-foreground"}`}>{t("Отзывы")}</NavLink>
-            <NavLink to="/about" className={({ isActive }) => `text-sm font-medium whitespace-nowrap transition-colors hover:text-gold ${isActive ? "text-gold" : "text-muted-foreground"}`}>{t("О нас")}</NavLink>
+            <NavLink
+              to="/"
+              className={({ isActive }) =>
+                `text-sm font-medium whitespace-nowrap transition-colors hover:text-gold ${
+                  isActive ? "text-gold" : "text-muted-foreground"
+                }`
+              }
+            >
+              {t("Главная")}
+            </NavLink>
+
+            <NavLink
+              to="/services"
+              className={({ isActive }) =>
+                `text-sm font-medium whitespace-nowrap transition-colors hover:text-gold ${
+                  isActive ? "text-gold" : "text-muted-foreground"
+                }`
+              }
+            >
+              {t("Услуги")}
+            </NavLink>
+
+            <NavLink
+              to="/masters"
+              className={({ isActive }) =>
+                `text-sm font-medium whitespace-nowrap transition-colors hover:text-gold ${
+                  isActive ? "text-gold" : "text-muted-foreground"
+                }`
+              }
+            >
+              {t("Мастера")}
+            </NavLink>
+
+            <NavLink
+              to="/reviews"
+              className={({ isActive }) =>
+                `text-sm font-medium whitespace-nowrap transition-colors hover:text-gold ${
+                  isActive ? "text-gold" : "text-muted-foreground"
+                }`
+              }
+            >
+              {t("Отзывы")}
+            </NavLink>
+
+            <NavLink
+              to="/about"
+              className={({ isActive }) =>
+                `text-sm font-medium whitespace-nowrap transition-colors hover:text-gold ${
+                  isActive ? "text-gold" : "text-muted-foreground"
+                }`
+              }
+            >
+              {t("О нас")}
+            </NavLink>
+
             {user?.is_staff && (
-              <NavLink to="/panel" className={({ isActive }) => `text-sm font-medium whitespace-nowrap transition-colors hover:text-gold ${isActive ? "text-gold" : "text-muted-foreground"}`}>{t("Панель")}</NavLink>
+              <NavLink
+                to="/panel"
+                className={({ isActive }) =>
+                  `text-sm font-medium whitespace-nowrap transition-colors hover:text-gold ${
+                    isActive ? "text-gold" : "text-muted-foreground"
+                  }`
+                }
+              >
+                {t("Панель")}
+              </NavLink>
             )}
           </nav>
 
           <div className="hidden lg:flex items-center gap-3 xl:gap-4 justify-self-end">
-            <button onClick={() => setSearchOpen(true)} title={t("Поиск по услугам и мастерам")} aria-label={t("Поиск")} className="p-2 text-muted-foreground hover:text-gold transition-colors">
+            <button
+              onClick={() => setSearchOpen(true)}
+              title={t("Поиск по услугам и мастерам")}
+              aria-label={t("Поиск")}
+              className="p-2 text-muted-foreground hover:text-gold transition-colors"
+            >
               <Search className="size-5" />
             </button>
+
             <LangSwitch />
+
             {user ? (
               <>
-                <NavLink to="/profile" title={soon ?? t("Личный кабинет")} aria-label={soon ? `${t("Личный кабинет")}. ${soon}` : t("Личный кабинет")} className="relative rounded-full hover:ring-2 hover:ring-gold/40 transition-shadow">
-                  <Avatar src={user.avatar} name={[user.first_name, user.last_name].filter(Boolean).join(" ") || user.username} className="size-9 text-xs" />
+                <NavLink
+                  to="/profile"
+                  title={soon ?? t("Личный кабинет")}
+                  aria-label={
+                    soon
+                      ? `${t("Личный кабинет")}. ${soon}`
+                      : t("Личный кабинет")
+                  }
+                  className="relative rounded-full hover:ring-2 hover:ring-gold/40 transition-shadow"
+                >
+                  <Avatar
+                    src={user.avatar}
+                    name={
+                      [user.first_name, user.last_name].filter(Boolean).join(" ") ||
+                      user.username
+                    }
+                    className="size-9 text-xs"
+                  />
                   {soon && dot}
                 </NavLink>
-                <button onClick={() => setLogoutOpen(true)} title={t("Выйти")} className="p-2 text-muted-foreground hover:text-gold transition-colors">
+
+                <button
+                  onClick={() => setLogoutOpen(true)}
+                  title={t("Выйти")}
+                  className="p-2 text-muted-foreground hover:text-gold transition-colors"
+                >
                   <LogOut className="size-5" />
                 </button>
               </>
             ) : (
-              <button onClick={() => setAuthOpen(true)} className="text-sm font-medium text-muted-foreground hover:text-gold transition-colors whitespace-nowrap">
+              <button
+                onClick={() => setAuthOpen(true)}
+                className="text-sm font-medium text-muted-foreground hover:text-gold transition-colors whitespace-nowrap"
+              >
                 {t("Войти")}
               </button>
             )}
-            <button onClick={openBooking} className="bg-gold hover:bg-gold-hover text-white px-6 py-2.5 rounded-full text-sm font-medium transition-all shadow-sm hover:shadow-md whitespace-nowrap">
+
+            <button
+              onClick={openBooking}
+              className="bg-gold hover:bg-gold-hover text-white px-6 py-2.5 rounded-full text-sm font-medium transition-all shadow-sm hover:shadow-md whitespace-nowrap"
+            >
               {t("Записаться")}
             </button>
           </div>
 
-          <button className="lg:hidden p-2 text-muted-foreground justify-self-end col-start-3" onClick={() => setMobileMenuOpen(!mobileMenuOpen)} aria-label={t("Меню")}>
-            {mobileMenuOpen ? <X className="size-6" /> : <Menu className="size-6" />}
+          <button
+            className="lg:hidden p-2 text-muted-foreground justify-self-end col-start-3"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label={t("Меню")}
+          >
+            {mobileMenuOpen ? (
+              <X className="size-6" />
+            ) : (
+              <Menu className="size-6" />
+            )}
           </button>
         </div>
 
         {mobileMenuOpen && (
           <div className="allure-mobile-menu lg:hidden absolute top-20 left-0 w-full border-b p-6 flex flex-col gap-4 shadow-lg backdrop-blur-xl">
-            <button onClick={() => { setSearchOpen(true); setMobileMenuOpen(false); }} className="text-lg font-medium text-foreground text-left flex items-center gap-2">
+            <button
+              onClick={() => {
+                setSearchOpen(true)
+                setMobileMenuOpen(false)
+              }}
+              className="text-lg font-medium text-foreground text-left flex items-center gap-2"
+            >
               <Search className="size-5" /> {t("Поиск")}
             </button>
-            <NavLink to="/" onClick={() => setMobileMenuOpen(false)} className="text-lg font-medium text-foreground">{t("Главная")}</NavLink>
-            <NavLink to="/services" onClick={() => setMobileMenuOpen(false)} className="text-lg font-medium text-foreground">{t("Услуги")}</NavLink>
-            <NavLink to="/masters" onClick={() => setMobileMenuOpen(false)} className="text-lg font-medium text-foreground">{t("Мастера")}</NavLink>
-            <NavLink to="/reviews" onClick={() => setMobileMenuOpen(false)} className="text-lg font-medium text-foreground">{t("Отзывы")}</NavLink>
-            <NavLink to="/about" onClick={() => setMobileMenuOpen(false)} className="text-lg font-medium text-foreground">{t("О нас")}</NavLink>
-            <NavLink to="/profile" onClick={() => setMobileMenuOpen(false)} className="text-lg font-medium text-foreground flex items-center gap-2">
+
+            <NavLink
+              to="/"
+              onClick={() => setMobileMenuOpen(false)}
+              className="text-lg font-medium text-foreground"
+            >
+              {t("Главная")}
+            </NavLink>
+
+            <NavLink
+              to="/services"
+              onClick={() => setMobileMenuOpen(false)}
+              className="text-lg font-medium text-foreground"
+            >
+              {t("Услуги")}
+            </NavLink>
+
+            <NavLink
+              to="/masters"
+              onClick={() => setMobileMenuOpen(false)}
+              className="text-lg font-medium text-foreground"
+            >
+              {t("Мастера")}
+            </NavLink>
+
+            <NavLink
+              to="/reviews"
+              onClick={() => setMobileMenuOpen(false)}
+              className="text-lg font-medium text-foreground"
+            >
+              {t("Отзывы")}
+            </NavLink>
+
+            <NavLink
+              to="/about"
+              onClick={() => setMobileMenuOpen(false)}
+              className="text-lg font-medium text-foreground"
+            >
+              {t("О нас")}
+            </NavLink>
+
+            <NavLink
+              to="/profile"
+              onClick={() => setMobileMenuOpen(false)}
+              className="text-lg font-medium text-foreground flex items-center gap-2"
+            >
               {t("Профиль")}
               {soon && (
                 <span className="flex items-center gap-1.5 text-sm font-normal text-gold-dark">
-                  <span className="size-2.5 rounded-full bg-gold" aria-hidden="true" />
+                  <span
+                    className="size-2.5 rounded-full bg-gold"
+                    aria-hidden="true"
+                  />
                   {soon}
                 </span>
               )}
             </NavLink>
+
             {user?.is_staff && (
-              <NavLink to="/panel" onClick={() => setMobileMenuOpen(false)} className="text-lg font-medium text-foreground">{t("Панель")}</NavLink>
+              <NavLink
+                to="/panel"
+                onClick={() => setMobileMenuOpen(false)}
+                className="text-lg font-medium text-foreground"
+              >
+                {t("Панель")}
+              </NavLink>
             )}
+
             <LangSwitch className="text-lg text-foreground" />
+
             {user ? (
-              <button onClick={() => { setLogoutOpen(true); setMobileMenuOpen(false); }} className="text-lg font-medium text-foreground text-left">{t("Выйти")}</button>
+              <button
+                onClick={() => {
+                  setLogoutOpen(true)
+                  setMobileMenuOpen(false)
+                }}
+                className="text-lg font-medium text-foreground text-left"
+              >
+                {t("Выйти")}
+              </button>
             ) : (
-              <button onClick={() => { setAuthOpen(true); setMobileMenuOpen(false); }} className="text-lg font-medium text-foreground text-left">{t("Войти")}</button>
+              <button
+                onClick={() => {
+                  setAuthOpen(true)
+                  setMobileMenuOpen(false)
+                }}
+                className="text-lg font-medium text-foreground text-left"
+              >
+                {t("Войти")}
+              </button>
             )}
-            <button onClick={() => { openBooking(); setMobileMenuOpen(false); }} className="bg-gold text-white px-6 py-3 rounded-full text-center font-medium mt-4">
+
+            <button
+              onClick={() => {
+                openBooking()
+                setMobileMenuOpen(false)
+              }}
+              className="bg-gold text-white px-6 py-3 rounded-full text-center font-medium mt-4"
+            >
               {t("Записаться")}
             </button>
           </div>
@@ -162,48 +359,155 @@ function Layout() {
 
       <main className="flex-1 flex flex-col">
         <div key={location.pathname} className="page-transition">
-          <Outlet context={{ openBooking, rebook, openAuth: () => setAuthOpen(true) }} />
+          <Outlet
+            context={{
+              openBooking,
+              rebook,
+              openAuth: () => setAuthOpen(true),
+            }}
+          />
         </div>
       </main>
 
+
       {/* Footer */}
-      <footer className="allure-footer py-12 px-6">
-        <div className="max-w-7xl mx-auto flex flex-col md:grid md:grid-cols-3 items-center gap-6 md:gap-0">
-          <div className="flex justify-center md:justify-self-start">
-            <div className="text-xl font-serif text-gold flex items-center gap-2">
-              <Sparkles className="size-5" />
-              Allure
+      <footer className="allure-footer relative overflow-hidden border-t border-[#c6a66b]/20 bg-[#171619] px-6 pt-10 pb-5 text-[#f3f0eb]">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(198,166,107,0.06),transparent_45%)]" />
+
+        <div className="relative mx-auto max-w-5xl">
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_0.9fr] lg:gap-8">
+
+            {/* Бренд */}
+            <div className="max-w-xs">
+              <NavLink to="/" className="inline-flex items-center gap-2.5">
+                <img
+                  src="/logo.png"
+                  alt="Allure"
+                  className="h-12 w-12 object-contain"
+                />
+                <span className="font-serif text-2xl tracking-wide text-[#f3f0eb]">
+                  Allure
+                </span>
+              </NavLink>
+
+              <p className="mt-3 text-xs leading-6 text-[#aaa0a5]">
+                {t("Пространство красоты, заботы о себе и гармонии.")}
+              </p>
+
+              <p className="mt-4 text-[9px] uppercase tracking-[0.25em] text-[#c6a66b]">
+                Beauty Salon
+              </p>
+            </div>
+
+            {/* Услуги */}
+            <div>
+              <h3 className="mb-4 font-serif text-base text-[#e4c98f]">
+                {t("Услуги")}
+              </h3>
+
+              <div className="flex flex-col items-start gap-3 text-xs text-[#aaa0a5]">
+                <NavLink to="/services" className="hover:text-[#e4c98f] transition-colors">
+                  {t("Все услуги")}
+                </NavLink>
+                <NavLink to="/services" className="hover:text-[#e4c98f] transition-colors">
+                  {t("Волосы")}
+                </NavLink>
+                <NavLink to="/services" className="hover:text-[#e4c98f] transition-colors">
+                  {t("Ногти")}
+                </NavLink>
+                <NavLink to="/services" className="hover:text-[#e4c98f] transition-colors">
+                  {t("Кожа и уход")}
+                </NavLink>
+                <NavLink to="/services" className="hover:text-[#e4c98f] transition-colors">
+                  {t("Массаж")}
+                </NavLink>
+              </div>
+            </div>
+
+            {/* Полезное */}
+            <div>
+              <h3 className="mb-4 font-serif text-base text-[#e4c98f]">
+                {t("Полезное")}
+              </h3>
+
+              <div className="flex flex-col items-start gap-3 text-xs text-[#aaa0a5]">
+                <NavLink to="/about" className="hover:text-[#e4c98f] transition-colors">
+                  {t("О нас")}
+                </NavLink>
+                <NavLink to="/masters" className="hover:text-[#e4c98f] transition-colors">
+                  {t("Наши мастера")}
+                </NavLink>
+                <NavLink to="/reviews" className="hover:text-[#e4c98f] transition-colors">
+                  {t("Отзывы")}
+                </NavLink>
+                <NavLink to="/gift" className="hover:text-[#e4c98f] transition-colors">
+                  {t("Сертификаты")}
+                </NavLink>
+                <NavLink to="/partners" className="hover:text-[#e4c98f] transition-colors">
+                  {t("Партнёрам")}
+                </NavLink>
+                <NavLink to="/vacancies" className="hover:text-[#e4c98f] transition-colors">
+                  {t("Вакансии")}
+                </NavLink>
+              </div>
+            </div>
+
+            {/* Социальные сети */}
+            <div>
+              <h3 className="mb-4 font-serif text-base text-[#e4c98f]">
+                {t("Мы в соцсетях")}
+              </h3>
+
+              <div className="flex flex-col items-start gap-3 text-xs text-[#aaa0a5]">
+                <a
+                  href="ВСТАВЬ_ССЫЛКУ_НА_VK"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#e4c98f] transition-colors"
+                >
+                  ВКонтакте ↗
+                </a>
+                <a
+                  href="ВСТАВЬ_ССЫЛКУ_НА_TELEGRAM"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#e4c98f] transition-colors"
+                >
+                  Telegram ↗
+                </a>
+              </div>
+
+              <button
+                onClick={() => setBugReportOpen(true)}
+                className="mt-6 text-left text-[11px] text-[#aaa0a5] hover:text-[#d99aae] transition-colors"
+              >
+                {t("Сообщить об ошибке")}
+              </button>
             </div>
           </div>
-          <p className="text-muted-foreground text-sm text-center md:justify-self-center">
-            {t("© 2026 Allure Beauty Salon. Все права защищены.")}
-          </p>
-          
-          <div className="flex flex-wrap justify-center md:justify-end items-center gap-x-4 gap-y-3 text-sm text-muted-foreground">
-            {/* Навигация */}
-            <NavLink to="/about" className="hover:text-gold transition-colors">{t("О нас")}</NavLink>
-            <NavLink to="/vacancies" className="hover:text-gold transition-colors">{t("Вакансии")}</NavLink>
-            <NavLink to="/partners" className="hover:text-gold transition-colors">{t("Партнёрам")}</NavLink>
-            <NavLink to="/gift" className="hover:text-gold transition-colors">{t("Сертификаты")}</NavLink>
-            <NavLink to="/#location" className="hover:text-gold transition-colors">{t("Как добраться")}</NavLink>
 
-            <div className="flex gap-x-4 items-center">
-              <span className="hover:text-gold cursor-pointer transition-colors">{t("ВКонтакте")}</span>
-              <span className="hover:text-gold cursor-pointer transition-colors">Telegram</span>
-            </div>
+          {/* Нижняя часть */}
+          <div className="mt-9 flex flex-col gap-3 border-t border-[#c6a66b]/15 pt-5 text-[11px] text-[#8f858b] sm:flex-row sm:items-center sm:justify-between">
+            <p>
+              {t("© 2026 Allure Beauty Salon. Все права защищены.")}
+            </p>
 
-            <button
-              onClick={() => setBugReportOpen(true)}
-              className="hover:text-rose-500 transition-colors md:border-l border-rose-200 md:pl-4"
+            <a
+              href="/privacy"
+              className="hover:text-[#e4c98f] transition-colors"
             >
-              {t("Сообщить об ошибке")}
-            </button>
+              {t("Политика конфиденциальности")}
+            </a>
           </div>
         </div>
       </footer>
 
+
       {/* Sticky Book Now Button */}
-      <button onClick={openBooking} className="fixed bottom-6 right-6 lg:hidden z-50 bg-gold text-white p-4 rounded-full shadow-lg hover:bg-gold-hover transition-transform hover:scale-105 active:scale-95">
+      <button
+        onClick={openBooking}
+        className="fixed bottom-6 right-6 lg:hidden z-50 bg-gold text-white p-4 rounded-full shadow-lg hover:bg-gold-hover transition-transform hover:scale-105 active:scale-95"
+      >
         <Calendar className="size-6" />
       </button>
 
@@ -234,7 +538,12 @@ function Layout() {
                   time: formatTime(b.start_time),
                 },
               )
-              toast(text, guest ? undefined : { to: "/profile?tab=bookings", label: t("Мои записи") })
+              toast(
+                text,
+                guest
+                  ? undefined
+                  : { to: "/profile?tab=bookings", label: t("Мои записи") },
+              )
             }}
           />
         ))}
@@ -310,7 +619,6 @@ export default function App() {
   )
 }
 
-
 function LoadingIndicator() {
   const navigation = useNavigation()
   const [documentLoading, setDocumentLoading] = useState(
@@ -325,12 +633,15 @@ function LoadingIndicator() {
   })
 
   const isLoading = documentLoading || navigation.state !== "idle"
+
   return (
     <div
       className={`page-loading-track ${isLoading ? "is-loading" : ""}`}
       role="progressbar"
       aria-label={t("Загрузка страницы")}
-      aria-valuetext={isLoading ? t("Страница загружается") : t("Загрузка завершена")}
+      aria-valuetext={
+        isLoading ? t("Страница загружается") : t("Загрузка завершена")
+      }
       aria-hidden={!isLoading}
     >
       <span />
@@ -340,12 +651,15 @@ function LoadingIndicator() {
 
 function LangSwitch({ className = "text-sm" }: { className?: string }) {
   const { lang, setLang } = useLang()
+
   return (
     <button
       onClick={() => setLang(lang === "ru" ? "en" : "ru")}
       title={t("Сменить язык")}
       aria-label={t("Сменить язык")}
-      className={`inline-flex items-center gap-1.5 font-medium hover:text-gold transition-colors ${className} ${className.includes("text-foreground") ? "" : "text-muted-foreground"}`}
+      className={`inline-flex items-center gap-1.5 font-medium hover:text-gold transition-colors ${className} ${
+        className.includes("text-foreground") ? "" : "text-muted-foreground"
+      }`}
     >
       <Globe className="size-4" /> {lang === "ru" ? "EN" : "RU"}
     </button>
@@ -364,7 +678,11 @@ function BlockedNotice({ onClose }: { onClose: () => void }) {
         <h2 id="blocked-title" className="text-2xl font-serif text-foreground">
           {t("Запись недоступна")}
         </h2>
-        <p className="text-muted-foreground">{t("Онлайн-запись недоступна. Свяжитесь с салоном.")}</p>
+
+        <p className="text-muted-foreground">
+          {t("Онлайн-запись недоступна. Свяжитесь с салоном.")}
+        </p>
+
         <button
           onClick={onClose}
           autoFocus

@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Employee, Promotion, Service, ServiceSuggestion
+from .models import (Employee, Promotion, Service, ServiceSuggestion, PortfolioWork, ServiceCategoryVisual, SiteVisualSettings)
 
 
 def duplicate_services(modeladmin, request, queryset):
@@ -46,3 +46,25 @@ class ServiceSuggestionAdmin(admin.ModelAdmin):
     def mark_processed(self, request, queryset):
         updated = queryset.update(is_processed=True)
         self.message_user(request, f"Отмечено обработанными: {updated}")
+
+@admin.register(PortfolioWork)
+class PortfolioWorkAdmin(admin.ModelAdmin):
+    list_display = ("title", "employee", "is_active", "sort_order", "created_at")
+    list_filter = ("is_active", "employee")
+    list_editable = ("is_active", "sort_order")
+    search_fields = ("title", "employee__full_name")
+
+
+@admin.register(ServiceCategoryVisual)
+class ServiceCategoryVisualAdmin(admin.ModelAdmin):
+    list_display = ("category",)
+    search_fields = ("category",)
+
+
+@admin.register(SiteVisualSettings)
+class SiteVisualSettingsAdmin(admin.ModelAdmin):
+    def has_add_permission(self, request):
+        return not SiteVisualSettings.objects.exists()
+
+    def has_delete_permission(self, request, obj=None):
+        return False

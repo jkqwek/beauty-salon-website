@@ -8,7 +8,6 @@ import {
   Clock,
   Scale,
   Sparkles,
-  CalendarDays,
 } from "lucide-react"
 
 import {
@@ -22,10 +21,6 @@ import { useCompare } from "@/lib/compare"
 import { formatDuration } from "@/lib/format"
 import { t } from "@/lib/i18n"
 
-import hairImage from "@/imports/Rostova.png"
-import nailsImage from "@/imports/kravchova.png"
-import skinImage from "@/imports/lin.png"
-import massageImage from "@/imports/tarasov.png"
 import interiorImage from "@/imports/image.png"
 
 import { PriceTag } from "@/components/PriceTag"
@@ -43,7 +38,6 @@ type CategoryInfo = {
   eyebrow: string
   description: string
   longDescription: string
-  image: string
   keys: string[]
 }
 
@@ -56,7 +50,6 @@ const CATEGORY_PRESETS: CategoryInfo[] = [
       "Стрижки, укладки и окрашивания для образа, в котором вы чувствуете себя собой.",
     longDescription:
       "От лёгкого обновления длины до выразительного изменения цвета — подбираем решения с учётом структуры волос, ваших пожеланий и привычного образа жизни. Каждая процедура начинается с внимания к деталям и заканчивается рекомендациями по домашнему уходу.",
-    image: hairImage,
     keys: ["волос", "парикмах", "стриж", "окраш", "уклад"],
   },
   {
@@ -67,7 +60,6 @@ const CATEGORY_PRESETS: CategoryInfo[] = [
       "Маникюр и педикюр, аккуратный уход и эстетика до кончиков пальцев.",
     longDescription:
       "Продуманный ногтевой сервис — это сочетание бережного ухода, чистой техники и дизайна, который подходит именно вам. Выберите лаконичное покрытие или добавьте индивидуальный акцент.",
-    image: nailsImage,
     keys: ["ногт", "маник", "педик"],
   },
   {
@@ -78,7 +70,6 @@ const CATEGORY_PRESETS: CategoryInfo[] = [
       "Уходовые процедуры для свежести, комфорта и естественного сияния кожи.",
     longDescription:
       "Уход за кожей начинается с понимания её потребностей. Мы собрали процедуры, которые помогают поддерживать ощущение свежести и комфорта. Подход и интенсивность ухода можно подобрать вместе со специалистом.",
-    image: skinImage,
     keys: ["кож", "лиц", "космет", "чистк", "пилинг", "бров", "ресниц"],
   },
   {
@@ -89,7 +80,6 @@ const CATEGORY_PRESETS: CategoryInfo[] = [
       "Расслабляющие и уходовые процедуры, чтобы переключиться и восстановить силы.",
     longDescription:
       "Выделите время, чтобы замедлиться и уделить внимание своему самочувствию. В категории собраны массажные и spa-процедуры с разной продолжительностью и направленностью.",
-    image: massageImage,
     keys: ["массаж", "спа", "spa", "тело"],
   },
 ]
@@ -131,7 +121,6 @@ function getCategoryInfo(category: string): CategoryInfo {
     eyebrow: "Уход и внимание к деталям",
     description: `Профессиональные процедуры категории «${category}» в Allure Beauty Salon.`,
     longDescription: `В этой категории собраны услуги «${category}». Ознакомьтесь с описаниями, стоимостью и продолжительностью процедур, чтобы выбрать подходящий вариант.`,
-    image: interiorImage,
     keys: [],
   }
 }
@@ -154,6 +143,9 @@ export function ServiceCategoryPage() {
   }>()
 
   const { data, loading, error, reload } = useApi(catalogApi.services)
+
+  // Баннеры категорий, загруженные через админ-панель
+  const { data: categoryVisuals } = useApi(catalogApi.categoryVisuals)
 
   const [activeTag, setActiveTag] = useState<ServiceTag | null>(null)
 
@@ -182,7 +174,15 @@ export function ServiceCategoryPage() {
       !activeTag || (service.tags ?? []).includes(activeTag),
   )
 
-  const heroImage = info?.image || interiorImage
+  // Ищем баннер по названию категории из базы данных
+  const categoryVisual = categoryVisuals?.find(
+    (visual) =>
+      normalizeCategory(visual.category) ===
+      normalizeCategory(categoryName || info?.name || ""),
+  )
+
+  // Если баннер не загружен, используем запасную фотографию
+  const heroImage = categoryVisual?.image || interiorImage
 
   const toggleCompare = (id: number) => {
     if (!compare.toggle(id)) {

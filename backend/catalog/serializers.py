@@ -6,7 +6,7 @@ from django.utils import timezone
 from rest_framework import serializers
 
 from config.images import RelativeImageField
-from .models import SERVICE_TAGS, Employee, Promotion, Service, ServiceSuggestion, price_on
+from .models import SERVICE_TAGS, Employee, Promotion, Service, ServiceSuggestion, PortfolioWork, ServiceCategoryVisual, SiteVisualSettings, price_on
 
 
 class ServiceSerializer(serializers.ModelSerializer):
@@ -104,3 +104,27 @@ class ServiceSuggestionSerializer(serializers.ModelSerializer):
                 "Укажите телефон или email, по которому с вами можно связаться."
             )
         return value
+
+class PortfolioWorkSerializer(serializers.ModelSerializer):
+    image = RelativeImageField()
+    master = serializers.CharField(source="employee.full_name", read_only=True, allow_null=True)
+
+    class Meta:
+        model = PortfolioWork
+        fields = ("id", "title", "employee", "master", "image", "is_active", "sort_order")
+
+
+class ServiceCategoryVisualSerializer(serializers.ModelSerializer):
+    image = serializers.ImageField(required=False, allow_null=True)
+
+    class Meta:
+        model = ServiceCategoryVisual
+        fields = ("id", "category", "image")
+
+
+class SiteVisualSettingsSerializer(serializers.ModelSerializer):
+    banner_image = RelativeImageField()
+
+    class Meta:
+        model = SiteVisualSettings
+        fields = ("banner_image",)

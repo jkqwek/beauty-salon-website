@@ -1,4 +1,3 @@
-
 import { t } from "@/lib/i18n"
 import { useEffect, useMemo, useState } from "react"
 import { NavLink, useOutletContext } from "react-router"
@@ -47,6 +46,20 @@ type Master = {
   specialization?: string | null
   photo?: string | null
   image?: string | null
+}
+
+type CategoryVisual = {
+  id: number
+  category: string
+  image: string | null
+}
+
+type PortfolioItem = {
+  id: number
+  title: string
+  master?: string | null
+  image: string | null
+  is_active?: boolean
 }
 
 type CategoryInfo = {
@@ -152,29 +165,6 @@ function specialties(m: Master): string[] {
     .map((s) => s[0].toUpperCase() + s.slice(1))
 }
 
-const WORKS: Work[] = [
-  {
-    image: heroPhoto,
-    title: "Окрашивание в холодный блонд",
-    master: "Елена Ростова",
-  },
-  {
-    image: heroPhoto,
-    title: "Уход за лицом",
-    master: "София Лин",
-  },
-  {
-    image: heroPhoto,
-    title: "Маникюр с дизайном",
-    master: "Злата Кравцова",
-  },
-  {
-    image: heroPhoto,
-    title: "Расслабляющий массаж",
-    master: "Богдан Тарасов",
-  },
-]
-
 const API_BASE = "/api"
 const MASTERS_PER_PAGE = 4
 
@@ -185,8 +175,13 @@ export function HomePage() {
 
   const [services, setServices] = useState<Service[]>([])
   const [masters, setMasters] = useState<Master[]>([])
+  const [categoryVisuals, setCategoryVisuals] = useState<CategoryVisual[]>([])
+  const [works, setWorks] = useState<Work[]>([])
+
   const [loadingServices, setLoadingServices] = useState(true)
   const [loadingMasters, setLoadingMasters] = useState(true)
+  const [loadingWorks, setLoadingWorks] = useState(true)
+
   const [specialty, setSpecialty] = useState<string | null>(null)
   const [masterPage, setMasterPage] = useState(0)
 
@@ -218,15 +213,27 @@ export function HomePage() {
     })
 
     return Array.from(categoryMap.values()).map(
-      ({ info, services: categoryServices }) => ({
-        ...info,
-        count: categoryServices.length,
-        image:
-          categoryServices.find((service) => service.image)?.image ||
-          info.image,
-      }),
+      ({ info, services: categoryServices }) => {
+        const originalCategory =
+          categoryServices[0]?.category || info.name
+
+        const uploadedCategoryImage = categoryVisuals.find(
+          (visual) =>
+            normalizeCategory(visual.category) ===
+            normalizeCategory(originalCategory),
+        )?.image
+
+        return {
+          ...info,
+          count: categoryServices.length,
+          image:
+            uploadedCategoryImage ||
+            categoryServices.find((service) => service.image)?.image ||
+            info.image,
+        }
+      },
     )
-  }, [services])
+  }, [services, categoryVisuals])
 
   const specialtyOptions = new Map<string, string>()
 
@@ -278,6 +285,60 @@ export function HomePage() {
       )
       .finally(() => {
         if (alive) setLoadingMasters(false)
+      })
+
+    fetch(`${API_BASE}/category-visuals/`)
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((data) => {
+        if (alive) {
+          setCategoryVisuals(unwrapList<CategoryVisual>(data))
+        }
+      })
+      .catch((err) =>
+        console.error(
+          "Не удалось загрузить фотографии категорий:",
+          err,
+        ),
+      )
+
+    // Портфолио
+    fetch(`${API_BASE}/portfolio/`)
+      .then(async (response) => {
+        if (!response.ok) {
+          throw new Error(`Ошибка API: ${response.status}`)
+        }
+
+        return response.json()
+      })
+      .then((data: unknown) => {
+        if (!alive) return
+
+        const items = unwrapList<PortfolioItem>(data)
+
+        console.log("Работы портфолио:", items)
+
+        const loadedWorks: Work[] = items
+          .filter(
+            (item) =>
+              item.is_active !== false &&
+              typeof item.image === "string" &&
+              item.image.trim() !== "",
+          )
+          .map((item) => ({
+            image: item.image!,
+            title: item.title || "Работа мастера",
+            master: item.master || "Команда Allure",
+          }))
+
+        setWorks(loadedWorks)
+      })
+      .catch((error) => {
+        console.error("Не удалось загрузить портфолио:", error)
+
+        if (alive) setWorks([])
+      })
+      .finally(() => {
+        if (alive) setLoadingWorks(false)
       })
 
     return () => {
@@ -694,7 +755,22 @@ export function HomePage() {
           </Reveal>
 
           <Reveal delay={100}>
-            <WorksSlider works={WORKS} />
+            {loadingWorks ? (
+              <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
+                {Array.from({ length: 3 }).map((_, index) => (
+                  <div
+                    key={index}
+                    className="aspect-[4/5] animate-pulse rounded-2xl bg-[#242326]"
+                  />
+                ))}
+              </div>
+            ) : works.length > 0 ? (
+              <WorksSlider works={works} />
+            ) : (
+              <p className="py-10 text-center text-[#aaa0a5]">
+                {t("Работы мастеров скоро появятся.")}
+              </p>
+            )}
           </Reveal>
         </div>
       </section>

@@ -14,9 +14,9 @@ from rest_framework.throttling import ScopedRateThrottle
 from config.images import delete_image, save_image
 
 from bookings.models import ACTIVE_STATUSES
-from .models import Promotion, Service, Employee
+from .models import Promotion, Service, Employee, PortfolioWork, ServiceCategoryVisual, SiteVisualSettings
 from .permissions import IsAdminUser
-from .serializers import EmployeePublicSerializer, EmployeeSerializer, PromotionSerializer, ServiceSerializer, ServiceSuggestionSerializer
+from .serializers import (EmployeePublicSerializer, EmployeeSerializer, PromotionSerializer, ServiceSerializer, ServiceSuggestionSerializer, PortfolioWorkSerializer, ServiceCategoryVisualSerializer, SiteVisualSettingsSerializer)
 
 
 class PublicReadAdminWrite:
@@ -142,3 +142,69 @@ def public_promotions(request):
         }
         for p in promos
     ])
+
+
+class PortfolioWorkViewSet(PublicReadAdminWrite, viewsets.ModelViewSet):
+    queryset = PortfolioWork.objects.select_related("employee").all()
+    serializer_class = PortfolioWorkSerializer
+
+    def get_queryset(self):
+        qs = super().get_queryset()
+        if not self.request.user.is_staff:
+            qs = qs.filter(is_active=True)
+        return qs
+
+    def perform_create(self, serializer):
+        work = serializer.save(is_active=True)
+
+        uploaded_image = self.request.FILES.get("image")
+
+        if uploaded_image:
+            save_image(work, "image", uploaded_image)
+
+    @action(
+        detail=True,
+        methods=["put", "delete"],
+        parser_classes=[MultiPartParser],
+    )
+    def image(self, request, pk=None):
+        """Загрузка, замена и удаление фотографии работы мастера."""
+        work = self.get_object()
+
+        if request.method == "PUT":
+            uploaded_image = request.FILES.get("image")
+
+            if not uploaded_image:
+                raise ValidationError({"image": "Выберите фотографию."})
+
+            save_image(work, "image", uploaded_image)
+        else:
+            delete_image(work, "image")
+
+        return Response(
+            self.get_serializer(work, context={"request": request}).data
+        )
+
+
+
+class ServiceCategoryVisualViewSet(PublicReadAdminWrite, viewsets.ModelViewSet):
+    queryset = ServiceCategoryVisual.objects.all()
+    serializer_class = ServiceCategoryVisualSerializer
+
+
+class SiteVisualSettingsViewSet(PublicReadAdminWrite, viewsets.ViewSet):
+    """Публичное чтение и административное обновление баннера страницы услуг."""
+    def list(self, request):
+        settings_obj = SiteVisualSettings.objects.first()
+        if not settings_obj:
+            return Response({"banner_image": None})
+        return Response(SiteVisualSettingsSerializer(settings_obj, context={"request": request}).data)
+
+    def create(self, request):
+        if not request.user.is_staff:
+            return Response({"detail": "Недостаточно прав."}, status=403)
+        settings_obj, _ = SiteVisualSettings.objects.get_or_create(pk=1)
+        serializer = SiteVisualSettingsSerializer(settings_obj, data=request.data, partial=True, context={"request": request})
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+        return Response(serializer.data)

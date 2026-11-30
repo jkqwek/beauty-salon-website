@@ -1,5 +1,5 @@
 
-import { useMemo } from "react"
+import { useEffect, useMemo, useState } from "react"
 import { NavLink } from "react-router"
 import { ArrowUpRight, Download, Sparkles } from "lucide-react"
 
@@ -23,6 +23,17 @@ type CategoryInfo = {
   slug: string
   description: string
   image: string
+}
+
+type CategoryVisual = {
+  id: number
+  category: string
+  image: string | null
+}
+
+type SiteVisualSettings = {
+  id: number
+  banner_image: string | null
 }
 
 const CATEGORY_PRESETS: Array<CategoryInfo & { keys: string[] }> = [
@@ -92,6 +103,53 @@ export function ServicesPage() {
 
   const services = data ?? []
 
+  const [categoryVisuals, setCategoryVisuals] = useState<CategoryVisual[]>([])
+  const [siteVisuals, setSiteVisuals] = useState<SiteVisualSettings | null>(null)
+
+  useEffect(() => {
+    let alive = true
+
+    fetch("/api/category-visuals/")
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((payload) => {
+        const items = Array.isArray(payload)
+          ? payload
+          : payload?.results ?? []
+
+        if (alive) {
+          setCategoryVisuals(items)
+        }
+      })
+      .catch((err) =>
+        console.error(
+          "Не удалось загрузить фотографии категорий:",
+          err,
+        ),
+      )
+
+    fetch("/api/site-visuals/")
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((payload) => {
+        const item = Array.isArray(payload)
+          ? payload[0]
+          : payload?.results?.[0] ?? payload
+
+        if (alive) {
+          setSiteVisuals(item || null)
+        }
+      })
+      .catch((err) =>
+        console.error(
+          "Не удалось загрузить настройки изображений:",
+          err,
+        ),
+      )
+
+    return () => {
+      alive = false
+    }
+  }, [])
+
   const categories = useMemo(() => {
     const categoryMap = new Map<
       string,
@@ -120,20 +178,46 @@ export function ServicesPage() {
     })
 
     return Array.from(categoryMap.values()).map(
-      ({ info, services: categoryServices }) => ({
-        ...info,
-        count: categoryServices.length,
-        image:
-          categoryServices.find((service) => service.image)?.image ||
-          info.image,
-      }),
+      ({ info, services: categoryServices }) => {
+        const originalCategory =
+          categoryServices[0]?.category || info.name
+
+        const uploadedCategoryImage = categoryVisuals.find(
+          (visual) =>
+            normalizeCategory(visual.category) ===
+            normalizeCategory(originalCategory),
+        )?.image
+
+        return {
+          ...info,
+          count: categoryServices.length,
+          image:
+            uploadedCategoryImage ||
+            categoryServices.find((service) => service.image)?.image ||
+            info.image,
+        }
+      },
     )
-  }, [services])
+  }, [services, categoryVisuals])
 
   return (
     <main className="allure-services-page flex-1 min-h-screen bg-[#171619] pb-24 text-[#f3f0eb]">
       {/* Intro */}
       <section className="relative isolate overflow-hidden border-b border-white/[0.06]">
+        {siteVisuals?.banner_image && (
+          <>
+            <div className="absolute inset-0 -z-10">
+              <ImageWithFallback
+                src={siteVisuals.banner_image}
+                alt={t("Баннер Allure Beauty Salon")}
+                className="size-full object-cover"
+              />
+            </div>
+
+            <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-[#100d0d]/85 via-[#100d0d]/75 to-[#171619]" />
+          </>
+        )}
+
         <div className="pointer-events-none absolute inset-0 -z-10">
           <div className="absolute -top-48 left-1/2 h-[440px] w-[700px] -translate-x-1/2 rounded-full bg-[#c6a66b]/[0.07] blur-[130px]" />
           <div className="absolute -right-32 top-20 h-72 w-72 rounded-full bg-[#d99aae]/[0.035] blur-[110px]" />

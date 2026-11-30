@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from "react"
+import { useEffect, useState, type FormEvent, type ChangeEvent } from "react"
 import { NavLink, Outlet } from "react-router"
 import {
   BadgePercent,
@@ -14,6 +14,7 @@ import {
   ChevronRight,
   Download,
   Gift,
+  ImagePlus,
   LayoutGrid,
   MessageSquareText,
   Package,
@@ -22,6 +23,8 @@ import {
   RotateCcw,
   Scissors,
   Star,
+  Trash2,
+  Upload,
   User,
   UserCog,
   Users,
@@ -40,8 +43,10 @@ import {
   type PanelCounters,
   type ReviewPhoto,
   type SalonLoad,
+  type PortfolioWork,
+  type ServiceCategoryVisual,
+  type SiteVisualSettings,
 } from "@/api/api"
-// ДОБАВЛЕН ИМПОРТ tokens
 import { toApiError, tokens, type ApiError } from "@/api/client"
 import { useApi } from "@/api/useApi"
 import {
@@ -61,7 +66,16 @@ import {
 import { masterPhoto } from "@/lib/photos"
 import { Avatar } from "../components/Avatar"
 import { AvatarCropper } from "../components/AvatarCropper"
-import { CrudTable, INPUT, downloadCsv, exportButton, type Option, type Row, type RowActions, type Value } from "../components/CrudTable"
+import {
+  CrudTable,
+  INPUT,
+  downloadCsv,
+  exportButton,
+  type Option,
+  type Row,
+  type RowActions,
+  type Value,
+} from "../components/CrudTable"
 import { ConfirmDialog } from "../components/ConfirmDialog"
 import { ErrorMessage } from "../components/ErrorMessage"
 import { validators } from "@/lib/validators"
@@ -75,35 +89,49 @@ import { EmployeePage } from "./EmployeePage"
 import { DashboardPage } from "./DashboardPage"
 import { FinancePage } from "./FinancePage"
 
-const DAYS: Option[] = ["Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота", "Воскресенье"].map(
-  (label, value) => ({ value, label }),
-)
+const DAYS: Option[] = [
+  "Понедельник",
+  "Вторник",
+  "Среда",
+  "Четверг",
+  "Пятница",
+  "Суббота",
+  "Воскресенье",
+].map((label, value) => ({ value, label }))
 
-// проверки полей до отправки формы (сервер всё равно перепроверит)
 const required = (v: Value) => (String(v ?? "").trim() ? null : "Заполните это поле")
 const positive = (v: Value) => (Number(v) > 0 ? null : "Должно быть больше нуля")
 const phone = (v: Value) => validators.phone(String(v ?? ""))
 
 const badge = (text: string, cls: string) => (
-  <span className={`inline-block px-3 py-1 rounded-full border text-xs font-medium whitespace-nowrap ${cls}`}>{text}</span>
+  <span className={`inline-block px-3 py-1 rounded-full border text-xs font-medium whitespace-nowrap ${cls}`}>
+    {text}
+  </span>
 )
 
 function Loader({ q }: { q: { error: ApiError | null; reload: () => void } }) {
-  return q.error ? <ErrorMessage error={q.error} onRetry={q.reload} /> : <p className="text-muted-foreground">Загрузка…</p>
+  return q.error ? (
+    <ErrorMessage error={q.error} onRetry={q.reload} />
+  ) : (
+    <p className="text-muted-foreground">Загрузка…</p>
+  )
 }
 
-/** Мастера для выпадающих списков */
 function useMasterOptions() {
   const masters = useApi(catalogApi.employees)
-  const options: Option[] | null = masters.data?.map((m) => ({ value: m.id, label: m.full_name })) ?? null
+  const options: Option[] | null =
+    masters.data?.map((m) => ({ value: m.id, label: m.full_name })) ?? null
   return { masters, options }
 }
 
-/** Выбор дня: ‹ дата › Сегодня */
 function DayNav({ day, onChange }: { day: string; onChange: (day: string) => void }) {
   return (
     <div className="flex items-center gap-2">
-      <button onClick={() => onChange(shiftDate(day, -1))} aria-label="Предыдущий день" className="p-2 rounded-full bg-white border border-rose-200 hover:border-gold transition-colors">
+      <button
+        onClick={() => onChange(shiftDate(day, -1))}
+        aria-label="Предыдущий день"
+        className="p-2 rounded-full bg-white border border-rose-200 hover:border-gold transition-colors"
+      >
         <ChevronLeft className="size-4" />
       </button>
       <input
@@ -113,10 +141,17 @@ function DayNav({ day, onChange }: { day: string; onChange: (day: string) => voi
         aria-label="Дата"
         className="px-4 py-2 rounded-full border border-rose-200 bg-white text-sm focus:outline-none focus:border-gold"
       />
-      <button onClick={() => onChange(shiftDate(day, 1))} aria-label="Следующий день" className="p-2 rounded-full bg-white border border-rose-200 hover:border-gold transition-colors">
+      <button
+        onClick={() => onChange(shiftDate(day, 1))}
+        aria-label="Следующий день"
+        className="p-2 rounded-full bg-white border border-rose-200 hover:border-gold transition-colors"
+      >
         <ChevronRight className="size-4" />
       </button>
-      <button onClick={() => onChange(toIsoDate(new Date()))} className="px-4 py-2 rounded-full text-sm font-medium text-gold hover:bg-gold/10 transition-colors">
+      <button
+        onClick={() => onChange(toIsoDate(new Date()))}
+        className="px-4 py-2 rounded-full text-sm font-medium text-gold hover:bg-gold/10 transition-colors"
+      >
         Сегодня
       </button>
     </div>
@@ -131,14 +166,23 @@ const PERIODS: { mode: PeriodMode; label: string }[] = [
 
 const chipCls = (active: boolean) =>
   `px-4 py-1.5 rounded-full border text-sm font-medium transition-colors ${
-    active ? "bg-gold text-white border-gold" : "bg-white text-muted-foreground border-rose-200 hover:border-gold hover:text-foreground"
+    active
+      ? "bg-gold text-white border-gold"
+      : "bg-white text-muted-foreground border-rose-200 hover:border-gold hover:text-foreground"
   }`
 
-/** Статус прямо в строке: цветная «таблетка» с иконкой, внутри — выпадающий список */
-function StatusSelect({ status, onChange }: { status: Booking["status"]; onChange: (s: Booking["status"]) => void }) {
+function StatusSelect({
+  status,
+  onChange,
+}: {
+  status: Booking["status"]
+  onChange: (s: Booking["status"]) => void
+}) {
   const { icon: Icon } = BOOKING_STATUS[status]
   return (
-    <span className={`booking-status booking-status--${status} inline-flex items-center gap-1 pl-2.5 pr-2 rounded-full border text-xs font-semibold`}>
+    <span
+      className={`booking-status booking-status--${status} inline-flex items-center gap-1 pl-2.5 pr-2 rounded-full border text-xs font-semibold`}
+    >
       <Icon className="size-3.5 shrink-0" />
       <select
         value={status}
@@ -181,7 +225,9 @@ function BookingsSection() {
   const masters = (employees.data ?? []).filter((m) => m.is_active !== false)
   const rows = (data ?? []).filter((b) => master === null || b.employee === master)
   const days = [...new Set(rows.map((b) => b.date))]
-  const revenue = rows.filter((b) => b.status !== "cancelled").reduce((sum, b) => sum + Number(b.price ?? 0), 0)
+  const revenue = rows
+    .filter((b) => b.status !== "cancelled")
+    .reduce((sum, b) => sum + Number(b.price ?? 0), 0)
   const pending = rows.filter((b) => b.status === "pending").length
 
   const exportCsv = () =>
@@ -219,10 +265,18 @@ function BookingsSection() {
               {p.mode === "day" && anchor !== today && mode === "day" ? "День" : p.label}
             </button>
           ))}
-          <button onClick={() => setAnchor(shiftPeriod(mode, anchor, -1))} aria-label="Предыдущий период" className="p-2 rounded-full bg-white border border-rose-200 hover:border-gold transition-colors">
+          <button
+            onClick={() => setAnchor(shiftPeriod(mode, anchor, -1))}
+            aria-label="Предыдущий период"
+            className="p-2 rounded-full bg-white border border-rose-200 hover:border-gold transition-colors"
+          >
             <ChevronLeft className="size-4" />
           </button>
-          <button onClick={() => setAnchor(shiftPeriod(mode, anchor, 1))} aria-label="Следующий период" className="p-2 rounded-full bg-white border border-rose-200 hover:border-gold transition-colors">
+          <button
+            onClick={() => setAnchor(shiftPeriod(mode, anchor, 1))}
+            aria-label="Следующий период"
+            className="p-2 rounded-full bg-white border border-rose-200 hover:border-gold transition-colors"
+          >
             <ChevronRight className="size-4" />
           </button>
           <input
@@ -240,12 +294,20 @@ function BookingsSection() {
       </div>
 
       <div className="flex flex-wrap gap-2 mb-4">
-        {[{ id: null, name: "Все", count: data?.length ?? 0 }, ...masters.map((m) => ({
-          id: m.id as number | null,
-          name: m.full_name,
-          count: (data ?? []).filter((b) => b.employee === m.id).length,
-        }))].map((chip) => (
-          <button key={chip.id ?? "all"} onClick={() => setMaster(chip.id)} aria-pressed={master === chip.id} className={chipCls(master === chip.id)}>
+        {[
+          { id: null, name: "Все", count: data?.length ?? 0 },
+          ...masters.map((m) => ({
+            id: m.id as number | null,
+            name: m.full_name,
+            count: (data ?? []).filter((b) => b.employee === m.id).length,
+          })),
+        ].map((chip) => (
+          <button
+            key={chip.id ?? "all"}
+            onClick={() => setMaster(chip.id)}
+            aria-pressed={master === chip.id}
+            className={chipCls(master === chip.id)}
+          >
             {chip.name} <span className="opacity-70">{chip.count}</span>
           </button>
         ))}
@@ -279,9 +341,7 @@ function BookingsSection() {
             <thead className="bg-rose-50 text-muted-foreground text-left">
               <tr>
                 {["Время", "Клиент", "Услуга", "Мастер", "Цена", "Статус"].map((h) => (
-                  <th key={h} className="p-4 font-medium">
-                    {h}
-                  </th>
+                  <th key={h} className="p-4 font-medium">{h}</th>
                 ))}
               </tr>
             </thead>
@@ -292,42 +352,43 @@ function BookingsSection() {
                     {formatDayHeader(day)}
                   </th>
                 </tr>
-                {rows
-                  .filter((b) => b.date === day)
-                  .map((b) => (
-                    <tr key={b.id} className="border-t border-rose-50 hover:bg-rose-50/40 transition-colors">
-                      <td className="p-4 whitespace-nowrap font-medium">
-                        {formatTime(b.start_time)}–{formatTime(b.end_time)}
-                      </td>
-                      <td className="p-4">
-                        <span className="inline-flex flex-wrap items-center gap-1.5">
-                          {b.client_is_regular && (
-                            <span role="img" aria-label="Постоянный клиент" title="Постоянный клиент">
-                              <Star className="size-4 fill-gold text-gold" />
-                            </span>
-                          )}
-                          {b.client_name}
-                          {b.client_is_blocked && badge("чёрный список", "bg-red-50 text-red-700 border-red-200")}
-                        </span>
-                      </td>
-                      <td className="p-4">{b.service_name}</td>
-                      <td className="p-4">{b.employee_name}</td>
-                      <td className="p-4 whitespace-nowrap">{b.price ? formatPrice(b.price) : "—"}</td>
-                      <td className="p-4">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <StatusSelect status={b.status} onChange={(s) => (s === "cancelled" ? setCancelling(b) : setStatus(b.id, s))} />
-                          {b.status === "pending" && (
-                            <button
-                              onClick={() => setStatus(b.id, "confirmed")}
-                              className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-green-600 hover:bg-green-700 text-white text-xs font-medium transition-colors whitespace-nowrap"
-                            >
-                              <Check className="size-3.5" /> Подтвердить
-                            </button>
-                          )}
-                        </div>
-                      </td>
-                    </tr>
-                  ))}
+                {rows.filter((b) => b.date === day).map((b) => (
+                  <tr key={b.id} className="border-t border-rose-50 hover:bg-rose-50/40 transition-colors">
+                    <td className="p-4 whitespace-nowrap font-medium">
+                      {formatTime(b.start_time)}–{formatTime(b.end_time)}
+                    </td>
+                    <td className="p-4">
+                      <span className="inline-flex flex-wrap items-center gap-1.5">
+                        {b.client_is_regular && (
+                          <span role="img" aria-label="Постоянный клиент" title="Постоянный клиент">
+                            <Star className="size-4 fill-gold text-gold" />
+                          </span>
+                        )}
+                        {b.client_name}
+                        {b.client_is_blocked && badge("чёрный список", "bg-red-50 text-red-700 border-red-200")}
+                      </span>
+                    </td>
+                    <td className="p-4">{b.service_name}</td>
+                    <td className="p-4">{b.employee_name}</td>
+                    <td className="p-4 whitespace-nowrap">{b.price ? formatPrice(b.price) : "—"}</td>
+                    <td className="p-4">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <StatusSelect
+                          status={b.status}
+                          onChange={(s) => (s === "cancelled" ? setCancelling(b) : setStatus(b.id, s))}
+                        />
+                        {b.status === "pending" && (
+                          <button
+                            onClick={() => setStatus(b.id, "confirmed")}
+                            className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-green-600 hover:bg-green-700 text-white text-xs font-medium transition-colors whitespace-nowrap"
+                          >
+                            <Check className="size-3.5" /> Подтвердить
+                          </button>
+                        )}
+                      </div>
+                    </td>
+                  </tr>
+                ))}
               </tbody>
             ))}
           </table>
@@ -362,7 +423,11 @@ function BookingsSection() {
 type LoadCell = SalonLoad["masters"][number]["cells"][number]
 
 const cellStyle = (c: LoadCell) => {
-  if (c.busy) return { backgroundColor: `color-mix(in srgb, var(--color-gold) ${25 + Math.round((75 * Math.min(c.busy, 60)) / 60)}%, white)` }
+  if (c.busy) {
+    return {
+      backgroundColor: `color-mix(in srgb, var(--color-gold) ${25 + Math.round((75 * Math.min(c.busy, 60)) / 60)}%, white)`,
+    }
+  }
   if (c.blocked) return { backgroundColor: "var(--color-rose-200)" }
   if (!c.work) return { backgroundColor: "#f1f1f1" }
   return undefined
@@ -402,9 +467,7 @@ function LoadSection() {
               <tr>
                 <th className="text-left font-medium text-muted-foreground pr-4">Мастер</th>
                 {data.hours.map((h) => (
-                  <th key={h} className="font-normal text-xs text-muted-foreground">
-                    {h}:00
-                  </th>
+                  <th key={h} className="font-normal text-xs text-muted-foreground">{h}:00</th>
                 ))}
                 <th className="text-right font-medium text-muted-foreground pl-4">Загрузка</th>
               </tr>
@@ -451,18 +514,27 @@ function LoadSection() {
 
 const clientName = (r: Row) => [r.first_name, r.last_name].filter(Boolean).join(" ") || r.username
 
-/** ⭐ в один клик. Контурная золотая — подсказка: часто ходит, но ещё не отмечен */
 function StarToggle({ row, act }: { row: Row; act: RowActions }) {
   const on = Boolean(row.is_regular)
-  const title = on ? "Постоянный клиент — убрать" : row.is_candidate ? "Часто ходит — отметить постоянным?" : "Отметить постоянным"
+  const title = on
+    ? "Постоянный клиент — убрать"
+    : row.is_candidate
+      ? "Часто ходит — отметить постоянным?"
+      : "Отметить постоянным"
+
   return (
-    <button onClick={() => act.patch({ is_regular: !on })} title={title} aria-label={title} aria-pressed={on} className="p-1 rounded-full hover:bg-rose-50 transition-colors">
+    <button
+      onClick={() => act.patch({ is_regular: !on })}
+      title={title}
+      aria-label={title}
+      aria-pressed={on}
+      className="p-1 rounded-full hover:bg-rose-50 transition-colors"
+    >
       <Star className={`size-5 ${on ? "fill-gold text-gold" : row.is_candidate ? "text-gold" : "text-rose-200 hover:text-gold"}`} />
     </button>
   )
 }
 
-/** Баллы клиента в таблице; по клику — история и ручное начисление или списание */
 function BonusCell({ row, act }: { row: Row; act: RowActions }) {
   const [open, setOpen] = useState(false)
   return (
@@ -499,12 +571,17 @@ function BonusModal({ row, onClose }: { row: Row; onClose: (changed: boolean) =>
   const submit = async (e: FormEvent) => {
     e.preventDefault()
     const points = Number(amount)
-    if (!Number.isInteger(points) || points <= 0) return setError("Укажите количество баллов — целое число больше нуля.")
+    if (!Number.isInteger(points) || points <= 0) {
+      return setError("Укажите количество баллов — целое число больше нуля.")
+    }
     if (!comment.trim()) return setError("Добавьте комментарий, например «Оплата визита 12.10».")
     setSaving(true)
     setError(null)
     try {
-      await adminApi.addBonus(row.id, { amount: spend ? -points : points, comment: comment.trim() })
+      await adminApi.addBonus(row.id, {
+        amount: spend ? -points : points,
+        comment: comment.trim(),
+      })
       setAmount("")
       setComment("")
       setChanged(true)
@@ -568,7 +645,9 @@ function BonusModal({ row, onClose }: { row: Row; onClose: (changed: boolean) =>
       <div>
         <h3 className="font-medium text-foreground mb-2">История</h3>
         {summary.error && <ErrorMessage error={summary.error} onRetry={summary.reload} />}
-        {summary.data?.operations.length === 0 && <p className="text-sm text-muted-foreground">Операций пока нет.</p>}
+        {summary.data?.operations.length === 0 && (
+          <p className="text-sm text-muted-foreground">Операций пока нет.</p>
+        )}
         <ul className="divide-y divide-rose-100">
           {summary.data?.operations.map((op) => (
             <li key={op.id} className="flex items-center justify-between gap-4 py-2 text-sm">
@@ -604,11 +683,19 @@ function ClientsSection() {
         { label: "Чёрный список", test: (r) => Boolean(r.is_blocked) },
       ]}
       beforeSubmit={(values, row) =>
-        row === "new" || !values.is_blocked || Boolean(row.is_blocked) ||
+        row === "new" ||
+        !values.is_blocked ||
+        Boolean(row.is_blocked) ||
         confirm(`Добавить ${clientName(row)} в чёрный список? Онлайн-запись для клиента станет недоступна.`)
       }
       fields={[
-        { name: "is_regular", label: "⭐", type: "checkbox", inForm: false, render: (r, act) => <StarToggle row={r} act={act} /> },
+        {
+          name: "is_regular",
+          label: "⭐",
+          type: "checkbox",
+          inForm: false,
+          render: (r, act) => <StarToggle row={r} act={act} />,
+        },
         {
           name: "first_name",
           label: "Имя",
@@ -634,7 +721,13 @@ function ClientsSection() {
           ),
         },
         { name: "last_name", label: "Фамилия", inTable: false },
-        { name: "phone", label: "Телефон", type: "tel", validate: phone, render: (r) => <span className="whitespace-nowrap">{maskPhone(r.phone ?? "") || "—"}</span> },
+        {
+          name: "phone",
+          label: "Телефон",
+          type: "tel",
+          validate: phone,
+          render: (r) => <span className="whitespace-nowrap">{maskPhone(r.phone ?? "") || "—"}</span>,
+        },
         { name: "email", label: "Email", inTable: false, validate: (v) => (v ? validators.email(String(v)) : null) },
         {
           name: "is_staff",
@@ -702,7 +795,14 @@ function PolicyForm({ initial }: { initial: number }) {
         <label htmlFor="deadline-hours" className="text-sm font-medium text-foreground">
           Отмена и перенос не позднее чем за, часов
         </label>
-        <input id="deadline-hours" type="number" min={0} value={hours} onChange={(e) => setHours(e.target.value)} className={INPUT} />
+        <input
+          id="deadline-hours"
+          type="number"
+          min={0}
+          value={hours}
+          onChange={(e) => setHours(e.target.value)}
+          className={INPUT}
+        />
         <p className="text-xs text-muted-foreground">0 — можно отменить в любой момент до начала визита.</p>
       </div>
       {error && <ErrorMessage error={error} />}
@@ -717,7 +817,6 @@ function PolicyForm({ initial }: { initial: number }) {
   )
 }
 
-/** Фото услуги: клик — загрузить и обрезать / удалить */
 function ServiceImageCell({ row, act }: { row: Row; act: RowActions }) {
   const [open, setOpen] = useState(false)
   return (
@@ -839,16 +938,17 @@ const REVIEW_STATUS: Option[] = [
   { value: "rejected", label: "Не опубликован" },
 ]
 
-/** Статус отзыва + быстрые кнопки «Опубликовать» / «Отклонить» */
 function ModerationCell({ row, act }: { row: Row; act: RowActions }) {
   const setStatus = (status: string) =>
     act.patch({ status }).then(() => window.dispatchEvent(new Event(COUNTERS_CHANGED)))
+
   const cls =
     row.status === "published"
       ? "bg-green-50 text-green-700 border-green-200"
       : row.status === "rejected"
         ? "bg-rose-50 text-muted-foreground border-rose-200"
         : "bg-yellow-100 text-yellow-800 border-yellow-300"
+
   return (
     <div className="flex flex-col items-start gap-2">
       {badge(REVIEW_STATUS.find((s) => s.value === row.status)!.label, cls)}
@@ -868,15 +968,16 @@ function ModerationCell({ row, act }: { row: Row; act: RowActions }) {
   )
 }
 
-/** Фото к отзыву: открыть крупно или удалить неуместное (текст отзыва остаётся) */
 function ReviewPhotosCell({ row, act }: { row: Row; act: RowActions }) {
   const [opened, setOpened] = useState<string | null>(null)
   const photos: ReviewPhoto[] = row.photos
   if (!photos.length) return <>—</>
+
   const remove = (photo: ReviewPhoto) => {
     if (!confirm("Удалить это фото? Вернуть его будет нельзя.")) return
     act.run(() => adminApi.deleteReviewPhoto(row.id, photo.id))
   }
+
   return (
     <div className="flex gap-2">
       {photos.map((p) => (
@@ -902,34 +1003,33 @@ function ReviewPhotosCell({ row, act }: { row: Row; act: RowActions }) {
 function ReviewsSection() {
   const handleExport = async () => {
     try {
-      const token = tokens.access;
-      
-      const response = await fetch('/api/admin/reviews/export/', {
-        method: 'GET',
+      const token = tokens.access
+      const response = await fetch("/api/admin/reviews/export/", {
+        method: "GET",
         headers: {
-          ...(token ? { 'Authorization': `Bearer ${token}` } : {}),
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
         },
-      });
-      
+      })
+
       if (!response.ok) {
-        console.error(`Ошибка сервера: ${response.status} ${response.statusText}`);
-        throw new Error('Ошибка при скачивании');
+        console.error(`Ошибка сервера: ${response.status} ${response.statusText}`)
+        throw new Error("Ошибка при скачивании")
       }
-      
-      const blob = await response.blob();
-      const url = window.URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `Отзывы_${new Date().toISOString().split('T')[0]}.csv`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      window.URL.revokeObjectURL(url);
+
+      const blob = await response.blob()
+      const url = window.URL.createObjectURL(blob)
+      const a = document.createElement("a")
+      a.href = url
+      a.download = `Отзывы_${new Date().toISOString().split("T")[0]}.csv`
+      document.body.appendChild(a)
+      a.click()
+      a.remove()
+      window.URL.revokeObjectURL(url)
     } catch (error) {
-      console.error("Детали ошибки экспорта:", error);
-      alert("Не удалось скачать файл.");
+      console.error("Детали ошибки экспорта:", error)
+      alert("Не удалось скачать файл.")
     }
-  };
+  }
 
   return (
     <CrudTable
@@ -985,6 +1085,7 @@ function ReviewsSection() {
 
 function ClosuresSection() {
   const today = toIsoDate(new Date())
+
   const checkConflicts = async (v: Record<string, Value>) => {
     if (!v.date_from || !v.date_to) return true
     const conflicts = await adminApi.closureConflicts({
@@ -993,6 +1094,7 @@ function ClosuresSection() {
       open_time: v.open_time ? String(v.open_time) : null,
       close_time: v.close_time ? String(v.close_time) : null,
     })
+
     if (!conflicts.length) return true
     const list = conflicts.slice(0, 15).join("\n") + (conflicts.length > 15 ? `\n…и ещё ${conflicts.length - 15}` : "")
     return confirm(
@@ -1000,6 +1102,7 @@ function ClosuresSection() {
         "Они не отменятся сами — решите, что с ними делать, в разделе «Записи». Сохранить?",
     )
   }
+
   return (
     <div>
       <p className="text-muted-foreground mb-6 max-w-2xl">
@@ -1034,9 +1137,7 @@ function ClosuresSection() {
                 <details>
                   <summary className="cursor-pointer text-yellow-800 whitespace-nowrap">⚠ {r.conflicts.length} зап.</summary>
                   <ul className="mt-2 text-xs space-y-1 min-w-64">
-                    {r.conflicts.map((c: string) => (
-                      <li key={c}>{c}</li>
-                    ))}
+                    {r.conflicts.map((c: string) => <li key={c}>{c}</li>)}
                   </ul>
                 </details>
               ) : (
@@ -1053,6 +1154,7 @@ function PromotionsAdminSection() {
   const services = useApi(catalogApi.services)
   if (!services.data) return <Loader q={services} />
   const today = toIsoDate(new Date())
+
   return (
     <CrudTable
       title="Акции"
@@ -1087,30 +1189,34 @@ function PromotionsAdminSection() {
 
 function useCounters(enabled: boolean) {
   const [counters, setCounters] = useState<PanelCounters | null>(null)
+
   useEffect(() => {
     if (!enabled) return
-    const load = () =>
-      adminApi
-        .counters()
-        .then(setCounters)
-        .catch(() => {})
+    const load = () => adminApi.counters().then(setCounters).catch(() => {})
     load()
     const timer = setInterval(load, 60_000)
     window.addEventListener(COUNTERS_CHANGED, load)
+
     return () => {
       clearInterval(timer)
       window.removeEventListener(COUNTERS_CHANGED, load)
     }
   }, [enabled])
+
   return counters
 }
 
-/** Фото карточки мастера: клик — загрузить и обрезать / удалить */
 function MasterPhotoCell({ row, act }: { row: Row; act: RowActions }) {
   const [open, setOpen] = useState(false)
+
   return (
     <>
-      <button onClick={() => setOpen(true)} title="Изменить фото" aria-label={`Фото: ${row.full_name}`} className="relative group rounded-full">
+      <button
+        onClick={() => setOpen(true)}
+        title="Изменить фото"
+        aria-label={`Фото: ${row.full_name}`}
+        className="relative group rounded-full"
+      >
         <Avatar src={masterPhoto(row as Employee)} name={row.full_name} className="size-12 text-sm" />
         <span className="absolute inset-0 rounded-full bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
           <Camera className="size-4 text-white" />
@@ -1138,6 +1244,7 @@ function MastersSection() {
     { value: null, label: "— не привязан" },
     ...users.data.filter((u) => u.is_staff).map((u) => ({ value: u.id, label: u.username })),
   ]
+
   return (
     <CrudTable
       title="Мастера"
@@ -1160,6 +1267,7 @@ function MastersSection() {
 function ScheduleSection() {
   const { masters, options } = useMasterOptions()
   if (!options) return <Loader q={masters} />
+
   return (
     <CrudTable
       title="График мастеров"
@@ -1177,6 +1285,7 @@ function ScheduleSection() {
 function TimeOffSection() {
   const { masters, options } = useMasterOptions()
   if (!options) return <Loader q={masters} />
+
   return (
     <CrudTable
       title="Блокировки времени"
@@ -1194,6 +1303,7 @@ function TimeOffSection() {
 
 function StockSection() {
   const isLow = (r: Row) => r.quantity <= r.min_quantity
+
   return (
     <CrudTable
       title="Склад"
@@ -1242,6 +1352,395 @@ function ExpensesSection() {
   )
 }
 
+/* -------------------------------------------------------------------------- */
+/*                       УПРАВЛЕНИЕ ФОТОГРАФИЯМИ САЙТА                       */
+/* -------------------------------------------------------------------------- */
+
+function ImagePreview({
+  src,
+  alt,
+  className = "",
+}: {
+  src: string | null | undefined
+  alt: string
+  className?: string
+}) {
+  return src ? (
+    <img src={src} alt={alt} className={`object-cover ${className}`} />
+  ) : (
+    <div className={`flex items-center justify-center bg-rose-50 text-rose-300 ${className}`}>
+      <Camera className="size-8" />
+    </div>
+  )
+}
+
+function MediaUploadButton({
+  label,
+  accept = "image/*",
+  disabled,
+  onSelect,
+}: {
+  label: string
+  accept?: string
+  disabled?: boolean
+  onSelect: (file: File) => void
+}) {
+  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (file) onSelect(file)
+    e.target.value = ""
+  }
+
+  return (
+    <label className={`inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full border border-gold/40 text-gold-dark text-sm font-medium hover:bg-gold/10 cursor-pointer transition-colors ${disabled ? "opacity-50 pointer-events-none" : ""}`}>
+      <Upload className="size-4" />
+      {label}
+      <input
+        type="file"
+        accept={accept}
+        disabled={disabled}
+        onChange={handleChange}
+        className="sr-only"
+      />
+    </label>
+  )
+}
+
+function MediaSection() {
+  const portfolio = useApi(catalogApi.portfolio)
+  const categoryVisuals = useApi(catalogApi.categoryVisuals)
+  const siteVisuals = useApi(catalogApi.siteVisuals)
+  const employees = useApi(catalogApi.employees)
+  const services = useApi(catalogApi.services)
+
+  const [title, setTitle] = useState("")
+  const [selectedEmployee, setSelectedEmployee] = useState("")
+  const [selectedCategory, setSelectedCategory] = useState("")
+  const [saving, setSaving] = useState(false)
+  const [error, setError] = useState<ApiError | null>(null)
+  const [success, setSuccess] = useState("")
+
+  const refreshAll = () => {
+    portfolio.reload()
+    categoryVisuals.reload()
+    siteVisuals.reload()
+  }
+
+  const runAction = async (action: () => Promise<unknown>, successText: string) => {
+    setSaving(true)
+    setError(null)
+    setSuccess("")
+    try {
+      await action()
+      refreshAll()
+      setSuccess(successText)
+    } catch (e) {
+      setError(toApiError(e))
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  const addPortfolioPhoto = (file: File) => {
+    if (!title.trim()) {
+      setError(toApiError("Сначала укажите название работы."))
+      return
+    }
+
+    runAction(
+      () =>
+        catalogApi.createPortfolioWork({
+          title: title.trim(),
+          employee: selectedEmployee ? Number(selectedEmployee) : null,
+          image: file,
+        }),
+      "Работа добавлена в портфолио.",
+    ).then(() => {
+      setTitle("")
+      setSelectedEmployee("")
+    })
+  }
+
+
+  const replacePortfolioPhoto = (work: PortfolioWork, file: File) => {
+    runAction(
+      () => catalogApi.replacePortfolioPhoto(work.id, file),
+      "Фотография работы обновлена.",
+    )
+  }
+
+
+  const deletePortfolioPhoto = (work: PortfolioWork) => {
+    if (!confirm(`Удалить работу «${work.title}» из портфолио?`)) return
+    runAction(
+      () => catalogApi.deletePortfolioWork(work.id),
+      "Работа удалена.",
+    )
+  }
+
+  const addCategoryPhoto = (file: File) => {
+    if (!selectedCategory) {
+      setError(toApiError("Сначала выберите категорию."))
+      return
+    }
+
+    const existing = (categoryVisuals.data ?? []).find(
+      (item) => item.category === selectedCategory,
+    )
+
+    if (existing) {
+      runAction(
+        () => catalogApi.updateCategoryVisual(existing.id, { image: file }),
+        "Фотография категории обновлена.",
+      )
+    } else {
+      runAction(
+        () => catalogApi.createCategoryVisual(selectedCategory, file),
+        "Фотография категории добавлена.",
+      )
+    }
+  }
+
+  const deleteCategoryPhoto = (item: ServiceCategoryVisual) => {
+    if (!confirm(`Удалить фотографию категории «${item.category}»?`)) return
+    runAction(
+      () => catalogApi.deleteCategoryVisual(item.id),
+      "Фотография категории удалена.",
+    )
+  }
+
+  const banner = siteVisuals.data?.[0]?.banner_image ?? null
+
+  if (!portfolio.data || !categoryVisuals.data || !siteVisuals.data || !employees.data || !services.data) {
+    const failed = portfolio.error || categoryVisuals.error || siteVisuals.error || employees.error || services.error
+    const retry = () => {
+      portfolio.reload()
+      categoryVisuals.reload()
+      siteVisuals.reload()
+      employees.reload()
+      services.reload()
+    }
+    return <Loader q={{ error: failed ?? null, reload: retry }} />
+  }
+
+  const categories = [...new Set(services.data.map((service) => service.category).filter(Boolean))]
+  const categoriesWithoutPhoto = categories.filter(
+    (category) => !categoryVisuals.data?.some((item) => item.category === category),
+  )
+
+  return (
+    <div className="space-y-8">
+      <div>
+        <h1 className="text-3xl font-serif text-foreground">Фотографии сайта</h1>
+        <p className="text-muted-foreground mt-2 max-w-2xl">
+          Здесь можно добавлять, заменять и удалять изображения, которые отображаются на публичных страницах Allure.
+        </p>
+      </div>
+
+      {error && <ErrorMessage error={error} />}
+      {success && (
+        <div className="rounded-2xl border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800">
+          {success}
+        </div>
+      )}
+
+      {/* Категории услуг */}
+      <section className="rounded-3xl border border-rose-100 bg-white p-5 md:p-6 space-y-5">
+        <div>
+          <h2 className="text-xl font-serif text-foreground">Фотографии категорий</h2>
+          <p className="text-sm text-muted-foreground mt-1">
+            Изображения для карточек категорий на странице услуг.
+          </p>
+        </div>
+
+        <div className="flex flex-col sm:flex-row gap-3">
+          <select
+            value={selectedCategory}
+            onChange={(e) => setSelectedCategory(e.target.value)}
+            className={`${INPUT} flex-1`}
+          >
+            <option value="">Выберите категорию</option>
+            {categories.map((category) => (
+              <option key={category} value={category}>{category}</option>
+            ))}
+          </select>
+          <MediaUploadButton
+            label="Загрузить фото"
+            disabled={saving || !selectedCategory}
+            onSelect={addCategoryPhoto}
+          />
+        </div>
+
+        {categoryVisuals.data.length === 0 ? (
+          <p className="text-sm text-muted-foreground">Фотографии категорий ещё не добавлены.</p>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {categoryVisuals.data.map((item) => (
+              <div key={item.id} className="rounded-2xl border border-rose-100 overflow-hidden">
+                <div className="aspect-[16/10] bg-rose-50">
+                  <ImagePreview src={item.image} alt={item.category} className="w-full h-full" />
+                </div>
+                <div className="p-3 flex flex-wrap items-center justify-between gap-2">
+                  <p className="font-medium text-foreground">{item.category}</p>
+                  <div className="flex gap-2">
+                    <MediaUploadButton
+                      label="Заменить"
+                      disabled={saving}
+                      onSelect={(file) =>
+                        runAction(
+                          () => catalogApi.updateCategoryVisual(item.id, { image: file }),
+                          `Фото категории «${item.category}» обновлено.`,
+                        )
+                      }
+                    />
+                    <button
+                      type="button"
+                      title="Удалить фотографию"
+                      disabled={saving}
+                      onClick={() => deleteCategoryPhoto(item)}
+                      className="p-2 rounded-full border border-rose-200 text-rose-600 hover:bg-rose-50 disabled:opacity-50"
+                    >
+                      <Trash2 className="size-4" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {categoriesWithoutPhoto.length > 0 && (
+          <p className="text-xs text-muted-foreground">
+            Без загруженных изображений: {categoriesWithoutPhoto.join(", ")}.
+          </p>
+        )}
+      </section>
+
+      {/* Портфолио */}
+      <section className="rounded-3xl border border-[#51474d] bg-[#242326] p-5 md:p-6 space-y-5">
+        <div>
+          <h2 className="text-xl font-serif text-[#f3f0eb]">
+            Работы мастеров
+          </h2>
+          <p className="text-sm text-[#b8adb3] mt-1">
+            Добавляйте фотографии выполненных работ. Они появятся в блоке
+            портфолио на сайте.
+          </p>
+        </div>
+
+        {/* Добавление работы */}
+        <div className="rounded-2xl bg-[#352d33] border border-[#51474d] p-4 space-y-3">
+          <h3 className="font-medium text-[#f3f0eb]">
+            Добавить новую работу
+          </h3>
+
+          <div className="grid md:grid-cols-2 gap-3">
+            <input
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              placeholder="Название работы"
+              className={INPUT}
+              maxLength={200}
+            />
+
+            <select
+              value={selectedEmployee}
+              onChange={(e) => setSelectedEmployee(e.target.value)}
+              className={INPUT}
+            >
+              <option value="">Мастер не выбран</option>
+              {employees.data.map((employee) => (
+                <option key={employee.id} value={employee.id}>
+                  {employee.full_name}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <MediaUploadButton
+            label="Выбрать фото и добавить работу"
+            disabled={saving || !title.trim()}
+            onSelect={addPortfolioPhoto}
+          />
+
+          {!title.trim() && (
+            <p className="text-xs text-[#b8adb3]">
+              Сначала укажите название работы.
+            </p>
+          )}
+        </div>
+
+        {/* Список работ */}
+        {portfolio.data.length === 0 ? (
+          <div className="rounded-2xl border border-dashed border-[#51474d] bg-[#1d1c20] px-4 py-8 text-center">
+            <p className="text-sm text-[#b8adb3]">
+              Работы пока не добавлены.
+            </p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4">
+            {portfolio.data.map((work) => (
+              <div
+                key={work.id}
+                className="rounded-2xl border border-[#51474d] bg-[#1d1c20] overflow-hidden"
+              >
+                <div className="aspect-[4/5] bg-[#352d33]">
+                  <ImagePreview
+                    src={work.image}
+                    alt={work.title}
+                    className="w-full h-full"
+                  />
+                </div>
+
+                <div className="p-3 space-y-2">
+                  <p
+                    className="font-medium text-sm text-[#f3f0eb] truncate"
+                    title={work.title}
+                  >
+                    {work.title}
+                  </p>
+
+                  <p className="text-xs text-[#b8adb3] truncate">
+                    {work.master || "Мастер не указан"}
+                  </p>
+
+                  <div className="flex flex-wrap gap-2">
+                    <MediaUploadButton
+                      label="Заменить фото"
+                      disabled={saving}
+                      onSelect={(file) =>
+                        replacePortfolioPhoto(work, file)
+                      }
+                    />
+
+                    <button
+                      type="button"
+                      title="Удалить работу"
+                      disabled={saving}
+                      onClick={() => deletePortfolioPhoto(work)}
+                      className="p-2 rounded-full border border-[#76515e] text-[#d99aae] hover:bg-[#49333d] disabled:opacity-50 transition-colors"
+                    >
+                      <Trash2 className="size-4" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+
+      {saving && (
+        <p className="text-sm text-muted-foreground">
+          Сохраняем изменения…
+        </p>
+      )}
+    </div>
+  )
+}
+
+/* -------------------------------------------------------------------------- */
+
 const SECTIONS = [
   { path: "", label: "Записи", icon: Calendar, Component: BookingsSection },
   { path: "load", label: "Загрузка", icon: LayoutGrid, Component: LoadSection },
@@ -1250,6 +1749,7 @@ const SECTIONS = [
   { path: "reviews", label: "Отзывы", icon: MessageSquareText, Component: ReviewsSection },
   { path: "services", label: "Услуги", icon: Scissors, Component: ServicesSection },
   { path: "masters", label: "Мастера", icon: UserCog, Component: MastersSection },
+  { path: "media", label: "Фотографии сайта", icon: ImagePlus, Component: MediaSection },
   { path: "schedule", label: "График мастеров", icon: CalendarClock, Component: ScheduleSection },
   { path: "time-off", label: "Блокировки", icon: Ban, Component: TimeOffSection },
   { path: "closures", label: "Праздники и выходные", icon: CalendarOff, Component: ClosuresSection },
@@ -1268,6 +1768,7 @@ export const panelRoutes = SECTIONS.map(({ path, Component }) =>
 export function PanelLayout() {
   const { user, loading } = useAuth()
   const counters = useCounters(Boolean(user?.is_staff))
+
   const badges: Record<string, { count?: number; title: string }> = {
     "": { count: counters?.pending_bookings, title: "ждут подтверждения" },
     reviews: { count: counters?.new_reviews, title: "новых отзывов" },
@@ -1288,11 +1789,20 @@ export function PanelLayout() {
           <p className="hidden md:block px-4 mb-3 text-xs font-medium uppercase tracking-wider text-muted-foreground">
             Панель управления
           </p>
+
           {counters && (
-            <NavLink to="/panel" end className="block mb-3 px-4 py-2 rounded-2xl bg-white border border-rose-100 text-sm text-muted-foreground hover:border-gold transition-colors">
-              Сегодня: <span className="font-semibold text-foreground">{plural(counters.today_bookings, ["запись", "записи", "записей"])}</span>
+            <NavLink
+              to="/panel"
+              end
+              className="block mb-3 px-4 py-2 rounded-2xl bg-white border border-rose-100 text-sm text-muted-foreground hover:border-gold transition-colors"
+            >
+              Сегодня:{" "}
+              <span className="font-semibold text-foreground">
+                {plural(counters.today_bookings, ["запись", "записи", "записей"])}
+              </span>
             </NavLink>
           )}
+
           <nav className="md:sticky md:top-28 bg-white rounded-3xl border border-rose-100 p-2 flex md:flex-col gap-1 overflow-x-auto">
             {SECTIONS.map(({ path, label, icon: Icon }) => (
               <NavLink
@@ -1301,11 +1811,14 @@ export function PanelLayout() {
                 end
                 className={({ isActive }) =>
                   `flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-medium whitespace-nowrap transition-colors ${
-                    isActive ? "bg-rose-50 text-gold" : "text-muted-foreground hover:bg-rose-50/50 hover:text-foreground"
+                    isActive
+                      ? "bg-rose-50 text-gold"
+                      : "text-muted-foreground hover:bg-rose-50/50 hover:text-foreground"
                   }`
                 }
               >
-                <Icon className="size-4 shrink-0" /> {label}
+                <Icon className="size-4 shrink-0" />
+                {label}
                 {!!badges[path]?.count && (
                   <span
                     title={badges[path].title}
@@ -1319,6 +1832,7 @@ export function PanelLayout() {
             ))}
           </nav>
         </aside>
+
         <div className="flex-1 min-w-0">
           <Outlet />
         </div>

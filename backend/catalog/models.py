@@ -137,3 +137,46 @@ class ServiceSuggestion(models.Model):
 
     def __str__(self):
         return f"{self.title} ({self.contact})"
+
+class PortfolioWork(models.Model):
+    """Фотография выполненной работы мастера для публичного портфолио."""
+    title = models.CharField("Название работы", max_length=150)
+    employee = models.ForeignKey(Employee, on_delete=models.SET_NULL, null=True, blank=True, related_name="portfolio_works", verbose_name="Мастер")
+    image = models.ImageField("Фотография", upload_to="portfolio/")
+    is_active = models.BooleanField("Показывать на сайте", default=True)
+    sort_order = models.PositiveIntegerField("Порядок", default=0)
+    created_at = models.DateTimeField("Добавлено", auto_now_add=True)
+
+    class Meta:
+        verbose_name = "Работа мастера"
+        verbose_name_plural = "Работы мастеров"
+        ordering = ["sort_order", "-created_at"]
+
+    def __str__(self):
+        return self.title
+
+
+class ServiceCategoryVisual(models.Model):
+    """Изображение категории услуг. Значение category должно совпадать с категорией услуги."""
+    category = models.CharField("Название категории (как в услугах)", max_length=80, unique=True)
+    image = models.ImageField("Фотография категории", upload_to="service-categories/")
+
+    class Meta:
+        verbose_name = "Фотография категории услуг"
+        verbose_name_plural = "Фотографии категорий услуг"
+        ordering = ["category"]
+
+    def __str__(self):
+        return self.category
+
+
+class SiteVisualSettings(models.Model):
+    """Изображение баннера страницы услуг (одна запись)."""
+    banner_image = models.ImageField("Баннер страницы услуг", upload_to="site/", blank=True, null=True)
+
+    class Meta:
+        verbose_name = "Изображения сайта"
+        verbose_name_plural = "Изображения сайта"
+
+    def __str__(self):
+        return "Изображения сайта"

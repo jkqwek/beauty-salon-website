@@ -14,7 +14,6 @@ export interface User {
   next_booking: NextBooking | null
 }
 
-/** Ближайшая предстоящая запись — напоминание в шапке и в кабинете */
 export interface NextBooking {
   id: number
   date: string
@@ -25,9 +24,9 @@ export interface NextBooking {
 
 export interface BonusOperation {
   id: number
-  amount: number // + начисление, − списание
+  amount: number
   comment: string
-  visit_date: string | null // у начислений за визит
+  visit_date: string | null
   created_at: string
 }
 
@@ -39,7 +38,6 @@ export interface BonusSummary {
 
 export type ProfileData = Pick<User, "first_name" | "last_name" | "email"> & { phone: string }
 
-/** Файл (обрезанное фото) для multipart-загрузки */
 const fileForm = (field: string, blob: Blob, filename = "photo.jpg") => {
   const form = new FormData()
   form.append(field, blob, filename)
@@ -53,7 +51,7 @@ export interface Service {
   price: string
   duration_minutes: number
   category: string
-  image: string | null          // <-- новое поле
+  image: string | null
   is_active: boolean
   price_today: string
   discount_percent: number
@@ -63,8 +61,6 @@ export interface Service {
   tags: ServiceTag[]
 }
 
-/** Теги услуг — тот же фиксированный список, что SERVICE_TAGS в backend/catalog/models.py.
- *  Названия показываются через t(): английские — в lib/en.ts */
 export const SERVICE_TAGS = {
   hit: "Хит",
   new: "Новинка",
@@ -88,6 +84,30 @@ export interface Employee {
   is_active?: boolean
 }
 
+/** Работа в портфолио салона */
+export interface PortfolioWork {
+  id: number
+  title: string
+  employee: number | null
+  master: string | null
+  image: string
+  is_active: boolean
+  sort_order: number
+}
+
+/** Фотография категории услуг */
+export interface ServiceCategoryVisual {
+  id: number
+  category: string
+  image: string | null
+}
+
+/** Общие изображения сайта */
+export interface SiteVisualSettings {
+  id?: number
+  banner_image: string | null
+}
+
 export interface Booking {
   id: number
   employee: number
@@ -104,8 +124,8 @@ export interface Booking {
   price: string | null
   rating: number | null
   review_status: ReviewStatus | null
-  gift_amount?: string // сколько цены оплачено подарочным сертификатом
-  to_pay?: string | null // сколько осталось оплатить в салоне
+  gift_amount?: string
+  to_pay?: string | null
 }
 
 export type ReviewStatus = "new" | "published" | "rejected"
@@ -131,7 +151,9 @@ export interface ServiceSuggestionInput {
 
 const query = (params: Record<string, string | number | null | undefined>) =>
   new URLSearchParams(
-    Object.entries(params).filter(([, v]) => v != null && v !== "").map(([k, v]) => [k, String(v)]),
+    Object.entries(params)
+      .filter(([, v]) => v != null && v !== "")
+      .map(([k, v]) => [k, String(v)]),
   ).toString()
 
 export interface RegisterData {
@@ -159,55 +181,191 @@ export const authApi = {
       body: { username, password },
       auth: false,
     }),
+
   register: (data: RegisterData) =>
     api<{ username: string; email: string }>("/auth/register/", {
       method: "POST",
       body: data,
       auth: false,
     }),
+
   me: () => api<User>("/auth/me/"),
-  updateMe: (data: Partial<ProfileData>) => api<User>("/auth/me/", { method: "PATCH", body: data }),
-  uploadAvatar: (blob: Blob) => api<User>("/auth/me/avatar/", { method: "PUT", body: fileForm("avatar", blob) }),
+
+  updateMe: (data: Partial<ProfileData>) =>
+    api<User>("/auth/me/", { method: "PATCH", body: data }),
+
+  uploadAvatar: (blob: Blob) =>
+    api<User>("/auth/me/avatar/", {
+      method: "PUT",
+      body: fileForm("avatar", blob),
+    }),
+
   deleteAvatar: () => api<User>("/auth/me/avatar/", { method: "DELETE" }),
+
   bonus: () => api<BonusSummary>("/auth/me/bonus/"),
 }
 
 export const catalogApi = {
   services: () => api<Service[]>("/services/"),
+
   employees: (serviceId?: number) =>
     api<Employee[]>(serviceId ? `/employees/?service=${serviceId}` : "/employees/"),
+
   suggestService: (data: ServiceSuggestionInput) =>
-  api<ServiceSuggestionInput>("/service-suggestions/", {
-    method: "POST",
-    body: data,
-    auth: false,
-  }),
-  // --- Услуги: фото ---
+    api<ServiceSuggestionInput>("/service-suggestions/", {
+      method: "POST",
+      body: data,
+      auth: false,
+    }),
+
   uploadServiceImage: (id: number, blob: Blob) =>
-    api<Service>(`/services/${id}/image/`, { method: "PUT", body: fileForm("image", blob, "service.jpg") }),
+    api<Service>(`/services/${id}/image/`, {
+      method: "PUT",
+      body: fileForm("image", blob, "service.jpg"),
+    }),
+
   deleteServiceImage: (id: number) =>
     api<Service>(`/services/${id}/image/`, { method: "DELETE" }),
 
-  // --- Мастера: фото ---
   uploadMasterPhoto: (id: number, blob: Blob) =>
-    api<Employee>(`/employees/${id}/photo/`, { method: "PUT", body: fileForm("photo", blob) }),
+    api<Employee>(`/employees/${id}/photo/`, {
+      method: "PUT",
+      body: fileForm("photo", blob),
+    }),
+
   deleteMasterPhoto: (id: number) =>
     api<Employee>(`/employees/${id}/photo/`, { method: "DELETE" }),
+
+
+  // Портфолио
+  portfolio: () => api<PortfolioWork[]>("/portfolio/"),
+
+  createPortfolioWork: (data: {
+    title: string
+    employee: number | null
+    image: File
+    sort_order?: number
+  }) => {
+    const form = new FormData()
+    form.append("title", data.title)
+    if (data.employee !== null) form.append("employee", String(data.employee))
+    form.append("image", data.image)
+    form.append("sort_order", String(data.sort_order ?? 0))
+
+    return api<PortfolioWork>("/portfolio/", {
+      method: "POST",
+      body: form,
+    })
+  },
+
+  updatePortfolioWork: (
+    id: number,
+    data: Partial<Pick<PortfolioWork, "title" | "employee" | "is_active" | "sort_order">>,
+  ) =>
+    api<PortfolioWork>(`/portfolio/${id}/`, {
+      method: "PATCH",
+      body: data,
+    }),
+
+  replacePortfolioPhoto: (id: number, file: File) =>
+    api<PortfolioWork>(`/portfolio/${id}/image/`, {
+      method: "PUT",
+      body: fileForm("image", file),
+    }),
+
+  deletePortfolioPhoto: (id: number) =>
+    api<PortfolioWork>(`/portfolio/${id}/image/`, {
+      method: "DELETE",
+    }),
+
+  deletePortfolioWork: (id: number) =>
+    api<void>(`/portfolio/${id}/`, { method: "DELETE" }),
+
+
+  // Фотографии категорий
+  categoryVisuals: () =>
+    api<ServiceCategoryVisual[]>("/category-visuals/"),
+
+  createCategoryVisual: (category: string, image: File) => {
+    const form = new FormData()
+    form.append("category", category)
+    form.append("image", image)
+
+    return api<ServiceCategoryVisual>("/category-visuals/", {
+      method: "POST",
+      body: form,
+    })
+  },
+
+  updateCategoryVisual: (id: number, data: { category?: string; image?: File }) => {
+    const form = new FormData()
+    if (data.category !== undefined) form.append("category", data.category)
+    if (data.image) form.append("image", data.image)
+
+    return api<ServiceCategoryVisual>(`/category-visuals/${id}/`, {
+      method: "PATCH",
+      body: form,
+    })
+  },
+
+  deleteCategoryVisual: (id: number) =>
+    api<void>(`/category-visuals/${id}/`, { method: "DELETE" }),
+
+  // Главный баннер страницы услуг
+  siteVisuals: () => api<SiteVisualSettings[]>("/site-visuals/"),
+
+  saveSiteBanner: (image: File) => {
+    const form = new FormData()
+    form.append("banner_image", image)
+
+    return api<SiteVisualSettings>("/site-visuals/", {
+      method: "POST",
+      body: form,
+    })
+  },
+
+  deleteSiteBanner: () =>
+    api<SiteVisualSettings>("/site-visuals/", {
+      method: "POST",
+      body: { banner_image: null },
+    }),
 }
 
 export const bookingApi = {
   slots: (p: { employeeId?: number; serviceId?: number; bookingId?: number; date: string }) =>
     api<{ slots: string[] }>(
-      `/bookings/available-slots/?${query({ employee_id: p.employeeId, service_id: p.serviceId, booking_id: p.bookingId, date: p.date })}`,
+      `/bookings/available-slots/?${query({
+        employee_id: p.employeeId,
+        service_id: p.serviceId,
+        booking_id: p.bookingId,
+        date: p.date,
+      })}`,
     ),
-  availableDays: (p: { serviceId?: number; employeeId?: number | null; bookingId?: number; month: string }) =>
+
+  availableDays: (p: {
+    serviceId?: number
+    employeeId?: number | null
+    bookingId?: number
+    month: string
+  }) =>
     api<AvailableDays>(
-      `/bookings/available-days/?${query({ service_id: p.serviceId, employee_id: p.employeeId, booking_id: p.bookingId, month: p.month })}`,
+      `/bookings/available-days/?${query({
+        service_id: p.serviceId,
+        employee_id: p.employeeId,
+        booking_id: p.bookingId,
+        month: p.month,
+      })}`,
     ),
+
   price: (serviceId: number, date: string) =>
     api<PriceQuote>(`/bookings/price/?${query({ service_id: serviceId, date })}`),
+
   reschedule: (id: number, date: string, start_time: string) =>
-    api<Booking>(`/bookings/${id}/reschedule/`, { method: "POST", body: { date, start_time } }),
+    api<Booking>(`/bookings/${id}/reschedule/`, {
+      method: "POST",
+      body: { date, start_time },
+    }),
+
   review: (id: number, data: { rating: number; text: string; photos: File[] }) => {
     const form = new FormData()
     form.append("rating", String(data.rating))
@@ -215,17 +373,44 @@ export const bookingApi = {
     data.photos.forEach((photo) => form.append("photos", photo))
     return api<Booking>(`/bookings/${id}/review/`, { method: "POST", body: form })
   },
+
   upcomingClosures: () => api<Closure[]>("/bookings/closures/upcoming/"),
-  create: (data: { employee: number; service: number; date: string; start_time: string; gift_code?: string }) =>
-    api<Booking>("/bookings/", { method: "POST", body: data }),
-  createGuest: (data: { employee: number; service: number; date: string; start_time: string; guest_name: string; guest_phone: string }) =>
-    api<GuestBookingResult>("/bookings/guest/", { method: "POST", body: data, auth: false }),
+
+  create: (data: {
+    employee: number
+    service: number
+    date: string
+    start_time: string
+    gift_code?: string
+  }) => api<Booking>("/bookings/", { method: "POST", body: data }),
+
+  createGuest: (data: {
+    employee: number
+    service: number
+    date: string
+    start_time: string
+    guest_name: string
+    guest_phone: string
+  }) =>
+    api<GuestBookingResult>("/bookings/guest/", {
+      method: "POST",
+      body: data,
+      auth: false,
+    }),
+
   my: () => api<Booking[]>("/bookings/my/"),
-  cancel: (id: number) => api<Booking>(`/bookings/${id}/cancel/`, { method: "POST" }),
-  cancellationPolicy: () => api<CancellationPolicy>("/bookings/cancellation-policy/"),
+
+  cancel: (id: number) =>
+    api<Booking>(`/bookings/${id}/cancel/`, { method: "POST" }),
+
+  cancellationPolicy: () =>
+    api<CancellationPolicy>("/bookings/cancellation-policy/"),
 
   downloadReceipt: (id: number) =>
-    downloadFile(`/bookings/${id}/receipt/`, `allure-receipt-${String(id).padStart(6, "0")}.pdf`),
+    downloadFile(
+      `/bookings/${id}/receipt/`,
+      `allure-receipt-${String(id).padStart(6, "0")}.pdf`,
+    ),
 }
 
 export interface CancellationPolicy {
@@ -252,10 +437,15 @@ export interface EmployeeCabinet {
 
 export const employeeApi = {
   cabinet: () => api<EmployeeCabinet>("/bookings/employee/"),
+
   trackTime: (bookingId: number) =>
     api<Booking>(`/bookings/${bookingId}/track-time/`, { method: "POST" }),
+
   saveNote: (clientId: number, note: string) =>
-    api<AdminUser>(`/admin/users/${clientId}/`, { method: "PATCH", body: { note } }),
+    api<AdminUser>(`/admin/users/${clientId}/`, {
+      method: "PATCH",
+      body: { note },
+    }),
 }
 
 export interface AdminUser {
@@ -290,23 +480,51 @@ export interface AdminBooking extends Booking {
 
 export const adminApi = {
   users: () => api<AdminUser[]>("/admin/users/"),
+
   bookings: (from: string, to: string) =>
     api<AdminBooking[]>(`/admin/bookings/?date_from=${from}&date_to=${to}`),
+
   counters: () => api<PanelCounters>("/admin/counters/"),
+
   todayStats: () => api<TodayStats>("/admin/stats/today/"),
-  restoreService: (id: number) => api<Service>(`/services/${id}/restore/`, { method: "POST" }),
-  closureConflicts: (p: { date_from: string; date_to: string; open_time?: string | null; close_time?: string | null }) =>
-    api<string[]>(`/admin/closures/conflicts/?${query(p)}`),
+
+  restoreService: (id: number) =>
+    api<Service>(`/services/${id}/restore/`, { method: "POST" }),
+
+  closureConflicts: (p: {
+    date_from: string
+    date_to: string
+    open_time?: string | null
+    close_time?: string | null
+  }) => api<string[]>(`/admin/closures/conflicts/?${query(p)}`),
+
   setBookingStatus: (id: number, status: Booking["status"]) =>
-    api<AdminBooking>(`/admin/bookings/${id}/`, { method: "PATCH", body: { status } }),
+    api<AdminBooking>(`/admin/bookings/${id}/`, {
+      method: "PATCH",
+      body: { status },
+    }),
+
   load: (date: string) => api<SalonLoad>(`/admin/load/?date=${date}`),
+
   setCancellationPolicy: (data: CancellationPolicy) =>
-    api<CancellationPolicy>("/bookings/cancellation-policy/", { method: "PATCH", body: data }),
-  bonus: (userId: number) => api<BonusSummary>(`/admin/users/${userId}/bonus/`),
+    api<CancellationPolicy>("/bookings/cancellation-policy/", {
+      method: "PATCH",
+      body: data,
+    }),
+
+  bonus: (userId: number) =>
+    api<BonusSummary>(`/admin/users/${userId}/bonus/`),
+
   addBonus: (userId: number, data: { amount: number; comment: string }) =>
-    api<BonusSummary>(`/admin/users/${userId}/bonus/`, { method: "POST", body: data }),
+    api<BonusSummary>(`/admin/users/${userId}/bonus/`, {
+      method: "POST",
+      body: data,
+    }),
+
   deleteReviewPhoto: (reviewId: number, photoId: number) =>
-    api<unknown>(`/admin/reviews/${reviewId}/photos/${photoId}/`, { method: "DELETE" }),
+    api<unknown>(`/admin/reviews/${reviewId}/photos/${photoId}/`, {
+      method: "DELETE",
+    }),
 }
 
 export interface SalonLoad {
@@ -396,17 +614,25 @@ export const financeApi = {
     const period = [params.date_from, params.date_to].filter(Boolean).join("_") || "all"
     return downloadFile(`/finance/export/${toQueryString(params)}`, `allure-finance-${period}.xlsx`)
   },
+
   expenses: () => api<Expense[]>("/finance/expenses/"),
+
   createExpense: (data: Omit<Expense, "id" | "created_at">) =>
     api<Expense>("/finance/expenses/", { method: "POST", body: data }),
+
   updateExpense: (id: number, data: Partial<Omit<Expense, "id" | "created_at">>) =>
     api<Expense>(`/finance/expenses/${id}/`, { method: "PATCH", body: data }),
+
   deleteExpense: (id: number) =>
     api<void>(`/finance/expenses/${id}/`, { method: "DELETE" }),
 
   stock: () => api<StockItem[]>("/finance/stock/"),
+
   setStockQuantity: (id: number, quantity: number) =>
-    api<StockItem>(`/finance/stock/${id}/`, { method: "PATCH", body: { quantity } }),
+    api<StockItem>(`/finance/stock/${id}/`, {
+      method: "PATCH",
+      body: { quantity },
+    }),
 
   incomeSummary: (params: DateRangeParams = {}) =>
     api<IncomeSummary>(`/finance/imcome-summary/${toQueryString(params)}`),
@@ -449,8 +675,18 @@ export interface CancellationsReport {
   cancelled_count: number
   cancel_rate: number
   lost_revenue: string
-  by_service: { service_id: number; service_name: string; cancelled_count: number; lost_revenue: string }[]
-  by_employee: { employee_id: number; employee_name: string; cancelled_count: number; lost_revenue: string }[]
+  by_service: {
+    service_id: number
+    service_name: string
+    cancelled_count: number
+    lost_revenue: string
+  }[]
+  by_employee: {
+    employee_id: number
+    employee_name: string
+    cancelled_count: number
+    lost_revenue: string
+  }[]
 }
 
 export interface PanelCounters {
@@ -496,7 +732,11 @@ export interface ReviewPhoto {
 export const reviewsApi = {
   list: (p: { employee?: number | null; minRating?: number; limit?: number } = {}) =>
     api<{ average: number | null; count: number; results: PublicReview[] }>(
-      `/reviews/?${query({ employee: p.employee, min_rating: p.minRating, limit: p.limit })}`,
+      `/reviews/?${query({
+        employee: p.employee,
+        min_rating: p.minRating,
+        limit: p.limit,
+      })}`,
     ),
 }
 
@@ -517,7 +757,11 @@ export const promotionsApi = {
 
 export const supportApi = {
   sendBugReport: (data: { text: string; contact?: string }) =>
-    api<{ id: number }>("/support/", { method: "POST", body: data, auth: false }),
+    api<{ id: number }>("/support/", {
+      method: "POST",
+      body: data,
+      auth: false,
+    }),
 }
 
 export interface GiftCertificate {
@@ -535,8 +779,15 @@ export interface GiftCertificate {
 
 export const giftApi = {
   my: () => api<GiftCertificate[]>("/bookings/gift-certificates/"),
+
   order: (data: { amount: number; recipient_name: string; message: string }) =>
-    api<GiftCertificate>("/bookings/gift-certificates/", { method: "POST", body: data }),
+    api<GiftCertificate>("/bookings/gift-certificates/", {
+      method: "POST",
+      body: data,
+    }),
+
   check: (code: string) =>
-    api<{ code: string; balance: string; valid_until: string }>(`/bookings/gift-certificates/check/?${query({ code })}`),
+    api<{ code: string; balance: string; valid_until: string }>(
+      `/bookings/gift-certificates/check/?${query({ code })}`,
+    ),
 }

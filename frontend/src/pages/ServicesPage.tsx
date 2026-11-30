@@ -1,4 +1,3 @@
-
 import { useEffect, useMemo, useState } from "react"
 import { NavLink } from "react-router"
 import { ArrowUpRight, Download, Sparkles } from "lucide-react"

@@ -8,6 +8,7 @@ from rest_framework.exceptions import NotAuthenticated, NotFound, PermissionDeni
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework import mixins, serializers, status, viewsets
+from rest_framework import serializers
 
 from catalog.models import Employee, Service, price_on
 from config.images import prepare_image
@@ -522,21 +523,71 @@ def leave_review(request, booking_id):
 @api_view(["GET"])
 @permission_classes([AllowAny])
 def public_reviews(request):
-    """Опубликованные отзывы: ?employee= — о мастере, ?min_rating=&limit= — для блока на главной."""
+    """Опубликованные отзывы: фильтр по мастеру и оценке, постраничная выдача."""
+
     qs = Review.objects.filter(status="published").select_related(
-        "booking__client__profile", "booking__employee", "booking__service"
+        "booking__client__profile",
+        "booking__employee",
+        "booking__service"
     ).prefetch_related("photos")
+
     params = request.query_params
+
     if params.get("employee"):
-        qs = qs.filter(booking__employee_id=_int_param(params, "employee"))
+        qs = qs.filter(
+            booking__employee_id=_int_param(params, "employee")
+        )
+
     if params.get("min_rating"):
-        qs = qs.filter(booking__rating__gte=_int_param(params, "min_rating"))
-    stats = qs.aggregate(average=Avg("booking__rating"), count=Count("id"))
-    limit = min(_int_param(params, "limit") if params.get("limit") else 200, 200)  # ponytail: без пагинации, 200 свежих
+        qs = qs.filter(
+            booking__rating__gte=_int_param(params, "min_rating")
+        )
+
+    stats = qs.aggregate(
+        average=Avg("booking__rating"),
+        count=Count("id")
+    )
+
+    count = stats["count"]
+    average = round(stats["average"], 1) if stats["average"] else None
+
+    # Старый режим для блока отзывов на главной странице
+    if params.get("limit") and not params.get("page"):
+        limit = min(_int_param(params, "limit"), 200)
+        results = qs.order_by("-created_at", "-pk")[:limit]
+
+        return Response({
+            "average": average,
+            "count": count,
+            "results": PublicReviewSerializer(
+                results, many=True
+            ).data
+        })
+
+    # Пагинация: 6 отзывов на страницу
+    page = serializers.IntegerField(min_value=1).run_validation(
+        params.get("page", "1")
+    )
+
+    page_size = 6
+    total_pages = (count + page_size - 1) // page_size
+
+    start = (page - 1) * page_size
+    end = start + page_size
+
+    results = qs.order_by("-created_at", "-pk")[start:end]
+
     return Response({
-        "average": round(stats["average"], 1) if stats["average"] else None,
-        "count": stats["count"],
-        "results": PublicReviewSerializer(qs[:limit], many=True).data,
+        "average": average,
+        "count": count,
+        "page": page,
+        "page_size": page_size,
+        "total_pages": total_pages,
+        "next": page + 1 if page < total_pages else None,
+        "previous": page - 1 if page > 1 else None,
+        "results": PublicReviewSerializer(
+            results, many=True
+        ).data
     })
 
 

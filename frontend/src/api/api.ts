@@ -724,18 +724,35 @@ export interface PublicReview {
   photos: ReviewPhoto[]
 }
 
+export interface PublicReviewsResponse {
+  average: number | null
+  count: number
+  page?: number
+  page_size?: number
+  total_pages?: number
+  next?: number | null
+  previous?: number | null
+  results: PublicReview[]
+}
+
 export interface ReviewPhoto {
   id: number
   url: string
 }
 
 export const reviewsApi = {
-  list: (p: { employee?: number | null; minRating?: number; limit?: number } = {}) =>
-    api<{ average: number | null; count: number; results: PublicReview[] }>(
+  list: (p: {
+    employee?: number | null
+    minRating?: number
+    limit?: number
+    page?: number
+  } = {}) =>
+    api<PublicReviewsResponse>(
       `/reviews/?${query({
         employee: p.employee,
         min_rating: p.minRating,
         limit: p.limit,
+        page: p.page,
       })}`,
     ),
 }

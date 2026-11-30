@@ -7,7 +7,13 @@ import { Avatar } from "./Avatar"
 import { StarRating } from "./StarRating"
 
 /** Фото на весь экран: закрывается кликом или Esc */
-export function PhotoLightbox({ src, onClose }: { src: string; onClose: () => void }) {
+export function PhotoLightbox({
+  src,
+  onClose,
+}: {
+  src: string
+  onClose: () => void
+}) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose()
     window.addEventListener("keydown", onKey)
@@ -20,53 +26,111 @@ export function PhotoLightbox({ src, onClose }: { src: string; onClose: () => vo
       aria-modal="true"
       aria-label={t("Фото к отзыву")}
       onClick={onClose}
-      className="fixed inset-0 z-[110] flex items-center justify-center p-4 bg-black/80 cursor-zoom-out"
+      className="fixed inset-0 z-[110] flex cursor-zoom-out items-center justify-center bg-[#100d0d]/95 p-4 backdrop-blur-sm"
     >
-      <img src={src} alt={t("Фото к отзыву")} className="max-w-full max-h-[90vh] rounded-2xl shadow-2xl" />
-      <button onClick={onClose} autoFocus aria-label={t("Закрыть")} className="absolute top-4 right-4 p-2 rounded-full bg-white/10 text-white hover:bg-white/20">
+      <img
+        src={src}
+        alt={t("Фото к отзыву")}
+        className="max-h-[90vh] max-w-full rounded-2xl border border-[#c6a66b]/25 shadow-2xl"
+      />
+
+      <button
+        onClick={onClose}
+        autoFocus
+        aria-label={t("Закрыть")}
+        className="absolute right-4 top-4 rounded-full border border-white/15 bg-[#211f22] p-2 text-[#f3f0eb] transition-colors hover:border-[#c6a66b] hover:text-[#e4c98f]"
+      >
         <X className="size-6" />
       </button>
     </div>
   )
 }
 
-/** Опубликованный отзыв: автор «Анна С.», оценка, текст, фото и ответ салона */
-export function ReviewCard({ review: r, compact = false }: { review: PublicReview; compact?: boolean }) {
+/** Опубликованный отзыв */
+export function ReviewCard({
+  review: r,
+  compact = false,
+}: {
+  review: PublicReview
+  compact?: boolean
+}) {
   const [opened, setOpened] = useState<string | null>(null)
+
   return (
-    <article className="bg-white rounded-3xl border border-rose-100 p-6 shadow-sm flex flex-col">
-      <header className="flex items-center gap-3 mb-3">
-        <Avatar src={r.author_avatar} name={r.author} className="size-10 text-sm" />
-        <div className="flex-1 min-w-0">
-          <p className="font-medium text-foreground">{r.author}</p>
-          <p className="text-xs text-muted-foreground">
-            {formatDate(r.created_at.slice(0, 10))} · {t(r.service_name)} · {t("мастер")} {t(r.employee_name)}
+    <article className="flex flex-col rounded-2xl border border-[#c6a66b]/20 bg-[#211f22] p-5 transition-all duration-300 hover:border-[#c6a66b]/40 md:p-7">
+      <header className="mb-5 flex flex-wrap items-start gap-3">
+        <div className="rounded-full border border-[#c6a66b]/35 p-0.5">
+          <Avatar
+            src={r.author_avatar}
+            name={r.author}
+            className="size-11 text-sm"
+          />
+        </div>
+
+        <div className="min-w-0 flex-1">
+          <p className="font-medium text-[#f3f0eb]">{r.author}</p>
+          <p className="mt-1 text-xs leading-5 text-[#aaa0a5]">
+            {formatDate(r.created_at.slice(0, 10))}
+            {" · "}
+            {t(r.service_name)}
+            {" · "}
+            {t("мастер")} {t(r.employee_name)}
           </p>
         </div>
-        <StarRating value={r.rating} />
+
+        <div className="rounded-full border border-[#c6a66b]/25 bg-[#171619] px-3 py-1.5">
+          <StarRating value={r.rating} />
+        </div>
       </header>
-      <p className={`text-foreground whitespace-pre-line ${compact ? "line-clamp-4" : ""}`}>{r.text}</p>
+
+      <p
+        className={`whitespace-pre-line text-sm leading-7 text-[#ded7d9] ${
+          compact ? "line-clamp-4" : ""
+        }`}
+      >
+        {r.text}
+      </p>
+
       {r.photos.length > 0 && (
-        <div className="flex gap-2 mt-4">
+        <div className="mt-5 flex flex-wrap gap-3">
           {r.photos.map((p) => (
             <button
               key={p.id}
               onClick={() => setOpened(p.url)}
               aria-label={t("Открыть фото")}
-              className={`${compact ? "size-14" : "size-20"} rounded-xl overflow-hidden border border-rose-100 hover:border-gold transition-colors cursor-zoom-in`}
+              className={`${
+                compact ? "size-16" : "size-20"
+              } cursor-zoom-in overflow-hidden rounded-xl border border-[#c6a66b]/20 transition-all duration-300 hover:border-[#c6a66b]`}
             >
-              <img src={p.url} alt="" loading="lazy" className="size-full object-cover" />
+              <img
+                src={p.url}
+                alt=""
+                loading="lazy"
+                className="size-full object-cover transition-transform duration-500 hover:scale-110"
+              />
             </button>
           ))}
         </div>
       )}
+
       {r.reply && !compact && (
-        <div className="mt-4 ml-2 pl-4 border-l-2 border-gold/50">
-          <p className="text-xs font-medium text-gold-dark mb-1">{t("Ответ салона")}</p>
-          <p className="text-sm text-muted-foreground whitespace-pre-line">{r.reply}</p>
+        <div className="mt-6 border-l-2 border-[#c6a66b]/60 bg-[#171619]/60 py-3 pl-4 pr-3">
+          <p className="mb-2 text-xs font-medium uppercase tracking-[0.16em] text-[#c6a66b]">
+            {t("Ответ салона")}
+          </p>
+
+          <p className="whitespace-pre-line text-sm leading-6 text-[#aaa0a5]">
+            {r.reply}
+          </p>
         </div>
       )}
-      {opened && <PhotoLightbox src={opened} onClose={() => setOpened(null)} />}
+
+      {opened && (
+        <PhotoLightbox
+          src={opened}
+          onClose={() => setOpened(null)}
+        />
+      )}
     </article>
   )
 }

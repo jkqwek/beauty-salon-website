@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { NavLink } from "react-router"
 import { CheckCircle2, X } from "lucide-react"
 import { t } from "@/lib/i18n"
@@ -34,18 +34,18 @@ export function Toaster() {
   }, [])
 
   return (
-    <div aria-live="polite" className="fixed top-24 inset-x-4 sm:inset-x-auto sm:right-6 sm:w-96 z-[120] flex flex-col gap-3 pointer-events-none">
+    <div aria-live="polite" className="fixed top-24 inset-x-4 sm:inset-x-auto sm:right-6 sm:w-96 z-[130] flex flex-col gap-3 pointer-events-none">
       {items.map((item) => (
         <div
           key={item.id}
           role="status"
-          className="pointer-events-auto bg-white border border-gold/40 shadow-lg rounded-2xl p-4 flex items-start gap-3"
+          className="allure-toast pointer-events-auto backdrop-blur-md border border-gold/40 shadow-xl rounded-2xl p-4 flex items-start gap-3 animate-in slide-in-from-top-2 duration-200"
         >
           <CheckCircle2 className="size-5 text-gold shrink-0 mt-0.5" />
           <div className="flex-1 text-sm text-foreground">
             {item.text}
             {item.link && (
-              <NavLink to={item.link.to} onClick={() => close(item.id)} className="block mt-1 font-medium text-gold-dark hover:underline">
+              <NavLink to={item.link.to} onClick={() => close(item.id)} className="block mt-1 font-medium text-gold hover:underline">
                 {item.link.label}
               </NavLink>
             )}

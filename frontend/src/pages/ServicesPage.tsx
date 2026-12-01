@@ -262,7 +262,7 @@ export function ServicesPage() {
       </section>
 
       {/* Categories */}
-      <section className="mx-auto max-w-7xl px-6 pt-14 md:pt-20">
+      <section id="categories" className="scroll-mt-24 mx-auto max-w-7xl px-6 pt-14 md:pt-20">
         <div className="mb-8 flex flex-col gap-4 md:mb-10 md:flex-row md:items-end md:justify-between">
           <div>
             <div className="mb-3 flex items-center gap-3">

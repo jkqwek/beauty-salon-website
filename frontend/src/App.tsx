@@ -410,16 +410,16 @@ function Layout() {
                 <NavLink to="/services" className="hover:text-[#e4c98f] transition-colors">
                   {t("Все услуги")}
                 </NavLink>
-                <NavLink to="/services" className="hover:text-[#e4c98f] transition-colors">
+                <NavLink to="/services/hair" className="hover:text-[#e4c98f] transition-colors">
                   {t("Волосы")}
                 </NavLink>
-                <NavLink to="/services" className="hover:text-[#e4c98f] transition-colors">
+                <NavLink to="/services/nails" className="hover:text-[#e4c98f] transition-colors">
                   {t("Ногти")}
                 </NavLink>
-                <NavLink to="/services" className="hover:text-[#e4c98f] transition-colors">
+                <NavLink to="/services/skin-care" className="hover:text-[#e4c98f] transition-colors">
                   {t("Кожа и уход")}
                 </NavLink>
-                <NavLink to="/services" className="hover:text-[#e4c98f] transition-colors">
+                <NavLink to="/services/massage" className="hover:text-[#e4c98f] transition-colors">
                   {t("Массаж")}
                 </NavLink>
               </div>

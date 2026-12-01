@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { supportApi } from "@/api/api"
 import { toApiError } from "@/api/client"
 import { ErrorMessage } from "./ErrorMessage"
@@ -22,7 +22,7 @@ export function BugReportModal({ onClose }: { onClose: () => void }) {
     setSaving(true)
     setError(null)
     try {
-      await supportApi.sendBugReport({ text, contact })
+      await supportApi.sendBugReport({ text: text.trim(), contact: contact.trim() })
       setSuccess(true)
     } catch (err) {
       setError(toApiError(err).message)
@@ -32,10 +32,10 @@ export function BugReportModal({ onClose }: { onClose: () => void }) {
   }
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm">
-      <div className="bg-white w-full max-w-md rounded-[2rem] shadow-2xl overflow-hidden flex flex-col">
-        <div className="p-6 border-b border-rose-100 flex items-center justify-between">
-          <h2 className="text-2xl font-serif text-foreground">Сообщить об ошибке</h2>
+    <div className="allure-modal-theme fixed inset-0 z-[110] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+      <div role="dialog" aria-modal="true" aria-labelledby="bug-report-title" className="allure-modal-panel w-full max-w-md rounded-[2rem] shadow-2xl overflow-hidden flex flex-col">
+        <div className="allure-modal-header p-6 border-b flex items-center justify-between">
+          <h2 id="bug-report-title" className="text-2xl font-serif text-foreground">Сообщить об ошибке</h2>
           <button onClick={onClose} className="p-2 text-muted-foreground hover:text-foreground bg-rose-50 rounded-full transition-colors">
             <X className="size-5" />
           </button>
@@ -44,7 +44,7 @@ export function BugReportModal({ onClose }: { onClose: () => void }) {
         <div className="p-6">
           {success ? (
             <div className="text-center space-y-4 py-8">
-              <div className="size-16 bg-green-50 text-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
+              <div className="size-16 bg-green-900/30 text-green-300 rounded-full flex items-center justify-center mx-auto mb-4">
                 <svg className="size-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                 </svg>
@@ -66,13 +66,13 @@ export function BugReportModal({ onClose }: { onClose: () => void }) {
                 <textarea
                   id="bug-text"
                   value={text}
-                  onChange={(e) => setText(e.target.value)}
+                  onChange={(e) => { setText(e.target.value); setError(null) }}
                   rows={4}
                   placeholder="Опишите, что произошло..."
                   aria-invalid={Boolean(tried && textError)}
                   className={inputCls(Boolean(tried && textError))}
                 />
-                {tried && textError && <p className="text-sm text-rose-600">{textError}</p>}
+                {tried && textError && <p className="text-sm text-rose-400">{textError}</p>}
               </div>
 
               <div className="space-y-1.5">
@@ -86,7 +86,7 @@ export function BugReportModal({ onClose }: { onClose: () => void }) {
                 />
               </div>
 
-              {error && <ErrorMessage error={error} />}
+              {error && <div role="alert"><ErrorMessage error={error} /></div>}
 
               <button
                 type="submit"

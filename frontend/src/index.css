@@ -913,3 +913,66 @@ h6,
   .bookings-admin-page .print\:hidden,
   .bookings-admin-page button { display: none !important; }
 }
+
+
+/* Client personal cabinet: keep every tab on the same intentional dark surface. */
+.allure-client-theme {
+  --color-background: #242326;
+  --color-foreground: #f3f0eb;
+  --color-muted: #302d31;
+  --color-muted-foreground: #c0b9bf;
+  --color-border: #51474d;
+  color: #f3f0eb;
+  background: #242326;
+  color-scheme: dark;
+}
+.allure-client-theme .bg-pearl,
+.allure-client-theme .bg-white {
+  background-color: #242326 !important;
+}
+.allure-client-theme .bg-rose-50,
+.allure-client-theme .bg-rose-50\\/50,
+.allure-client-theme .bg-rose-100 {
+  background-color: #352d33 !important;
+}
+.allure-client-theme .text-foreground,
+.allure-client-theme .text-card-foreground { color: #f3f0eb !important; }
+.allure-client-theme .text-muted-foreground { color: #c0b9bf !important; }
+.allure-client-theme .text-gold,
+.allure-client-theme .text-gold-dark { color: #e0c28b !important; }
+.allure-client-theme [class*="border-rose-"] { border-color: #51474d !important; }
+.allure-client-theme .allure-profile-content {
+  background: #242326;
+  border: 1px solid rgb(198 166 107 / 18%);
+  min-height: 250px;
+  color: #f3f0eb;
+}
+.allure-client-theme .allure-profile-content .bg-white,
+.allure-client-theme .allure-profile-content .bg-pearl {
+  background-color: #292629 !important;
+}
+.allure-client-theme input:not([type="checkbox"]):not([type="radio"]),
+.allure-client-theme textarea,
+.allure-client-theme select {
+  background: #242326;
+  color: #f3f0eb;
+  border-color: #62545d;
+}
+.allure-client-theme input::placeholder,
+.allure-client-theme textarea::placeholder { color: #b8afb6; }
+.allure-client-theme button:focus-visible,
+.allure-client-theme a:focus-visible,
+.allure-client-theme input:focus-visible,
+.allure-client-theme textarea:focus-visible,
+.allure-client-theme select:focus-visible {
+  outline: 2px solid #e0c28b;
+  outline-offset: 3px;
+}
+
+/* Toasts and confirmation/report dialogs follow the same dark palette as the cabinet. */
+.allure-toast {
+  background: rgb(29 27 30 / 97%);
+  border-color: rgb(198 166 107 / 55%);
+  color: #f3f0eb;
+}
+.allure-modal-theme .bg-green-900\\/30 { background-color: rgb(20 83 45 / 35%) !important; }

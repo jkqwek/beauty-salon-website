@@ -105,16 +105,16 @@ export function ProfilePage() {
   }
 
   return (
-    <div className="flex-1 bg-pearl pb-24">
+    <div className="allure-client-theme flex-1 pb-24">
       {/* Header */}
       <div className="bg-rose-50 border-b border-rose-100 py-12 px-6">
         <div className="max-w-5xl mx-auto flex items-center gap-6">
-          <Avatar src={user.avatar} name={displayName} className="size-24 text-3xl font-serif border-2 border-gold" />
+          <Avatar src={user.avatar} name={displayName} className="size-20 sm:size-24 text-3xl font-serif border-2 border-gold shrink-0" />
           <div>
             <h1 className="text-3xl font-serif text-foreground mb-1">
               {displayName}
             </h1>
-            <p className="text-muted-foreground">{user.email}</p>
+            <p className="text-muted-foreground text-sm sm:text-base break-all">{user.email}</p>
             <button
               onClick={() => setTab("bonus")}
               className="mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold/10 border border-gold/30 text-gold-dark text-sm font-medium hover:bg-gold/20 transition-colors"
@@ -125,30 +125,30 @@ export function ProfilePage() {
         </div>
       </div>
 
-      <div className="max-w-5xl mx-auto px-6 pt-10">
+      <div className="max-w-5xl mx-auto w-full px-4 sm:px-6 pt-6 sm:pt-10">
         {nearest && <NextBookingCard booking={nearest} onMore={tab === "bookings" ? null : () => setTab("bookings")} />}
 
-        <div className="flex flex-col md:flex-row gap-10">
+        <div className="flex flex-col md:flex-row gap-6 md:gap-10 min-w-0">
           {/* Sidebar */}
           <aside className="w-full md:w-64 shrink-0">
-            <nav className="bg-white rounded-3xl border border-rose-100 overflow-hidden flex flex-col p-2">
+            <nav aria-label="Разделы личного кабинета" className="bg-white rounded-2xl md:rounded-3xl border border-rose-100 overflow-hidden grid grid-cols-2 sm:grid-cols-4 md:grid-cols-1 gap-1 p-2">
               {TABS.map(({ id, label, icon: Icon }) => (
                 <button
                   key={id}
                   onClick={() => setTab(id)}
                   aria-current={tab === id ? "page" : undefined}
-                  className={`flex items-center gap-3 px-6 py-4 rounded-2xl text-left font-medium transition-colors ${
+                  className={`flex min-w-0 items-center gap-2 sm:gap-3 px-3 sm:px-4 md:px-6 py-3 md:py-4 rounded-xl md:rounded-2xl text-left text-xs sm:text-sm md:text-base font-medium transition-colors ${
                     tab === id ? "bg-rose-50 text-gold" : "text-muted-foreground hover:bg-rose-50/50"
                   }`}
                 >
-                  <Icon className="size-5" /> {label}
+                  <Icon className="size-4 sm:size-5 shrink-0" /> <span className="min-w-0">{label}</span>
                 </button>
               ))}
             </nav>
           </aside>
 
           {/* Content */}
-          <main className="flex-1 min-w-0">
+          <main className="allure-profile-content flex-1 min-w-0 w-full rounded-2xl md:rounded-3xl p-5 sm:p-6 md:p-8">
             {tab === "bookings" && (
               <div>
                 <h2 className="text-2xl font-serif text-foreground mb-6">
@@ -542,8 +542,8 @@ function ProfileForm({ user }: { user: UserType }) {
   )
 
   return (
-    <div className="bg-white border border-rose-100 rounded-3xl p-8 shadow-sm">
-      <div className="flex items-center gap-6 mb-8 pb-8 border-b border-rose-100">
+    <div className="bg-white border border-rose-100 rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-8 shadow-sm min-w-0">
+      <div className="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-4 sm:gap-6 mb-6 sm:mb-8 pb-6 sm:pb-8 border-b border-rose-100">
         <button type="button" onClick={() => setPhotoOpen(true)} aria-label="Изменить фото профиля" className="relative group rounded-full">
           <Avatar src={user.avatar} name={name} className="size-24 text-3xl font-serif" />
           <span className="absolute inset-0 rounded-full bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
@@ -567,11 +567,11 @@ function ProfileForm({ user }: { user: UserType }) {
           {field("email", "Email", "email", "email")}
           {field("phone", "Телефон", "tel", "tel", "+7 (900) 123-45-67")}
         </div>
-        <div className="pt-4 flex items-center gap-4">
+        <div className="pt-2 sm:pt-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
           <button
             type="submit"
             disabled={saving}
-            className="bg-gold text-white font-medium px-8 py-3 rounded-full hover:bg-gold-hover transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full sm:w-auto bg-gold text-white font-medium px-6 sm:px-8 py-3 rounded-full hover:bg-gold-hover transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {saving ? "Сохранение…" : "Сохранить изменения"}
           </button>

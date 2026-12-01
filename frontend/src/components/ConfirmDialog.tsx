@@ -16,10 +16,12 @@ export function ConfirmDialog({ title, children, confirmLabel, cancelLabel, dang
   const [busy, setBusy] = useState(false)
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose()
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && !busy) onClose()
+    }
     window.addEventListener("keydown", onKey)
     return () => window.removeEventListener("keydown", onKey)
-  }, [onClose])
+  }, [onClose, busy])
 
   const confirm = async () => {
     setBusy(true)
@@ -31,12 +33,12 @@ export function ConfirmDialog({ title, children, confirmLabel, cancelLabel, dang
   }
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm">
+    <div className="allure-modal-theme fixed inset-0 z-[110] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
       <div
         role="alertdialog"
         aria-modal="true"
         aria-labelledby="confirm-title"
-        className="bg-white w-full max-w-md rounded-[2rem] shadow-2xl p-8 text-center space-y-4"
+        className="allure-modal-panel w-full max-w-md rounded-[2rem] shadow-2xl p-8 text-center space-y-4"
       >
         <h2 id="confirm-title" className="text-2xl font-serif text-foreground">
           {title}

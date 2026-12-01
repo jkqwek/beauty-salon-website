@@ -27,6 +27,7 @@ import { Avatar } from "./components/Avatar"
 import { VacanciesPage } from "./pages/VacanciesPage"
 import { PartnersPage } from "./pages/PartnersPage"
 import { GiftPage } from "./pages/GiftPage"
+import { PrivacyPage } from "./pages/PrivacyPage"
 import { CompareBar } from "./components/CompareBar"
 import { ConfirmDialog } from "./components/ConfirmDialog"
 import { SiteSearch } from "./components/SiteSearch"
@@ -492,12 +493,12 @@ function Layout() {
               {t("© 2026 Allure Beauty Salon. Все права защищены.")}
             </p>
 
-            <a
-              href="/privacy"
+            <NavLink
+              to="/privacy"
               className="hover:text-[#e4c98f] transition-colors"
             >
               {t("Политика конфиденциальности")}
-            </a>
+            </NavLink>
           </div>
         </div>
       </footer>
@@ -605,6 +606,7 @@ const router = createBrowserRouter([
       { path: "vacancies", Component: VacanciesPage },
       { path: "partners", Component: PartnersPage },
       { path: "gift", Component: GiftPage },
+      { path: "privacy", Component: PrivacyPage },
     ],
   },
 ])

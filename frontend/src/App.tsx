@@ -174,7 +174,7 @@ function Layout() {
               onClick={() => setSearchOpen(true)}
               title={t("Поиск по услугам и мастерам")}
               aria-label={t("Поиск")}
-              className="p-2 text-muted-foreground hover:text-gold transition-colors"
+              className="flex size-10 items-center justify-center rounded-full border border-[#c6a66b]/20 text-[#aaa3a0] transition-all duration-300 hover:border-[#c6a66b]/50 hover:bg-[#c6a66b]/[0.07] hover:text-[#c6a66b]"
             >
               <Search className="size-5" />
             </button>
@@ -249,7 +249,7 @@ function Layout() {
                 setSearchOpen(true)
                 setMobileMenuOpen(false)
               }}
-              className="text-lg font-medium text-foreground text-left flex items-center gap-2"
+              className="flex items-center gap-3 rounded-xl border border-[#c6a66b]/20 bg-[#211f22] px-4 py-3 text-left text-base font-medium text-[#f3f0eb] transition-all duration-300 hover:border-[#c6a66b]/50 hover:bg-[#c6a66b]/[0.07]"
             >
               <Search className="size-5" /> {t("Поиск")}
             </button>

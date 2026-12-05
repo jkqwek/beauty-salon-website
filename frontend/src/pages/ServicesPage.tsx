@@ -302,7 +302,6 @@ export function ServicesPage() {
         {/* Empty state */}
         {!loading && !error && categories.length === 0 && (
           <div className="rounded-2xl border border-white/[0.08] bg-[#211f22] px-6 py-14 text-center">
-            <Sparkles className="mx-auto mb-4 size-7 text-[#c6a66b]" />
 
             <p className="font-serif text-xl text-[#f3f0eb]">
               {t("Категории услуг скоро появятся.")}

@@ -1,4 +1,3 @@
-// pages/PartnersPage.tsx
 import { Heart, Megaphone, Package, Truck, ArrowUpRight } from "lucide-react"
 
 const PARTNERS_EMAIL = "partners@allure-salon.example"
@@ -26,7 +25,7 @@ const COOPERATION = [
   },
 ]
 
-// Вымышленные названия — замени на настоящих партнёров перед публикацией
+// Вымышленные названия
 const PARTNERS = [
   { name: "Lumière Cosmetics", category: "Косметика" },
   { name: "Silk & Co", category: "Уход за волосами" },
@@ -89,7 +88,7 @@ export function PartnersPage() {
             {COOPERATION.map((item, index) => (
               <article
                 key={item.title}
-                className="group relative overflow-hidden rounded-2xl border border-[#c6a66b]/15 bg-[#171619] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#c6a66b]/40 md:p-8"
+                className="group relative overflow-hidden rounded-2xl border border-[#c6a66b]/15 bg-[#171619] p-6 !shadow-none transition-all duration-300 hover:-translate-y-1 hover:border-[#c6a66b]/40 hover:!shadow-none md:p-8"
               >
                 <div className="pointer-events-none absolute right-0 top-0 h-32 w-32 rounded-full bg-[#c6a66b]/[0.04] blur-2xl transition-colors duration-300 group-hover:bg-[#c6a66b]/[0.09]" />
 
@@ -140,7 +139,7 @@ export function PartnersPage() {
             {PARTNERS.map((partner) => (
               <article
                 key={partner.name}
-                className="group relative flex min-h-[175px] flex-col items-center justify-center overflow-hidden rounded-2xl border border-[#c6a66b]/15 bg-[#171619] px-5 py-9 text-center transition-all duration-300 hover:-translate-y-1 hover:border-[#c6a66b]/40 hover:bg-[#1c1a1d]"
+                className="group relative flex min-h-[175px] flex-col items-center justify-center overflow-hidden rounded-2xl border border-[#c6a66b]/15 bg-[#171619] px-5 py-9 text-center !shadow-none transition-all duration-300 hover:-translate-y-1 hover:border-[#c6a66b]/40 hover:bg-[#1c1a1d] hover:!shadow-none"
               >
                 <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(198,166,107,0.035),transparent_70%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
 

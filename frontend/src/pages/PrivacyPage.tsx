@@ -219,12 +219,12 @@ export function PrivacyPage() {
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(198,166,107,0.12),transparent_65%)]" />
 
         <div className="relative mx-auto max-w-3xl">
-          <p className="mb-5 text-[10px] font-medium uppercase tracking-[0.35em] text-[#d99aae]">
+          <p className="mb-5 text-[10px] font-medium uppercase tracking-[0.35em] text-[#c6a66b]">
             Allure Beauty Salon
           </p>
 
           <h1 className="mb-5 font-serif text-4xl font-normal leading-tight text-[#f3f0eb] md:text-5xl">
-            Политика <span className="italic text-[#c6a66b]">конфиденциальности</span>
+            Политика <span className="italic text-[#d99aae]">конфиденциальности</span>
           </h1>
 
           <p className="mx-auto max-w-2xl text-sm leading-7 text-[#b8b0a8] md:text-base">

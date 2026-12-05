@@ -1,17 +1,17 @@
 // pages/PrivacyPage.tsx
-// Политика конфиденциальности (152-ФЗ). Маршрут: /privacy (ссылка из футера в App.tsx).
+// Политика конфиденциальности (152-ФЗ). Маршрут: /privacy.
 
-// ВАЖНО: заполните реквизиты оператора перед публикацией сайта.
 const OPERATOR_NAME = "[наименование оператора: ООО «…» или ИП ФИО]"
 const OPERATOR_TAX_ID = "[ИНН / ОГРН или ОГРНИП]"
 const OPERATOR_ADDRESS = "б-р Строителей, 28/1, Кемерово, Кемеровская обл., 650003"
-// Замените на настоящую почту салона (как HR_EMAIL и PARTNERS_EMAIL на страницах вакансий и партнёров)
 const PRIVACY_EMAIL = "privacy@allure-salon.example"
 const REVISION_DATE = "1 декабря 2026 г."
 
 type Item = { term?: string; text: string }
+
 type Section = {
   id: string
+  number: string
   title: string
   intro?: string[]
   items?: Item[]
@@ -21,7 +21,8 @@ type Section = {
 const SECTIONS: Section[] = [
   {
     id: "general",
-    title: "1. Общие положения",
+    number: "01",
+    title: "Общие положения",
     intro: [
       "Эта Политика конфиденциальности (далее — Политика) объясняет, какие персональные данные собирает салон красоты Allure Beauty Salon, зачем он это делает и как их защищает. Она относится к сайту, личному кабинету и Telegram-боту салона.",
       `Оператор персональных данных: ${OPERATOR_NAME}, ${OPERATOR_TAX_ID}. Адрес: ${OPERATOR_ADDRESS}.`,
@@ -31,7 +32,8 @@ const SECTIONS: Section[] = [
   },
   {
     id: "data",
-    title: "2. Какие данные мы обрабатываем",
+    number: "02",
+    title: "Какие данные мы обрабатываем",
     intro: ["Мы собираем только то, что вы вводите сами или что возникает при использовании сайта:"],
     items: [
       {
@@ -81,7 +83,8 @@ const SECTIONS: Section[] = [
   },
   {
     id: "purposes",
-    title: "3. Для чего мы используем данные",
+    number: "03",
+    title: "Для чего мы используем данные",
     items: [
       { text: "создание и ведение аккаунта, вход в личный кабинет, восстановление пароля;" },
       { text: "оформление, подтверждение, изменение и отмена записи, связь с вами по телефону;" },
@@ -98,14 +101,16 @@ const SECTIONS: Section[] = [
   },
   {
     id: "grounds",
-    title: "4. Основания обработки",
+    number: "04",
+    title: "Основания обработки",
     intro: [
       "Мы обрабатываем данные на основании вашего согласия, а также в случаях, когда это необходимо для заключения и исполнения договора с вами (запись и оказание услуг), для выполнения требований закона и для защиты сайта от злоупотреблений. Сведения, которые вы сообщаете о здоровье, мы обрабатываем только с вашего согласия.",
     ],
   },
   {
     id: "sharing",
-    title: "5. Кому мы передаём данные",
+    number: "05",
+    title: "Кому мы передаём данные",
     intro: ["Данные доступны ограниченному кругу лиц и только в объёме, который нужен для работы:"],
     items: [
       {
@@ -135,7 +140,8 @@ const SECTIONS: Section[] = [
   },
   {
     id: "storage",
-    title: "6. Локальное хранилище браузера и cookie",
+    number: "06",
+    title: "Локальное хранилище браузера и cookie",
     intro: [
       "Сайт сохраняет в вашем браузере (localStorage) только необходимое для работы: данные для входа в аккаунт, выбранный язык интерфейса и список услуг, добавленных к сравнению. Вы можете очистить их в настройках браузера, тогда в аккаунт придётся войти заново.",
       "Сессионные cookie используются только для входа в служебные разделы. Рекламные и аналитические cookie и счётчики мы не используем.",
@@ -143,14 +149,16 @@ const SECTIONS: Section[] = [
   },
   {
     id: "retention",
-    title: "7. Сколько мы храним данные",
+    number: "07",
+    title: "Сколько мы храним данные",
     intro: [
       "Данные аккаунта и записей хранятся, пока вы пользуетесь аккаунтом, и до момента, когда вы отзовёте согласие или попросите удалить данные. Часть сведений (например, о расчётах) мы вправе хранить дольше, если этого требует законодательство, после чего удаляем или обезличиваем их. Письма и резюме хранятся до принятия решения по вашему обращению или вакансии.",
     ],
   },
   {
     id: "security",
-    title: "8. Как мы защищаем данные",
+    number: "08",
+    title: "Как мы защищаем данные",
     intro: ["Мы применяем организационные и технические меры защиты, в том числе:"],
     items: [
       { text: "хранение паролей только в виде хэша;" },
@@ -164,7 +172,8 @@ const SECTIONS: Section[] = [
   },
   {
     id: "rights",
-    title: "9. Ваши права",
+    number: "09",
+    title: "Ваши права",
     intro: ["Вы вправе:"],
     items: [
       { text: "узнать, какие ваши данные мы обрабатываем и зачем;" },
@@ -178,21 +187,24 @@ const SECTIONS: Section[] = [
   },
   {
     id: "minors",
-    title: "10. Несовершеннолетние",
+    number: "10",
+    title: "Несовершеннолетние",
     intro: [
       "Сайт рассчитан на совершеннолетних. Если запись нужна ребёнку, данные должен указывать его родитель или иной законный представитель.",
     ],
   },
   {
     id: "changes",
-    title: "11. Изменения Политики",
+    number: "11",
+    title: "Изменения Политики",
     intro: [
       "Мы можем обновлять Политику, например при появлении новых функций сайта. Действующая редакция всегда доступна на этой странице, дата последнего обновления указана вверху. О существенных изменениях мы сообщим на сайте.",
     ],
   },
   {
     id: "contacts",
-    title: "12. Контакты",
+    number: "12",
+    title: "Контакты",
     intro: [
       `По любым вопросам об обработке данных пишите на ${PRIVACY_EMAIL} или приходите в салон: ${OPERATOR_ADDRESS}.`,
     ],
@@ -201,63 +213,135 @@ const SECTIONS: Section[] = [
 
 export function PrivacyPage() {
   return (
-    <div className="flex-1 bg-pearl pb-24">
+    <div className="allure-site flex-1 bg-[#100d0d] pb-24 text-[#f3f0eb]">
       {/* Header */}
-      <div className="bg-rose-50 border-b border-rose-100 py-16 px-6 text-center">
-        <h1 className="text-4xl md:text-5xl font-serif text-foreground mb-4">
-          Политика конфиденциальности
-        </h1>
-        <p className="text-muted-foreground max-w-2xl mx-auto">
-          Как Allure Beauty Salon собирает, использует и защищает ваши персональные данные.
-        </p>
-        <p className="mt-4 text-sm text-muted-foreground">Редакция от {REVISION_DATE}</p>
-      </div>
+      <header className="relative overflow-hidden border-b border-[#c6a66b]/20 bg-[#171619] px-6 py-20 text-center md:py-24">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(198,166,107,0.12),transparent_65%)]" />
 
-      <div className="max-w-3xl mx-auto px-6 pt-12">
+        <div className="relative mx-auto max-w-3xl">
+          <p className="mb-5 text-[10px] font-medium uppercase tracking-[0.35em] text-[#d99aae]">
+            Allure Beauty Salon
+          </p>
+
+          <h1 className="mb-5 font-serif text-4xl font-normal leading-tight text-[#f3f0eb] md:text-5xl">
+            Политика <span className="italic text-[#c6a66b]">конфиденциальности</span>
+          </h1>
+
+          <p className="mx-auto max-w-2xl text-sm leading-7 text-[#b8b0a8] md:text-base">
+            Как Allure Beauty Salon собирает, использует и защищает ваши персональные данные.
+          </p>
+
+          <div className="mx-auto mt-7 flex items-center justify-center gap-3">
+            <span className="h-px w-8 bg-[#c6a66b]/60" />
+            <p className="text-[11px] uppercase tracking-[0.18em] text-[#c6a66b]">
+              Редакция от {REVISION_DATE}
+            </p>
+            <span className="h-px w-8 bg-[#c6a66b]/60" />
+          </div>
+        </div>
+      </header>
+
+      <main className="mx-auto max-w-4xl px-5 pt-12 md:px-8 md:pt-16">
         {/* Оглавление */}
         <nav
           aria-label="Содержание"
-          className="mb-12 rounded-2xl border border-rose-100 bg-white p-6"
+          className="mb-14 rounded-2xl border border-[#c6a66b]/20 bg-[#171619] p-6 md:p-8"
         >
-          <h2 className="mb-3 font-serif text-xl text-foreground">Содержание</h2>
-          <ol className="grid gap-1.5 text-sm sm:grid-cols-2">
+          <div className="mb-6 flex items-center gap-4">
+            <span className="h-px w-7 bg-[#c6a66b]" />
+            <h2 className="font-serif text-2xl font-normal text-[#f3f0eb]">
+              Содержание
+            </h2>
+          </div>
+
+          <ol className="grid gap-x-10 gap-y-4 sm:grid-cols-2">
             {SECTIONS.map((s) => (
-              <li key={s.id}>
-                <a href={`#${s.id}`} className="text-gold hover:text-gold-hover transition-colors">
-                  {s.title}
+              <li key={s.id} className="min-w-0">
+                <a
+                  href={`#${s.id}`}
+                  className="group grid grid-cols-[28px_minmax(0,1fr)] items-center gap-3 text-sm text-[#b8b0a8] transition-colors duration-200 hover:text-[#d99aae]"
+                >
+                  <span className="font-serif text-xs tracking-wider text-[#c6a66b] transition-colors group-hover:text-[#d99aae]">
+                    {s.number}
+                  </span>
+
+                  <span className="border-b border-[#c6a66b]/10 pb-2 transition-colors group-hover:border-[#d99aae]/40">
+                    {s.title}
+                  </span>
                 </a>
               </li>
             ))}
           </ol>
         </nav>
 
-        <div className="space-y-10">
+        {/* Текст политики */}
+        <div className="space-y-12 md:space-y-14">
           {SECTIONS.map((s) => (
-            <section key={s.id} id={s.id} className="scroll-mt-28">
-              <h2 className="mb-4 font-serif text-2xl text-foreground">{s.title}</h2>
+            <section
+              key={s.id}
+              id={s.id}
+              className="scroll-mt-28"
+            >
+              <div className="mb-5 flex items-start gap-4">
+                <span className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#c6a66b]/35 font-serif text-sm text-[#c6a66b]">
+                  {s.number}
+                </span>
 
-              <div className="space-y-3 leading-7 text-muted-foreground">
-                {s.intro?.map((p) => <p key={p}>{p}</p>)}
+                <div className="min-w-0 flex-1">
+                  <h2 className="font-serif text-2xl font-normal leading-snug text-[#f3f0eb] md:text-[28px]">
+                    {s.title}
+                  </h2>
+                  <div className="mt-4 h-px w-full bg-gradient-to-r from-[#c6a66b]/35 via-[#c6a66b]/10 to-transparent" />
+                </div>
+              </div>
+
+              <div className="space-y-4 pl-0 text-[14px] leading-7 text-[#b8b0a8] md:pl-12 md:text-[15px] md:leading-8">
+                {s.intro?.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
 
                 {s.items && (
-                  <ul className="list-disc space-y-2 pl-6 marker:text-gold">
+                  <ul className="space-y-3">
                     {s.items.map((item) => (
-                      <li key={item.text}>
-                        {item.term && (
-                          <span className="font-medium text-foreground">{item.term} </span>
-                        )}
-                        {item.text}
+                      <li
+                        key={item.text}
+                        className="grid grid-cols-[12px_minmax(0,1fr)] gap-3"
+                      >
+                        <span className="flex h-7 items-center justify-center text-[10px] leading-none text-[#c6a66b]">
+                          ◆
+                        </span>
+
+                        <span className="min-w-0">
+                          {item.term && (
+                            <span className="font-medium text-[#f3f0eb]">
+                              {item.term}{" "}
+                            </span>
+                          )}
+                          {item.text}
+                        </span>
                       </li>
                     ))}
                   </ul>
                 )}
 
-                {s.outro?.map((p) => <p key={p}>{p}</p>)}
+                {s.outro?.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
               </div>
             </section>
           ))}
         </div>
-      </div>
+
+        {/* Нижняя отметка */}
+        <div className="mt-16 border-t border-[#c6a66b]/20 pt-8 text-center">
+          <p className="font-serif text-lg text-[#c6a66b]">
+            Allure Beauty Salon
+          </p>
+          <p className="mt-2 text-xs tracking-wide text-[#817a74]">
+            Благодарим за доверие
+          </p>
+        </div>
+      </main>
     </div>
   )
 }

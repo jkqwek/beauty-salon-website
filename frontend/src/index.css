@@ -976,3 +976,8 @@ h6,
   color: #f3f0eb;
 }
 .allure-modal-theme .bg-green-900\\/30 { background-color: rgb(20 83 45 / 35%) !important; }
+
+/* Личный кабинет: убираем отдельную подложку внутренней области main */
+.allure-client-theme main {
+  background: transparent !important;
+}

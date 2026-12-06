@@ -6,19 +6,28 @@ interface ConfirmDialogProps {
   children?: ReactNode
   confirmLabel: string
   cancelLabel?: string
-  danger?: boolean // красная кнопка для необратимых действий (отмена записи)
+  danger?: boolean
   onConfirm: () => void | Promise<void>
   onClose: () => void
 }
 
 /** Подтверждение действия в стиле сайта вместо системного confirm(). Esc — закрыть */
-export function ConfirmDialog({ title, children, confirmLabel, cancelLabel, danger, onConfirm, onClose }: ConfirmDialogProps) {
+export function ConfirmDialog({
+  title,
+  children,
+  confirmLabel,
+  cancelLabel,
+  danger,
+  onConfirm,
+  onClose,
+}: ConfirmDialogProps) {
   const [busy, setBusy] = useState(false)
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape" && !busy) onClose()
     }
+
     window.addEventListener("keydown", onKey)
     return () => window.removeEventListener("keydown", onKey)
   }, [onClose, busy])
@@ -33,30 +42,51 @@ export function ConfirmDialog({ title, children, confirmLabel, cancelLabel, dang
   }
 
   return (
-    <div className="allure-modal-theme fixed inset-0 z-[110] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div className="allure-modal-theme fixed inset-0 z-[110] flex items-center justify-center overflow-y-auto bg-black/75 px-4 py-8 backdrop-blur-sm">
       <div
         role="alertdialog"
         aria-modal="true"
         aria-labelledby="confirm-title"
-        className="allure-modal-panel w-full max-w-md rounded-[2rem] shadow-2xl p-8 text-center space-y-4"
+        className="allure-modal-panel relative my-auto w-full max-w-[440px] overflow-hidden rounded-2xl border border-[#c6a66b]/20 bg-[#211f22] px-6 pb-7 pt-8 text-center text-[#f3f0eb] shadow-2xl sm:px-9 sm:pb-9 sm:pt-10"
       >
-        <h2 id="confirm-title" className="text-2xl font-serif text-foreground">
+        <div className="absolute left-0 top-0 h-px w-full bg-gradient-to-r from-transparent via-[#c6a66b]/70 to-transparent" />
+
+        <p className="mb-5 text-[10px] font-medium uppercase tracking-[0.35em] text-[#c6a66b]">
+          ALLURE BEAUTY SALON
+        </p>
+
+        <h2
+          id="confirm-title"
+          className="font-serif text-3xl font-normal leading-tight text-[#f3f0eb] sm:text-4xl"
+        >
           {title}
         </h2>
-        {children && <div className="text-muted-foreground">{children}</div>}
-        <div className="flex flex-wrap gap-3 justify-center pt-2">
+
+        <div className="mx-auto my-5 h-px w-12 bg-[#c6a66b]/60" />
+
+        {children && (
+          <div className="mx-auto max-w-sm text-sm leading-7 text-[#aaa3a0]">
+            {children}
+          </div>
+        )}
+
+        <div className="flex flex-col-reverse justify-center gap-3 pt-5 sm:flex-row">
           <button
             onClick={onClose}
             autoFocus
-            className="px-6 py-3 rounded-full border border-rose-200 text-foreground font-medium hover:bg-rose-50 transition-colors whitespace-nowrap"
+            disabled={busy}
+            className="rounded-full border border-white/15 px-7 py-3 text-sm font-medium text-[#d0c8c5] transition-colors duration-300 hover:border-[#d99aae]/50 hover:text-[#d99aae] disabled:opacity-50"
           >
             {cancelLabel ?? t("Отмена")}
           </button>
+
           <button
             onClick={confirm}
             disabled={busy}
-            className={`px-6 py-3 rounded-full text-white font-medium transition-colors whitespace-nowrap disabled:opacity-50 ${
-              danger ? "bg-rose-600 hover:bg-rose-700" : "bg-gold hover:bg-gold-hover"
+            className={`rounded-full border px-7 py-3 text-sm font-medium transition-colors duration-300 disabled:cursor-not-allowed disabled:opacity-50 ${
+              danger
+                ? "border-rose-400/60 bg-rose-500/90 text-white hover:bg-rose-500"
+                : "border-[#c6a66b] bg-[#c6a66b] text-[#171619] hover:border-[#d4af75] hover:bg-[#d4af75]"
             }`}
           >
             {busy ? t("Подождите…") : confirmLabel}

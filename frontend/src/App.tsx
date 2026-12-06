@@ -96,9 +96,7 @@ function Layout() {
       <ScrollToHash />
 
       {/* Header */}
-      <header
-        className="allure-header sticky top-0 z-50 w-full bg-[#171619]/85 backdrop-blur-xl transition-all duration-300"
-      >
+      <header className="allure-header sticky top-0 z-50 w-full bg-[#171619]/85 backdrop-blur-xl transition-all duration-300">
         <div
           className={`allure-header-inner relative mx-auto grid max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-6 px-6 transition-all duration-300 ${
             isScrolled ? "h-[68px]" : "h-[88px]"
@@ -372,54 +370,57 @@ function Layout() {
       </main>
 
       {/* Footer */}
-      <footer className="allure-footer relative overflow-hidden border-t border-[#c6a66b]/20 bg-[#171619] px-6 pt-10 pb-5 text-[#f3f0eb]">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(198,166,107,0.06),transparent_45%)]" />
-
-        <div className="relative mx-auto max-w-5xl">
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_0.9fr] lg:gap-8">
+      <footer className="allure-footer relative border-t border-[#c6a66b]/15 bg-[#171619] px-6 pt-14 pb-6 text-[#f3f0eb]">
+        <div className="relative mx-auto max-w-7xl">
+          <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_0.9fr] lg:gap-16">
 
             {/* Бренд */}
             <div className="max-w-xs">
-              <NavLink to="/" className="inline-flex items-center gap-2.5">
+              <NavLink
+                to="/"
+                className="group inline-flex items-center gap-3"
+              >
                 <img
                   src="/logo.png"
                   alt="Allure"
-                  className="h-12 w-12 object-contain"
+                  className="h-11 w-11 object-contain transition-transform duration-300 group-hover:scale-105"
                 />
-                <span className="font-serif text-2xl tracking-wide text-[#f3f0eb]">
-                  Allure
+
+                <span className="flex flex-col leading-none">
+                  <span className="font-serif text-[27px] tracking-[0.13em] text-[#f3f0eb]">
+                    ALLURE
+                  </span>
+                  <span className="mt-1.5 text-[9px] uppercase tracking-[0.34em] text-[#c6a66b]">
+                    Beauty Salon
+                  </span>
                 </span>
               </NavLink>
 
-              <p className="mt-3 text-xs leading-6 text-[#aaa0a5]">
+              <p className="mt-6 max-w-[280px] text-[14px] leading-7 text-[#aaa3a0]">
                 {t("Пространство красоты, заботы о себе и гармонии.")}
-              </p>
-
-              <p className="mt-4 text-[9px] uppercase tracking-[0.25em] text-[#c6a66b]">
-                Beauty Salon
               </p>
             </div>
 
             {/* Услуги */}
             <div>
-              <h3 className="mb-4 font-serif text-base text-[#e4c98f]">
+              <h3 className="mb-6 text-[12px] font-medium uppercase tracking-[0.22em] text-[#c6a66b]">
                 {t("Услуги")}
               </h3>
 
-              <div className="flex flex-col items-start gap-3 text-xs text-[#aaa0a5]">
-                <NavLink to="/services" className="hover:text-[#e4c98f] transition-colors">
+              <div className="flex flex-col items-start gap-4 text-[14px] text-[#aaa3a0]">
+                <NavLink to="/services" className="transition-colors duration-300 hover:text-[#e5c995]">
                   {t("Все услуги")}
                 </NavLink>
-                <NavLink to="/services/hair" className="hover:text-[#e4c98f] transition-colors">
+                <NavLink to="/services/hair" className="transition-colors duration-300 hover:text-[#e5c995]">
                   {t("Волосы")}
                 </NavLink>
-                <NavLink to="/services/nails" className="hover:text-[#e4c98f] transition-colors">
+                <NavLink to="/services/nails" className="transition-colors duration-300 hover:text-[#e5c995]">
                   {t("Ногти")}
                 </NavLink>
-                <NavLink to="/services/skin-care" className="hover:text-[#e4c98f] transition-colors">
+                <NavLink to="/services/skin-care" className="transition-colors duration-300 hover:text-[#e5c995]">
                   {t("Кожа и уход")}
                 </NavLink>
-                <NavLink to="/services/massage" className="hover:text-[#e4c98f] transition-colors">
+                <NavLink to="/services/massage" className="transition-colors duration-300 hover:text-[#e5c995]">
                   {t("Массаж")}
                 </NavLink>
               </div>
@@ -427,27 +428,27 @@ function Layout() {
 
             {/* Полезное */}
             <div>
-              <h3 className="mb-4 font-serif text-base text-[#e4c98f]">
+              <h3 className="mb-6 text-[12px] font-medium uppercase tracking-[0.22em] text-[#c6a66b]">
                 {t("Полезное")}
               </h3>
 
-              <div className="flex flex-col items-start gap-3 text-xs text-[#aaa0a5]">
-                <NavLink to="/about" className="hover:text-[#e4c98f] transition-colors">
+              <div className="flex flex-col items-start gap-4 text-[14px] text-[#aaa3a0]">
+                <NavLink to="/about" className="transition-colors duration-300 hover:text-[#e5c995]">
                   {t("О нас")}
                 </NavLink>
-                <NavLink to="/masters" className="hover:text-[#e4c98f] transition-colors">
+                <NavLink to="/masters" className="transition-colors duration-300 hover:text-[#e5c995]">
                   {t("Наши мастера")}
                 </NavLink>
-                <NavLink to="/reviews" className="hover:text-[#e4c98f] transition-colors">
+                <NavLink to="/reviews" className="transition-colors duration-300 hover:text-[#e5c995]">
                   {t("Отзывы")}
                 </NavLink>
-                <NavLink to="/gift" className="hover:text-[#e4c98f] transition-colors">
+                <NavLink to="/gift" className="transition-colors duration-300 hover:text-[#e5c995]">
                   {t("Сертификаты")}
                 </NavLink>
-                <NavLink to="/partners" className="hover:text-[#e4c98f] transition-colors">
+                <NavLink to="/partners" className="transition-colors duration-300 hover:text-[#e5c995]">
                   {t("Партнёрам")}
                 </NavLink>
-                <NavLink to="/vacancies" className="hover:text-[#e4c98f] transition-colors">
+                <NavLink to="/vacancies" className="transition-colors duration-300 hover:text-[#e5c995]">
                   {t("Вакансии")}
                 </NavLink>
               </div>
@@ -455,16 +456,16 @@ function Layout() {
 
             {/* Социальные сети */}
             <div>
-              <h3 className="mb-4 font-serif text-base text-[#e4c98f]">
+              <h3 className="mb-6 text-[12px] font-medium uppercase tracking-[0.22em] text-[#c6a66b]">
                 {t("Мы в соцсетях")}
               </h3>
 
-              <div className="flex flex-col items-start gap-3 text-xs text-[#aaa0a5]">
+              <div className="flex flex-col items-start gap-4 text-[14px] text-[#aaa3a0]">
                 <a
                   href="ВСТАВЬ_ССЫЛКУ_НА_VK"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-[#e4c98f] transition-colors"
+                  className="transition-colors duration-300 hover:text-[#e5c995]"
                 >
                   ВКонтакте ↗
                 </a>
@@ -472,7 +473,7 @@ function Layout() {
                   href="ВСТАВЬ_ССЫЛКУ_НА_TELEGRAM"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-[#e4c98f] transition-colors"
+                  className="transition-colors duration-300 hover:text-[#e5c995]"
                 >
                   Telegram ↗
                 </a>
@@ -480,7 +481,7 @@ function Layout() {
 
               <button
                 onClick={() => setBugReportOpen(true)}
-                className="mt-6 text-left text-[11px] text-[#aaa0a5] hover:text-[#d99aae] transition-colors"
+                className="mt-8 text-left text-[13px] text-[#8f858b] transition-colors duration-300 hover:text-[#d99aae]"
               >
                 {t("Сообщить об ошибке")}
               </button>
@@ -488,14 +489,14 @@ function Layout() {
           </div>
 
           {/* Нижняя часть */}
-          <div className="mt-9 flex flex-col gap-3 border-t border-[#c6a66b]/15 pt-5 text-[11px] text-[#8f858b] sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-14 flex flex-col gap-4 border-t border-[#f3f0eb]/[0.07] pt-6 text-[12px] tracking-wide text-[#817a7d] sm:flex-row sm:items-center sm:justify-between">
             <p>
               {t("© 2026 Allure Beauty Salon. Все права защищены.")}
             </p>
 
             <NavLink
               to="/privacy"
-              className="hover:text-[#e4c98f] transition-colors"
+              className="transition-colors duration-300 hover:text-[#e5c995]"
             >
               {t("Политика конфиденциальности")}
             </NavLink>

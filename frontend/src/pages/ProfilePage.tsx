@@ -104,30 +104,30 @@ export function ProfilePage() {
 
   if (!user) {
     return (
-      <div className="allure-client-theme relative flex flex-1 flex-col items-center justify-center gap-5 overflow-hidden bg-[#171619] px-6 py-24 text-center text-[#f3f0eb]">
-        <div className="pointer-events-none absolute -right-32 -top-32 size-80 rounded-full bg-[#d99aae]/[0.035] blur-3xl" />
-
-        <div className="relative mb-2 flex size-16 items-center justify-center rounded-full border border-[#c6a66b]/35 bg-[#c6a66b]/[0.04] text-[#d4af75]">
-          <User className="size-7" />
-        </div>
-
-        <div className="relative">
-          <p className="mb-2 text-[10px] uppercase tracking-[0.3em] text-[#c6a66b]">
-            Allure Beauty Salon
+      <div className="allure-client-theme flex flex-1 items-center justify-center bg-[#171619] px-6 py-24 text-[#f3f0eb]">
+        <div className="mx-auto w-full max-w-3xl text-center">
+          <p className="mb-8 text-[10px] font-medium uppercase tracking-[0.4em] text-[#c6a66b]">
+            ALLURE BEAUTY SALON
           </p>
-          <h1 className="font-serif text-3xl">Личный кабинет</h1>
+
+          <h1 className="font-serif text-4xl font-normal leading-[1.15] tracking-tight sm:text-5xl md:text-6xl">
+            Ваше пространство
+            <br />
+            <span className="italic text-[#d99aae]">красоты и заботы</span>
+          </h1>
+
+          <p className="mx-auto mt-8 max-w-md text-sm leading-7 text-[#aaa3a0] sm:text-base">
+            Войдите в личный кабинет, чтобы управлять записями,
+            отслеживать бонусы и пользоваться сертификатами.
+          </p>
+
+          <button
+            onClick={openAuth}
+            className="mt-10 rounded-full bg-[#c6a66b] px-10 py-3.5 text-sm font-medium text-[#171619] transition-colors duration-300 hover:bg-[#d4af75]"
+          >
+            Войти в аккаунт
+          </button>
         </div>
-
-        <p className="relative max-w-sm text-sm leading-relaxed text-[#aaa3a0]">
-          Войдите, чтобы увидеть свои записи и сертификаты.
-        </p>
-
-        <button
-          onClick={openAuth}
-          className="relative mt-2 rounded-full bg-[#c6a66b] px-8 py-3 text-sm font-medium text-[#171619] transition-colors hover:bg-[#d4af75]"
-        >
-          Войти
-        </button>
       </div>
     )
   }

@@ -35,7 +35,6 @@ export function AuthModal({ onClose, onSuccess }: Props) {
     e.preventDefault()
     setFormError(null)
 
-    // 1) проверка на клиенте
     const clientErrors =
       mode === "login"
         ? collectErrors({
@@ -48,10 +47,10 @@ export function AuthModal({ onClose, onSuccess }: Props) {
             password: validators.password(values.password),
             password2: validators.passwordRepeat(values.password2, values.password),
           })
+
     setErrors(clientErrors)
     if (Object.keys(clientErrors).length) return
 
-    // 2) запрос; сервер проверит ещё раз и вернёт свои ошибки по полям
     setSubmitting(true)
     try {
       if (mode === "login") {
@@ -69,7 +68,6 @@ export function AuthModal({ onClose, onSuccess }: Props) {
       const apiError = toApiError(err)
       const fields = fieldMessages(apiError)
       setErrors(fields)
-      // ошибка не про поля формы — показываем общим сообщением
       if (!Object.keys(fields).some((f) => f in values)) setFormError(apiError.message)
     } finally {
       setSubmitting(false)
@@ -82,10 +80,14 @@ export function AuthModal({ onClose, onSuccess }: Props) {
     type = "text",
     autoComplete?: string,
   ) => (
-    <div className="space-y-1.5">
-      <label htmlFor={`auth-${name}`} className="text-sm font-medium text-foreground">
+    <div className="space-y-2">
+      <label
+        htmlFor={`auth-${name}`}
+        className="block text-[11px] font-medium uppercase tracking-[0.16em] text-[#bdb4b8]"
+      >
         {label}
       </label>
+
       <input
         id={`auth-${name}`}
         type={type}
@@ -93,59 +95,109 @@ export function AuthModal({ onClose, onSuccess }: Props) {
         onChange={set(name)}
         autoComplete={autoComplete}
         aria-invalid={Boolean(errors[name])}
-        className={`allure-modal-input w-full px-4 py-3 rounded-xl border focus:outline-none focus:ring-1 transition-shadow ${
+        className={`allure-modal-input w-full rounded-xl border bg-[#171619] px-4 py-3.5 text-sm text-[#f3f0eb] placeholder:text-[#777170] outline-none transition-colors duration-200 ${
           errors[name]
-            ? "border-rose-400 focus:border-rose-500 focus:ring-rose-500"
-            : "border-rose-200 focus:border-gold focus:ring-gold"
+            ? "border-rose-400 focus:border-rose-400"
+            : "border-white/10 focus:border-[#c6a66b]"
         }`}
       />
-      {errors[name] && <p className="text-sm text-rose-600">{errors[name]}</p>}
+
+      {errors[name] && (
+        <p className="text-xs text-rose-400">{errors[name]}</p>
+      )}
     </div>
   )
 
   return (
-    <div className="allure-modal-theme fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-      <div className="allure-modal-panel w-full max-w-md rounded-[2rem] shadow-2xl overflow-hidden">
-        <div className="allure-modal-header p-6 border-b flex items-center justify-between">
-          <h2 className="text-2xl font-serif text-foreground">
-            {mode === "login" ? t("Вход") : t("Регистрация")}
-          </h2>
+    <div className="allure-modal-theme fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-black/75 px-4 py-8 backdrop-blur-sm">
+      <div className="allure-modal-panel relative my-auto w-full max-w-[460px] overflow-hidden rounded-2xl border border-[#c6a66b]/20 bg-[#211f22] text-[#f3f0eb] shadow-2xl">
+
+        <div className="h-px w-full bg-gradient-to-r from-transparent via-[#c6a66b]/70 to-transparent" />
+
+        <div className="relative px-6 pb-7 pt-8 sm:px-9 sm:pb-9 sm:pt-10">
+
           <button
             onClick={onClose}
             aria-label={t("Закрыть")}
-            className="p-2 text-muted-foreground hover:text-foreground transition-colors bg-rose-50 rounded-full"
+            className="absolute right-5 top-5 flex size-9 items-center justify-center rounded-full text-[#aaa3a0] transition-colors hover:bg-white/[0.05] hover:text-[#d99aae]"
           >
             <X className="size-5" />
           </button>
-        </div>
 
-        <form onSubmit={submit} noValidate className="p-6 md:p-8 space-y-4">
-          {formError && (
-            <div role="alert" className="rounded-xl border border-rose-200 bg-white p-3 text-sm text-rose-700">
-              {formError}
-            </div>
-          )}
+          <div className="mb-8 text-center">
+            <p className="mb-5 text-[10px] font-medium uppercase tracking-[0.35em] text-[#c6a66b]">
+              ALLURE BEAUTY SALON
+            </p>
 
-          {field("username", t("Имя пользователя"), "text", "username")}
-          {mode === "register" && field("email", "Email", "email", "email")}
-          {field("password", t("Пароль"), "password", mode === "login" ? "current-password" : "new-password")}
-          {mode === "register" && field("password2", t("Повторите пароль"), "password", "new-password")}
+            <h2 className="font-serif text-3xl font-normal tracking-tight text-[#f3f0eb] sm:text-4xl">
+              {mode === "login" ? t("Вход") : t("Регистрация")}
+            </h2>
 
-          <button
-            type="submit"
-            disabled={submitting}
-            className="w-full bg-gold hover:bg-gold-hover text-white py-3 rounded-full font-medium transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            {submitting ? t("Подождите…") : mode === "login" ? t("Войти") : t("Зарегистрироваться")}
-          </button>
+            <div className="mx-auto mt-5 h-px w-12 bg-[#c6a66b]/60" />
 
-          <p className="text-center text-sm text-muted-foreground">
-            {mode === "login" ? t("Нет аккаунта?") : t("Уже есть аккаунт?")}{" "}
-            <button type="button" onClick={switchMode} className="text-gold font-medium hover:underline">
-              {mode === "login" ? t("Зарегистрироваться") : t("Войти")}
+            <p className="mt-5 text-sm leading-6 text-[#aaa3a0]">
+              {mode === "login"
+                ? "Рады видеть вас снова"
+                : "Создайте аккаунт Allure"}
+            </p>
+          </div>
+
+          <form onSubmit={submit} noValidate className="space-y-5">
+            {formError && (
+              <div
+                role="alert"
+                className="rounded-xl border border-rose-400/30 bg-rose-400/[0.06] p-3 text-sm text-rose-300"
+              >
+                {formError}
+              </div>
+            )}
+
+            {field("username", t("Имя пользователя"), "text", "username")}
+
+            {mode === "register" &&
+              field("email", "Email", "email", "email")}
+
+            {field(
+              "password",
+              t("Пароль"),
+              "password",
+              mode === "login" ? "current-password" : "new-password",
+            )}
+
+            {mode === "register" &&
+              field("password2", t("Повторите пароль"), "password", "new-password")}
+
+            <button
+              type="submit"
+              disabled={submitting}
+              className="mt-2 w-full rounded-full border border-[#c6a66b] bg-[#c6a66b] py-3.5 text-sm font-medium tracking-wide text-[#171619] transition-colors duration-300 hover:border-[#d4af75] hover:bg-[#d4af75] disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              {submitting
+                ? t("Подождите…")
+                : mode === "login"
+                  ? t("Войти")
+                  : t("Зарегистрироваться")}
             </button>
-          </p>
-        </form>
+
+            <div className="flex items-center justify-center gap-2 pt-2 text-center text-sm">
+              <span className="text-[#aaa3a0]">
+                {mode === "login"
+                  ? t("Нет аккаунта?")
+                  : t("Уже есть аккаунт?")}
+              </span>
+
+              <button
+                type="button"
+                onClick={switchMode}
+                className="font-medium text-[#d99aae] transition-colors hover:text-[#e8b3c3]"
+              >
+                {mode === "login"
+                  ? t("Зарегистрироваться")
+                  : t("Войти")}
+              </button>
+            </div>
+          </form>
+        </div>
       </div>
     </div>
   )

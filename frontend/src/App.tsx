@@ -1,4 +1,4 @@
-import { LanguageProvider, t, useLang } from "./lib/i18n"
+import { LanguageProvider, t } from "./lib/i18n"
 import {
   RouterProvider,
   createBrowserRouter,
@@ -7,7 +7,7 @@ import {
   useNavigation,
   useLocation,
 } from "react-router"
-import { Calendar, Menu, X, LogOut, Globe, Search } from "lucide-react"
+import { Calendar, Menu, X, LogOut, Search } from "lucide-react"
 import { useEffect, useState } from "react"
 import { HomePage } from "./pages/HomePage"
 import { MastersPage } from "./pages/MastersPage"
@@ -40,6 +40,8 @@ import { useRouteMeta } from "./lib/pageMeta"
 function Layout() {
   useRouteMeta()
   const location = useLocation()
+
+  const [isScrolled, setIsScrolled] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [bookingOpen, setBookingOpen] = useState(false)
   const { user, logout, refreshUser } = useAuth()
@@ -49,6 +51,15 @@ function Layout() {
   const [logoutOpen, setLogoutOpen] = useState(false)
   const [bugReportOpen, setBugReportOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
+
+  useEffect(() => {
+    const handleScroll = () => setIsScrolled(window.scrollY > 30)
+
+    handleScroll()
+    window.addEventListener("scroll", handleScroll, { passive: true })
+
+    return () => window.removeEventListener("scroll", handleScroll)
+  }, [])
 
   const next = user?.next_booking
   const soon =
@@ -85,101 +96,81 @@ function Layout() {
       <ScrollToHash />
 
       {/* Header */}
-      <header className="allure-header sticky top-0 z-50 w-full backdrop-blur-xl border-b">
-        <div className="allure-header-inner max-w-7xl mx-auto px-6 h-20 grid grid-cols-[1fr_auto_1fr] items-center gap-4">
+      <header
+        className="allure-header sticky top-0 z-50 w-full bg-[#171619]/85 backdrop-blur-xl transition-all duration-300"
+      >
+        <div
+          className={`allure-header-inner relative mx-auto grid max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-6 px-6 transition-all duration-300 ${
+            isScrolled ? "h-[68px]" : "h-[88px]"
+          }`}
+        >
+          {/* Brand */}
           <NavLink
             to="/"
-            className="allure-brand flex items-center gap-3 justify-self-start"
+            className="allure-brand group flex items-center gap-3 justify-self-start"
           >
             <img
               src="/logo.png"
               alt="Allure"
-              className="h-11 w-11 object-contain"
+              className="h-11 w-11 object-contain transition-transform duration-300 group-hover:scale-105"
             />
-            <span className="text-2xl font-serif">Allure</span>
+
+            <span className="flex flex-col leading-none">
+              <span className="font-serif text-[25px] tracking-[0.13em] text-[#f3f0eb]">
+                ALLURE
+              </span>
+              <span className="mt-1.5 text-[8px] uppercase tracking-[0.34em] text-[#c6a66b]">
+                Beauty Salon
+              </span>
+            </span>
           </NavLink>
 
-          <nav className="allure-nav hidden lg:flex items-center justify-center gap-8">
-            <NavLink
-              to="/"
-              className={({ isActive }) =>
-                `text-sm font-medium whitespace-nowrap transition-colors hover:text-gold ${
-                  isActive ? "text-gold" : "text-muted-foreground"
-                }`
-              }
-            >
-              {t("Главная")}
-            </NavLink>
-
-            <NavLink
-              to="/services"
-              className={({ isActive }) =>
-                `text-sm font-medium whitespace-nowrap transition-colors hover:text-gold ${
-                  isActive ? "text-gold" : "text-muted-foreground"
-                }`
-              }
-            >
-              {t("Услуги")}
-            </NavLink>
-
-            <NavLink
-              to="/masters"
-              className={({ isActive }) =>
-                `text-sm font-medium whitespace-nowrap transition-colors hover:text-gold ${
-                  isActive ? "text-gold" : "text-muted-foreground"
-                }`
-              }
-            >
-              {t("Мастера")}
-            </NavLink>
-
-            <NavLink
-              to="/reviews"
-              className={({ isActive }) =>
-                `text-sm font-medium whitespace-nowrap transition-colors hover:text-gold ${
-                  isActive ? "text-gold" : "text-muted-foreground"
-                }`
-              }
-            >
-              {t("Отзывы")}
-            </NavLink>
-
-            <NavLink
-              to="/about"
-              className={({ isActive }) =>
-                `text-sm font-medium whitespace-nowrap transition-colors hover:text-gold ${
-                  isActive ? "text-gold" : "text-muted-foreground"
-                }`
-              }
-            >
-              {t("О нас")}
-            </NavLink>
-
-            {user?.is_staff && (
+          {/* Desktop navigation */}
+          <nav className="allure-nav hidden lg:flex h-full items-center justify-center gap-7 xl:gap-9">
+            {[
+              { to: "/", label: "Главная", end: true },
+              { to: "/services", label: "Услуги" },
+              { to: "/masters", label: "Мастера" },
+              { to: "/reviews", label: "Отзывы" },
+              { to: "/about", label: "О нас" },
+              ...(user?.is_staff ? [{ to: "/panel", label: "Панель" }] : []),
+            ].map((item) => (
               <NavLink
-                to="/panel"
+                key={item.to}
+                to={item.to}
+                end={item.end}
                 className={({ isActive }) =>
-                  `text-sm font-medium whitespace-nowrap transition-colors hover:text-gold ${
-                    isActive ? "text-gold" : "text-muted-foreground"
+                  `relative flex h-full items-center text-[12px] font-medium tracking-[0.055em] whitespace-nowrap transition-colors duration-300 ${
+                    isActive
+                      ? "text-[#d4af75]"
+                      : "text-[#aaa3a0] hover:text-[#f3f0eb]"
                   }`
                 }
               >
-                {t("Панель")}
+                {({ isActive }) => (
+                  <>
+                    {t(item.label)}
+                    <span
+                      className={`absolute bottom-[19px] left-0 h-px bg-[#c6a66b] transition-all duration-300 ${
+                        isActive ? "w-full" : "w-0"
+                      }`}
+                    />
+                  </>
+                )}
               </NavLink>
-            )}
+            ))}
           </nav>
 
-          <div className="hidden lg:flex items-center gap-3 xl:gap-4 justify-self-end">
+          {/* Desktop actions */}
+          <div className="hidden lg:flex items-center justify-self-end gap-4 xl:gap-5">
             <button
               onClick={() => setSearchOpen(true)}
               title={t("Поиск по услугам и мастерам")}
               aria-label={t("Поиск")}
-              className="flex size-10 items-center justify-center rounded-full border border-[#c6a66b]/20 text-[#aaa3a0] transition-all duration-300 hover:border-[#c6a66b]/50 hover:bg-[#c6a66b]/[0.07] hover:text-[#c6a66b]"
+              className="text-[#aaa3a0] transition-colors duration-300 hover:text-[#d4af75]"
             >
-              <Search className="size-5" />
+              <Search className="size-[19px]" />
             </button>
-
-            <LangSwitch />
 
             {user ? (
               <>
@@ -191,7 +182,7 @@ function Layout() {
                       ? `${t("Личный кабинет")}. ${soon}`
                       : t("Личный кабинет")
                   }
-                  className="relative rounded-full hover:ring-2 hover:ring-gold/40 transition-shadow"
+                  className="relative flex items-center transition-opacity hover:opacity-75"
                 >
                   <Avatar
                     src={user.avatar}
@@ -207,15 +198,16 @@ function Layout() {
                 <button
                   onClick={() => setLogoutOpen(true)}
                   title={t("Выйти")}
-                  className="p-2 text-muted-foreground hover:text-gold transition-colors"
+                  aria-label={t("Выйти")}
+                  className="text-[#aaa3a0] transition-colors duration-300 hover:text-[#d4af75]"
                 >
-                  <LogOut className="size-5" />
+                  <LogOut className="size-[18px]" />
                 </button>
               </>
             ) : (
               <button
                 onClick={() => setAuthOpen(true)}
-                className="text-sm font-medium text-muted-foreground hover:text-gold transition-colors whitespace-nowrap"
+                className="text-[12px] font-medium tracking-wide text-[#aaa3a0] transition-colors hover:text-[#d4af75] whitespace-nowrap"
               >
                 {t("Войти")}
               </button>
@@ -229,117 +221,126 @@ function Layout() {
             </button>
           </div>
 
-          <button
-            className="lg:hidden p-2 text-muted-foreground justify-self-end col-start-3"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label={t("Меню")}
-          >
-            {mobileMenuOpen ? (
-              <X className="size-6" />
-            ) : (
-              <Menu className="size-6" />
-            )}
-          </button>
-        </div>
-
-        {mobileMenuOpen && (
-          <div className="allure-mobile-menu lg:hidden absolute top-20 left-0 w-full border-b p-6 flex flex-col gap-4 shadow-lg backdrop-blur-xl">
+          {/* Mobile actions */}
+          <div className="col-start-3 flex items-center justify-self-end gap-4 lg:hidden">
             <button
-              onClick={() => {
-                setSearchOpen(true)
-                setMobileMenuOpen(false)
-              }}
-              className="flex items-center gap-3 rounded-xl border border-[#c6a66b]/20 bg-[#211f22] px-4 py-3 text-left text-base font-medium text-[#f3f0eb] transition-all duration-300 hover:border-[#c6a66b]/50 hover:bg-[#c6a66b]/[0.07]"
+              onClick={() => setSearchOpen(true)}
+              aria-label={t("Поиск")}
+              className="text-[#aaa3a0] transition-colors hover:text-[#d4af75]"
             >
-              <Search className="size-5" /> {t("Поиск")}
+              <Search className="size-5" />
             </button>
 
-            <NavLink
-              to="/"
-              onClick={() => setMobileMenuOpen(false)}
-              className="text-lg font-medium text-foreground"
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-label={t("Меню")}
+              aria-expanded={mobileMenuOpen}
+              className="text-[#f3f0eb] transition-colors hover:text-[#d4af75]"
             >
-              {t("Главная")}
-            </NavLink>
-
-            <NavLink
-              to="/services"
-              onClick={() => setMobileMenuOpen(false)}
-              className="text-lg font-medium text-foreground"
-            >
-              {t("Услуги")}
-            </NavLink>
-
-            <NavLink
-              to="/masters"
-              onClick={() => setMobileMenuOpen(false)}
-              className="text-lg font-medium text-foreground"
-            >
-              {t("Мастера")}
-            </NavLink>
-
-            <NavLink
-              to="/reviews"
-              onClick={() => setMobileMenuOpen(false)}
-              className="text-lg font-medium text-foreground"
-            >
-              {t("Отзывы")}
-            </NavLink>
-
-            <NavLink
-              to="/about"
-              onClick={() => setMobileMenuOpen(false)}
-              className="text-lg font-medium text-foreground"
-            >
-              {t("О нас")}
-            </NavLink>
-
-            <NavLink
-              to="/profile"
-              onClick={() => setMobileMenuOpen(false)}
-              className="text-lg font-medium text-foreground flex items-center gap-2"
-            >
-              {t("Профиль")}
-              {soon && (
-                <span className="flex items-center gap-1.5 text-sm font-normal text-gold-dark">
-                  <span
-                    className="size-2.5 rounded-full bg-gold"
-                    aria-hidden="true"
-                  />
-                  {soon}
-                </span>
+              {mobileMenuOpen ? (
+                <X className="size-6" />
+              ) : (
+                <Menu className="size-6" />
               )}
-            </NavLink>
+            </button>
+          </div>
+        </div>
 
-            {user?.is_staff && (
-              <NavLink
-                to="/panel"
-                onClick={() => setMobileMenuOpen(false)}
-                className="text-lg font-medium text-foreground"
-              >
-                {t("Панель")}
-              </NavLink>
+        {/* Mobile menu */}
+        {mobileMenuOpen && (
+          <div className="allure-mobile-menu absolute left-0 top-full z-50 w-full border-t border-[#c6a66b]/15 bg-[#171619] px-7 pb-8 pt-7 shadow-none lg:hidden">
+            <div className="mb-7 flex items-center justify-between">
+              <span className="font-serif text-lg tracking-[0.12em] text-[#f3f0eb]">
+                ALLURE
+              </span>
+              <span className="text-[9px] uppercase tracking-[0.3em] text-[#c6a66b]">
+                Beauty Salon
+              </span>
+            </div>
+
+            <nav className="flex flex-col">
+              {[
+                { to: "/", label: "Главная", end: true },
+                { to: "/services", label: "Услуги" },
+                { to: "/masters", label: "Мастера" },
+                { to: "/reviews", label: "Отзывы" },
+                { to: "/about", label: "О нас" },
+                ...(user?.is_staff ? [{ to: "/panel", label: "Панель" }] : []),
+              ].map((item) => (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.end}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={({ isActive }) =>
+                    `group flex items-center justify-between border-b border-[#f3f0eb]/[0.07] py-4 font-serif text-[21px] transition-colors duration-300 ${
+                      isActive
+                        ? "text-[#d4af75]"
+                        : "text-[#f3f0eb] hover:text-[#d4af75]"
+                    }`
+                  }
+                >
+                  {({ isActive }) => (
+                    <>
+                      <span>{t(item.label)}</span>
+                      <span
+                        className={`text-xs transition-all duration-300 ${
+                          isActive
+                            ? "translate-x-0 text-[#c6a66b] opacity-100"
+                            : "-translate-x-2 text-[#c6a66b] opacity-0 group-hover:translate-x-0 group-hover:opacity-100"
+                        }`}
+                      >
+                        ↗
+                      </span>
+                    </>
+                  )}
+                </NavLink>
+              ))}
+            </nav>
+
+            {user && (
+              <div className="mt-6 flex items-center justify-between">
+                <NavLink
+                  to="/profile"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center gap-3"
+                >
+                  <Avatar
+                    src={user.avatar}
+                    name={
+                      [user.first_name, user.last_name].filter(Boolean).join(" ") ||
+                      user.username
+                    }
+                    className="size-9 text-xs"
+                  />
+                  <span className="text-sm text-[#f3f0eb]">
+                    {t("Профиль")}
+                  </span>
+                  {soon && (
+                    <span className="text-xs text-[#c6a66b]">{soon}</span>
+                  )}
+                </NavLink>
+
+                <button
+                  onClick={() => {
+                    setLogoutOpen(true)
+                    setMobileMenuOpen(false)
+                  }}
+                  className="text-[#aaa3a0] transition-colors hover:text-[#d4af75]"
+                  aria-label={t("Выйти")}
+                >
+                  <LogOut className="size-5" />
+                </button>
+              </div>
             )}
 
-            <LangSwitch className="text-lg text-foreground" />
-
-            {user ? (
-              <button
-                onClick={() => {
-                  setLogoutOpen(true)
-                  setMobileMenuOpen(false)
-                }}
-                className="text-lg font-medium text-foreground text-left"
-              >
-                {t("Выйти")}
-              </button>
-            ) : (
+            {!user && (
               <button
                 onClick={() => {
                   setAuthOpen(true)
                   setMobileMenuOpen(false)
                 }}
-                className="text-lg font-medium text-foreground text-left"
+                className="mt-6 text-sm text-[#aaa3a0] transition-colors hover:text-[#d4af75]"
               >
                 {t("Войти")}
               </button>
@@ -350,7 +351,7 @@ function Layout() {
                 openBooking()
                 setMobileMenuOpen(false)
               }}
-              className="bg-gold text-white px-6 py-3 rounded-full text-center font-medium mt-4"
+              className="mt-8 w-full bg-gold px-6 py-3.5 text-sm font-medium text-white rounded-full transition-colors hover:bg-gold-hover"
             >
               {t("Записаться")}
             </button>
@@ -369,7 +370,6 @@ function Layout() {
           />
         </div>
       </main>
-
 
       {/* Footer */}
       <footer className="allure-footer relative overflow-hidden border-t border-[#c6a66b]/20 bg-[#171619] px-6 pt-10 pb-5 text-[#f3f0eb]">
@@ -503,7 +503,6 @@ function Layout() {
         </div>
       </footer>
 
-
       {/* Sticky Book Now Button */}
       <button
         onClick={openBooking}
@@ -551,7 +550,7 @@ function Layout() {
 
       {logoutOpen && (
         <ConfirmDialog
-          title={t("Выйти из аккаунта?")}
+          title="Выйти из аккаунта?"
           confirmLabel={t("Выйти")}
           onClose={() => setLogoutOpen(false)}
           onConfirm={() => {
@@ -648,23 +647,6 @@ function LoadingIndicator() {
     >
       <span />
     </div>
-  )
-}
-
-function LangSwitch({ className = "text-sm" }: { className?: string }) {
-  const { lang, setLang } = useLang()
-
-  return (
-    <button
-      onClick={() => setLang(lang === "ru" ? "en" : "ru")}
-      title={t("Сменить язык")}
-      aria-label={t("Сменить язык")}
-      className={`inline-flex items-center gap-1.5 font-medium hover:text-gold transition-colors ${className} ${
-        className.includes("text-foreground") ? "" : "text-muted-foreground"
-      }`}
-    >
-      <Globe className="size-4" /> {lang === "ru" ? "EN" : "RU"}
-    </button>
   )
 }
 

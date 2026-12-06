@@ -981,3 +981,68 @@ h6,
 .allure-client-theme main {
   background: transparent !important;
 }
+
+/* ALLURE HEADER — единое оформление навигации */
+
+/* Навигация без общей подложки и рамки */
+.allure-header .allure-nav {
+  display: flex !important;
+  align-items: center;
+  gap: clamp(18px, 2vw, 28px) !important;
+  padding: 0 !important;
+  margin: 0 !important;
+
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Все пункты меню */
+.allure-header .allure-nav a,
+.allure-header .allure-nav a:visited {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+
+  padding: 8px 0 !important;
+
+  color: #d7d0d2 !important;
+  background: transparent !important;
+
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+
+  text-decoration: none !important;
+  transition: color .2s ease !important;
+}
+
+/* Наведение */
+.allure-header .allure-nav a:hover {
+  color: #e5c995 !important;
+  background: transparent !important;
+  transform: none !important;
+}
+
+.allure-header .allure-nav a[aria-current="page"] {
+  color: #e5c995 !important;
+
+  background: transparent !important;
+  background-image: none !important;
+
+  border: none !important;
+  border-bottom: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.allure-header .allure-nav a::before,
+.allure-header .allure-nav a::after {
+  content: none !important;
+  display: none !important;
+}

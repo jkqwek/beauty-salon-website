@@ -1046,3 +1046,80 @@ h6,
   content: none !important;
   display: none !important;
 }
+
+
+/* ALLURE — BOOKING CALENDAR */
+
+.allure-modal-theme .allure-day {
+  color: #777174;
+  background: transparent;
+  border: 1px solid transparent;
+}
+
+.allure-modal-theme .allure-day.is-free {
+  color: #f3f0eb;
+  cursor: pointer;
+}
+
+.allure-modal-theme .allure-day.is-free:hover {
+  color: #c6a66b;
+  border-color: rgba(198, 166, 107, 0.4);
+  background: rgba(198, 166, 107, 0.06);
+}
+
+.allure-modal-theme .allure-day.is-selected {
+  color: #171619;
+  background: #c6a66b;
+  border-color: #c6a66b;
+  font-weight: 600;
+}
+
+.allure-modal-theme .allure-day.is-off {
+  color: #514d51;
+  cursor: not-allowed;
+}
+
+.allure-modal-theme .allure-day.is-holiday {
+  color: #d99aae;
+  cursor: not-allowed;
+}
+
+.allure-modal-theme .allure-day:disabled {
+  cursor: not-allowed;
+}
+
+/* Кнопки времени */
+.allure-modal-theme .allure-slot {
+  color: #aaa3a0;
+  background: #211f22;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.allure-modal-theme .allure-slot:hover {
+  color: #c6a66b;
+  border-color: rgba(198, 166, 107, 0.5);
+  background: rgba(198, 166, 107, 0.05);
+}
+
+.allure-modal-theme .allure-slot.is-selected {
+  color: #171619;
+  background: #c6a66b;
+  border-color: #c6a66b;
+}
+
+/* Поля внутри модальных окон */
+.allure-modal-theme input,
+.allure-modal-theme textarea {
+  color-scheme: dark;
+}
+
+.allure-modal-theme input::placeholder,
+.allure-modal-theme textarea::placeholder {
+  color: #777174;
+}
+
+/* Полоса прокрутки */
+.allure-modal-theme .overflow-y-auto {
+  scrollbar-color: rgba(198, 166, 107, 0.3) transparent;
+  scrollbar-width: thin;
+}

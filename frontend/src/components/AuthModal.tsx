@@ -1,4 +1,4 @@
-import { t } from "@/lib/i18n"
+import { t } from "@/lib/text"
 import { useState, type FormEvent } from "react"
 import { X } from "lucide-react"
 import { useAuth } from "@/auth/AuthContext"

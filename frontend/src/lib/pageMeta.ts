@@ -1,6 +1,6 @@
 import { useEffect } from "react"
 import { useLocation } from "react-router"
-import { t, useLang } from "./i18n"
+import { t } from "./text"
 
 const SITE_NAME = "Allure"
 const HOME_TITLE = "Allure — салон красоты"
@@ -107,12 +107,6 @@ export function usePageMeta({ title, description, noindex }: PageMeta) {
 
 export function useRouteMeta() {
   const { pathname } = useLocation()
-  const { lang } = useLang()
   const meta = metaFor(pathname)
-
-  useEffect(() => {
-    document.documentElement.lang = lang
-  }, [lang])
-
-  usePageMeta({ title: t(meta.title), description: t(meta.description), noindex: meta.noindex })
+  usePageMeta({ title: meta.title, description: meta.description, noindex: meta.noindex })
 }

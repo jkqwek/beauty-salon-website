@@ -145,7 +145,7 @@ export function FinancePage() {
         <button
           onClick={exportExcel}
           disabled={exporting || badRange}
-          className="sm:ml-auto inline-flex items-center gap-2 border-2 border-gold text-gold-dark hover:bg-gold hover:text-white px-6 py-2.5 rounded-full text-sm font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          className="gold-outline-button sm:ml-auto inline-flex items-center gap-2 border-2 border-gold text-gold-dark hover:bg-gold px-6 py-2.5 rounded-full text-sm font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
         >
           <Download className="size-4" />
           {exporting ? "Формируем…" : "Скачать Excel"}
@@ -348,7 +348,7 @@ export function FinancePage() {
                 </thead>
                 <tbody>
                   {stockItems.map((item) => (
-                    <tr key={item.id} className={`border-t border-rose-50 ${item.is_low ? "bg-rose-50/60" : ""}`}>
+                    <tr key={item.id} className={`border-t border-rose-50 ${item.is_low ? "stock-low-row" : ""}`}>
                       <td className="p-4">{item.name}</td>
                       <td className="p-4">{item.category_label}</td>
                       <td className="p-4">
@@ -379,7 +379,7 @@ export function FinancePage() {
                       </td>
                       <td className="p-4">
                         {item.is_low ? (
-                          <span className="inline-block px-3 py-1 rounded-full border border-rose-200 bg-rose-50 text-rose-700 text-xs font-medium whitespace-nowrap">
+                          <span className="stock-low-badge">
                             Пора заказать
                           </span>
                         ) : (

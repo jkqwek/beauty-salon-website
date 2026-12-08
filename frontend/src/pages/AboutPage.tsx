@@ -6,7 +6,7 @@ import {
   Star,
 } from "lucide-react"
 
-import { t } from "@/lib/i18n"
+import { t } from "@/lib/text"
 import { Breadcrumbs } from "../components/Breadcrumbs"
 import { LocationSection } from "../components/LocationSection"
 
@@ -71,7 +71,7 @@ export function AboutPage() {
               <div className="mt-10 flex flex-wrap items-center gap-5">
                 <button
                   onClick={openBooking}
-                  className="group inline-flex items-center gap-3 rounded-full bg-[#c6a66b] px-8 py-4 text-xs font-semibold uppercase tracking-wider text-[#171619] transition-all duration-300 hover:bg-[#d4b77e]"
+                  className="allure-booking-cta group inline-flex items-center gap-3 rounded-full bg-[#c6a66b] px-8 py-4 text-xs font-semibold uppercase tracking-wider text-[#171619] transition-all duration-300 hover:bg-[#d4b77e]"
                 >
                   {t("Записаться")}
                   <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
@@ -292,7 +292,7 @@ export function AboutPage() {
 
           <button
             onClick={openBooking}
-            className="group mt-9 inline-flex items-center gap-3 rounded-full bg-[#c6a66b] px-10 py-4 text-xs font-semibold uppercase tracking-wider text-[#171619] transition-all duration-300 hover:bg-[#d4b77e]"
+            className="allure-booking-cta group mt-9 inline-flex items-center gap-3 rounded-full bg-[#c6a66b] px-10 py-4 text-xs font-semibold uppercase tracking-wider text-[#171619] transition-all duration-300 hover:bg-[#d4b77e]"
           >
             {t("Записаться")}
             <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />

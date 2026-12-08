@@ -1,4 +1,4 @@
-import { LanguageProvider, t } from "./lib/i18n"
+import { t } from "./lib/text"
 import {
   RouterProvider,
   createBrowserRouter,
@@ -213,7 +213,7 @@ function Layout() {
 
             <button
               onClick={openBooking}
-              className="bg-gold hover:bg-gold-hover text-white px-6 py-2.5 rounded-full text-sm font-medium transition-all shadow-sm hover:shadow-md whitespace-nowrap"
+              className="allure-booking-cta bg-gold hover:bg-gold-hover text-white px-6 py-2.5 rounded-full text-sm font-medium transition-all whitespace-nowrap"
             >
               {t("Записаться")}
             </button>
@@ -507,7 +507,7 @@ function Layout() {
       {/* Sticky Book Now Button */}
       <button
         onClick={openBooking}
-        className="fixed bottom-6 right-6 lg:hidden z-50 bg-gold text-white p-4 rounded-full shadow-lg hover:bg-gold-hover transition-transform hover:scale-105 active:scale-95"
+        className="allure-booking-cta fixed bottom-6 right-6 lg:hidden z-50 bg-gold text-white p-4 rounded-full hover:bg-gold-hover transition-transform hover:scale-105 active:scale-95"
       >
         <Calendar className="size-6" />
       </button>
@@ -614,9 +614,7 @@ const router = createBrowserRouter([
 export default function App() {
   return (
     <AuthProvider>
-      <LanguageProvider>
-        <RouterProvider router={router} />
-      </LanguageProvider>
+      <RouterProvider router={router} />
     </AuthProvider>
   )
 }

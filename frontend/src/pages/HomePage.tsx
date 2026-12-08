@@ -1,4 +1,4 @@
-import { t } from "@/lib/i18n"
+import { t } from "@/lib/text"
 import { useEffect, useMemo, useState } from "react"
 import { NavLink, useOutletContext } from "react-router"
 import heroPhoto from "@/imports/back.png"
@@ -390,7 +390,7 @@ export function HomePage() {
             <div className="flex flex-wrap items-center gap-4">
               <button
                 onClick={openBooking}
-                className="inline-flex items-center justify-center rounded-full bg-[#f3f0eb] text-[#171719] px-8 py-3.5 text-sm font-semibold hover:bg-[#d99aae] transition-colors duration-300"
+                className="allure-booking-cta inline-flex items-center justify-center rounded-full bg-[#f3f0eb] text-[#171719] px-8 py-3.5 text-sm font-semibold hover:bg-[#d99aae] transition-colors duration-300"
               >
                 {t("Записаться")}
               </button>

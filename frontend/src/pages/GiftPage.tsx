@@ -6,7 +6,7 @@ import { giftApi, type GiftCertificate } from "@/api/api"
 import { useApi } from "@/api/useApi"
 import { fieldMessages, toApiError, type ApiError } from "@/api/client"
 import { formatDate, formatPrice } from "@/lib/format"
-import { t } from "@/lib/i18n"
+import { t } from "@/lib/text"
 import { ErrorMessage } from "../components/ErrorMessage"
 
 const MIN_AMOUNT = 500

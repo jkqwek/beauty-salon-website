@@ -1,5 +1,5 @@
 import { SERVICE_TAGS, type ServiceTag } from "@/api/api"
-import { t } from "@/lib/i18n"
+import { t } from "@/lib/text"
 
 export const tagName = (tag: ServiceTag) => t(SERVICE_TAGS[tag] ?? tag)
 

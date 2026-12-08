@@ -33,6 +33,14 @@
   --color-border: var(--color-rose-200);
 }
 
+
+/* Кнопки с золотой рамкой и заливкой при наведении: сохраняем контраст текста. */
+@layer components {
+  .gold-outline-button:hover:not(:disabled) {
+    color: #171719 !important;
+  }
+}
+
 @utility hide-scrollbar {
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -273,11 +281,13 @@ h6,
 .allure-admin-theme table tbody tr:hover {
   background-color: rgb(217 154 174 / 7%);
 }
-.allure-admin-theme .shadow-sm,
-.allure-admin-theme .shadow-md,
-.allure-admin-theme .shadow-lg {
-  --tw-shadow-color: rgb(0 0 0 / 28%);
+/* В админ-панели карточки и таблицы без падающих теней. */
+.allure-admin-theme *,
+.allure-admin-theme *::before,
+.allure-admin-theme *::after {
+  box-shadow: none !important;
 }
+
 .allure-admin-theme .recharts-cartesian-grid line {
   stroke: #51474d;
 }
@@ -302,7 +312,7 @@ h6,
 /* Dark Premium refinements: low-stock warning and consistent booking status pills. */
 .allure-admin-theme tr.stock-low-row {
   background-color: #382832 !important;
-  box-shadow: inset 3px 0 0 #d99aae;
+  border-left: 3px solid #d99aae !important;
 }
 .allure-admin-theme tr.stock-low-row:hover {
   background-color: #44303b !important;
@@ -1122,4 +1132,24 @@ h6,
 .allure-modal-theme .overflow-y-auto {
   scrollbar-color: rgba(198, 166, 107, 0.3) transparent;
   scrollbar-width: thin;
+}
+
+/* Равномерное свечение располагается за кнопкой, а не под её нижним краем. */
+.allure-booking-cta {
+  position: relative;
+  isolation: isolate;
+}
+.allure-booking-cta::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -5px;
+  border-radius: inherit;
+  background: #d4af37;
+  opacity: .48;
+  filter: blur(13px);
+  pointer-events: none;
+}
+.allure-booking-cta:hover::before {
+  opacity: .68;
 }

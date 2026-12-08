@@ -62,7 +62,7 @@ export function SuggestServiceForm() {
         </p>
         <button
           onClick={() => setSent(false)}
-          className="border-2 border-gold text-gold hover:bg-gold hover:text-white px-6 py-2 rounded-full text-sm font-medium transition-colors"
+          className="gold-outline-button border-2 border-gold text-gold-dark hover:bg-gold px-6 py-2 rounded-full text-sm font-medium transition-colors"
         >
           Предложить ещё
         </button>

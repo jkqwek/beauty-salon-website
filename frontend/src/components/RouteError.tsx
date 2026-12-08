@@ -1,5 +1,5 @@
 
-import { t } from "@/lib/i18n"
+import { t } from "@/lib/text"
 import { isRouteErrorResponse, NavLink, useRouteError } from "react-router"
 import { usePageMeta } from "@/lib/pageMeta"
 import { ArrowLeft } from "lucide-react"

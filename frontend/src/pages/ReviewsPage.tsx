@@ -1,4 +1,4 @@
-import { t } from "@/lib/i18n"
+import { t } from "@/lib/text"
 import { useSearchParams } from "react-router"
 import { catalogApi, reviewsApi } from "@/api/api"
 import { useApi } from "@/api/useApi"

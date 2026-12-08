@@ -2,7 +2,7 @@ import { useState, type ReactNode } from "react"
 import { Clock } from "lucide-react"
 import { Tooltip } from "./Tooltip"
 import { formatDuration, formatPrice } from "@/lib/format"
-import { t } from "@/lib/i18n"
+import { t } from "@/lib/text"
 import {
   calcColoring,
   DENSITIES,
@@ -164,7 +164,7 @@ export function ColoringCalculator({ onBook }: { onBook: () => void }) {
 
           <button
             onClick={onBook}
-            className="mt-6 w-full rounded-full bg-gold px-6 py-3 font-medium text-white shadow-sm transition-colors hover:bg-gold-hover"
+            className="allure-booking-cta mt-6 w-full rounded-full bg-gold px-6 py-3 font-medium text-white shadow-sm transition-colors hover:bg-gold-hover"
           >
             {t("Записаться")}
           </button>

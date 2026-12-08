@@ -12,7 +12,7 @@ import {
 import { catalogApi, SERVICE_TAGS } from "@/api/api"
 import { useApi } from "@/api/useApi"
 import { formatPrice } from "@/lib/format"
-import { t } from "@/lib/i18n"
+import { t } from "@/lib/text"
 import { masterPhoto } from "@/lib/photos"
 import { Avatar } from "./Avatar"
 import { ErrorMessage } from "./ErrorMessage"

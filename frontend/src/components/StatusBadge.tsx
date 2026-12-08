@@ -1,4 +1,4 @@
-import { t } from "@/lib/i18n"
+import { t } from "@/lib/text"
 import { CalendarCheck, Check, Clock, X, type LucideIcon } from "lucide-react"
 import type { Booking } from "@/api/api"
 

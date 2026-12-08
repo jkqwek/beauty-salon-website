@@ -4,7 +4,7 @@ import { ArrowUpRight, Download, Sparkles } from "lucide-react"
 
 import { catalogApi, type Service } from "@/api/api"
 import { useApi } from "@/api/useApi"
-import { t } from "@/lib/i18n"
+import { t } from "@/lib/text"
 
 import hairImage from "@/imports/Rostova.png"
 import nailsImage from "@/imports/kravchova.png"

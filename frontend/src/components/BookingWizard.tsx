@@ -1,4 +1,4 @@
-import { t } from "@/lib/i18n"
+import { t } from "@/lib/text"
 import { useEffect, useState } from "react"
 import { X, CheckCircle2 } from "lucide-react"
 import {

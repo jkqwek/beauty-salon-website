@@ -1,7 +1,7 @@
 import { NavLink, useLocation } from "react-router"
 import { Scale, X } from "lucide-react"
 import { useCompare } from "@/lib/compare"
-import { t } from "@/lib/i18n"
+import { t } from "@/lib/text"
 
 /** Плашка внизу экрана, пока выбраны услуги для сравнения (на самой странице сравнения не нужна) */
 export function CompareBar() {

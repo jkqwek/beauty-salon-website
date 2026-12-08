@@ -1,4 +1,4 @@
-import { locale, t } from "@/lib/i18n"
+import { locale, t } from "@/lib/text"
 import { useState } from "react"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { bookingApi } from "@/api/api"

@@ -1,7 +1,7 @@
 
 import { ArrowUpRight } from "lucide-react"
 import { NavLink } from "react-router"
-import { t } from "@/lib/i18n"
+import { t } from "@/lib/text"
 import { ImageWithFallback } from "./ImageWithFallback"
 
 type Props = {

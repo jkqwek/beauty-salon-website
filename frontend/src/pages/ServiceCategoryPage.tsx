@@ -19,7 +19,7 @@ import {
 import { useApi } from "@/api/useApi"
 import { useCompare } from "@/lib/compare"
 import { formatDuration } from "@/lib/format"
-import { t } from "@/lib/i18n"
+import { t } from "@/lib/text"
 
 import interiorImage from "@/imports/image.png"
 
@@ -462,7 +462,7 @@ export function ServiceCategoryPage() {
 
                     <button
                       onClick={openBooking}
-                      className="inline-flex items-center justify-center gap-2 rounded-full bg-[#c6a66b] px-5 py-2 text-xs font-semibold text-[#171719] transition-all duration-300 hover:bg-[#d8bd8c] hover:shadow-[0_5px_20px_rgba(198,166,107,0.18)]"
+                      className="allure-booking-cta inline-flex items-center justify-center gap-2 rounded-full bg-[#c6a66b] px-5 py-2 text-xs font-semibold text-[#171719] transition-all duration-300 hover:bg-[#d8bd8c] hover:shadow-[0_5px_20px_rgba(198,166,107,0.18)]"
                     >
                       {t("Записаться")}
                       <ArrowRight className="size-3.5" />

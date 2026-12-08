@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { t } from "@/lib/i18n"
+import { t } from "@/lib/text"
 import { NavLink, useOutletContext } from "react-router"
 import { catalogApi } from "@/api/api"
 import { useApi } from "@/api/useApi"
@@ -238,7 +238,7 @@ export function MastersPage() {
                   <button
                     type="button"
                     onClick={openBooking}
-                    className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#c6a66b]/60 px-4 py-3 text-xs font-medium text-[#e4c98f] transition-all duration-300 hover:border-[#c6a66b] hover:bg-[#c6a66b] hover:text-[#171619]"
+                    className="allure-booking-cta mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#c6a66b]/60 px-4 py-3 text-xs font-medium text-[#e4c98f] transition-all duration-300 hover:border-[#c6a66b] hover:bg-[#c6a66b] hover:text-[#171619]"
                   >
                     {t("Записаться")}
                     <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-1" />

@@ -1,4 +1,4 @@
-import { t } from "./i18n"
+import { t } from "./text"
 // Клиентская проверка — только подсказка пользователю. Настоящая проверка на сервере.
 
 export type FieldErrors = Record<string, string>

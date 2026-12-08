@@ -1,4 +1,4 @@
-import { t } from "@/lib/i18n"
+import { t } from "@/lib/text"
 import { Star } from "lucide-react"
 
 /** Оценка звёздами */

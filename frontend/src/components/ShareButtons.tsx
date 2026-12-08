@@ -1,4 +1,4 @@
-import { t } from "@/lib/i18n"
+import { t } from "@/lib/text"
 import { Share2 } from "lucide-react"
 
 interface ShareButtonsProps {

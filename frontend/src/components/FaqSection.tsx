@@ -1,5 +1,5 @@
 
-import { t } from "@/lib/i18n"
+import { t } from "@/lib/text"
 import { useState } from "react"
 import { ChevronDown } from "lucide-react"
 

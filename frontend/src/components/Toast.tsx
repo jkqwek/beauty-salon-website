@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react"
 import { NavLink } from "react-router"
 import { CheckCircle2, X } from "lucide-react"
-import { t } from "@/lib/i18n"
+import { t } from "@/lib/text"
 
 const TOAST_EVENT = "app:toast"
 const LIFETIME = 5000

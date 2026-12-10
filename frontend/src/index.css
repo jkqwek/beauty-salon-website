@@ -1153,3 +1153,647 @@ h6,
 .allure-booking-cta:hover::before {
   opacity: .68;
 }
+
+
+/* ==========================================================================
+   Mobile adaptation (<= 767px).
+   Desktop styles above are intentionally untouched: every rule below is
+   isolated to a mobile media query.
+   ========================================================================== */
+@media screen and (max-width: 767px) {
+  html, body, #root {
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+  }
+  html { scroll-padding-top: 76px; }
+  body { overflow-x: hidden; }
+  #root, .allure-site, .allure-site main,
+  .allure-admin-theme, .allure-client-theme {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .allure-site main,
+  .allure-site footer,
+  .allure-admin-theme,
+  .allure-client-theme {
+    overflow-wrap: anywhere;
+  }
+  .allure-site main img,
+  .allure-site main video,
+  .allure-admin-theme img,
+  .allure-client-theme img {
+    max-width: 100%;
+  }
+
+  /* Header: compact brand and comfortable touch targets. */
+  .allure-header { position: sticky; }
+  .allure-header-inner {
+    min-height: 66px !important;
+    height: 66px !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    gap: 10px !important;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+  .allure-brand { gap: 9px !important; min-width: 0; }
+  .allure-brand img { width: 36px !important; height: 36px !important; }
+  .allure-brand > span > span:first-child {
+    font-size: 20px !important;
+    letter-spacing: .1em !important;
+  }
+  .allure-brand > span > span:last-child {
+    font-size: 7px !important;
+    letter-spacing: .24em !important;
+  }
+  .allure-header-inner > div.col-start-3 { gap: 16px !important; }
+  .allure-header-inner button { min-width: 40px; min-height: 40px; }
+  .allure-mobile-menu {
+    max-height: calc(100dvh - 66px);
+    overflow-y: auto;
+    padding: 18px 20px 26px !important;
+  }
+  .allure-mobile-menu nav a { min-height: 52px; font-size: 19px !important; }
+
+  /* Consistent page gutters and section rhythm. */
+  .allure-site main > *,
+  .allure-site main section > .max-w-7xl,
+  .allure-site main section > .max-w-6xl,
+  .allure-site main section > .max-w-5xl,
+  .allure-site main section > .max-w-4xl {
+    min-width: 0;
+  }
+  .allure-site main .max-w-7xl,
+  .allure-site main .max-w-6xl,
+  .allure-site main .max-w-5xl,
+  .allure-site main .max-w-4xl,
+  .allure-site main .max-w-3xl,
+  .allure-site footer .max-w-7xl,
+  .allure-site footer .max-w-6xl {
+    max-width: 100% !important;
+  }
+  .allure-site main .px-8,
+  .allure-site main .px-10,
+  .allure-site main .px-12,
+  .allure-site footer .px-8,
+  .allure-site footer .px-10,
+  .allure-site footer .px-12 {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+  .allure-site main .px-6,
+  .allure-site footer .px-6 {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+  .allure-site main .section-y { padding-top: 40px; padding-bottom: 40px; }
+  .allure-site main h1 { font-size: clamp(1.8rem, 8vw, 2.6rem); }
+  .allure-site main h2 { font-size: clamp(1.45rem, 6vw, 2rem); }
+  .allure-site main .section-title { font-size: clamp(1.65rem, 7vw, 2.15rem) !important; }
+  .allure-site main p { overflow-wrap: anywhere; }
+
+  /* Responsive card grids. Two-column layouts remain two columns where useful;
+     larger desktop grids become compact two-column mobile grids. */
+  .allure-site main [class~="grid-cols-3"],
+  .allure-site main [class~="grid-cols-4"],
+  .allure-site main [class~="grid-cols-5"],
+  .allure-site main [class~="grid-cols-6"],
+  .allure-admin-theme [class~="grid-cols-3"],
+  .allure-admin-theme [class~="grid-cols-4"],
+  .allure-admin-theme [class~="grid-cols-5"],
+  .allure-admin-theme [class~="grid-cols-6"],
+  .allure-client-theme [class~="grid-cols-3"],
+  .allure-client-theme [class~="grid-cols-4"],
+  .allure-client-theme [class~="grid-cols-5"],
+  .allure-client-theme [class~="grid-cols-6"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .allure-site main [class*="grid-cols-"],
+  .allure-admin-theme [class*="grid-cols-"],
+  .allure-client-theme [class*="grid-cols-"] {
+    min-width: 0;
+  }
+  .allure-site main [class*="gap-"]:where(.grid),
+  .allure-admin-theme [class*="gap-"]:where(.grid) {
+    min-width: 0;
+  }
+  .allure-site main .col-span-2,
+  .allure-admin-theme .col-span-2,
+  .allure-client-theme .col-span-2 { min-width: 0; }
+
+  /* Prevent long labels, prices and controls from forcing page width. */
+  .allure-site main input:not([type="checkbox"]):not([type="radio"]),
+  .allure-site main select,
+  .allure-site main textarea,
+  .allure-admin-theme input:not([type="checkbox"]):not([type="radio"]),
+  .allure-admin-theme select,
+  .allure-admin-theme textarea,
+  .allure-client-theme input:not([type="checkbox"]):not([type="radio"]),
+  .allure-client-theme select,
+  .allure-client-theme textarea {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    font-size: 16px;
+  }
+  .allure-site main button,
+  .allure-admin-theme button,
+  .allure-client-theme button {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .allure-site main .flex,
+  .allure-admin-theme .flex,
+  .allure-client-theme .flex { min-width: 0; }
+  .allure-site main .flex-wrap,
+  .allure-admin-theme .flex-wrap,
+  .allure-client-theme .flex-wrap { row-gap: 8px; }
+
+  /* Tables retain all columns and become horizontally scrollable, not crushed. */
+  .allure-site main .overflow-x-auto,
+  .allure-admin-theme .overflow-x-auto,
+  .allure-client-theme .overflow-x-auto {
+    max-width: 100%;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  .allure-site main table,
+  .allure-admin-theme table,
+  .allure-client-theme table {
+    min-width: 620px;
+    font-size: 12px;
+  }
+  .allure-site main th,
+  .allure-site main td,
+  .allure-admin-theme th,
+  .allure-admin-theme td,
+  .allure-client-theme th,
+  .allure-client-theme td {
+    padding: 8px 9px !important;
+    white-space: normal;
+  }
+
+  /* Public homepage hero and content blocks. */
+  .allure-home .allure-hero {
+    min-height: min(76svh, 680px) !important;
+    padding: 48px 16px !important;
+  }
+  .allure-home .allure-hero h1 { font-size: clamp(2.2rem, 10vw, 3.5rem) !important; }
+  .allure-home > section:not(.allure-hero)::after { inset: 7px !important; }
+  .allure-home .allure-services-section .allure-services-inner {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+  .allure-home .allure-services-section .allure-services-showcase {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 20px !important;
+  }
+  .allure-home .allure-services-section .allure-services-image {
+    aspect-ratio: 16 / 10 !important;
+    min-height: 0;
+  }
+  .allure-home .allure-service-choice { min-height: 0 !important; padding: 14px !important; }
+  .allure-home .allure-service-choice > span:first-child { flex: 0 0 38px; }
+  .allure-home > section { scroll-margin-top: 76px; }
+
+  /* Admin navigation changes from sidebar to a horizontal, swipeable tab row. */
+  .allure-admin-theme > div.max-w-7xl {
+    padding: 20px 14px 40px !important;
+    gap: 16px !important;
+  }
+  .allure-admin-theme aside { width: 100%; min-width: 0; }
+  .allure-admin-theme aside nav {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 6px !important;
+    padding: 6px !important;
+    overflow-x: auto !important;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    white-space: nowrap;
+  }
+  .allure-admin-theme aside nav a {
+    flex: 0 0 auto;
+    min-height: 42px;
+    padding: 10px 12px !important;
+    font-size: 12px;
+  }
+  .allure-admin-theme aside nav a span { white-space: nowrap; }
+  .allure-admin-theme > div > .flex-1 { width: 100%; min-width: 0; }
+  .allure-admin-theme h1 { font-size: 25px !important; }
+  .allure-admin-theme .rounded-3xl,
+  .allure-client-theme .rounded-3xl { border-radius: 16px !important; }
+  .allure-admin-theme .p-8,
+  .allure-client-theme .p-8 { padding: 16px !important; }
+  .allure-admin-theme .p-6,
+  .allure-client-theme .p-6 { padding: 14px !important; }
+  .allure-admin-theme .p-5,
+  .allure-client-theme .p-5 { padding: 12px !important; }
+
+  /* Dialogs and booking wizard fit the viewport and remain scrollable. */
+  [role="dialog"],
+  .allure-modal-panel {
+    width: calc(100vw - 20px) !important;
+    max-width: calc(100vw - 20px) !important;
+    max-height: calc(100dvh - 20px) !important;
+    overflow-y: auto !important;
+    margin: 10px auto !important;
+  }
+  .allure-modal-theme .allure-modal-panel { border-radius: 16px !important; }
+  .allure-site .fixed.inset-0 { padding: 10px !important; }
+  .allure-site main .sticky { scroll-margin-top: 76px; }
+
+  /* Footer stacks cleanly and keeps every link reachable. */
+  .allure-footer .grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .allure-footer .flex { flex-wrap: wrap; }
+  .allure-footer { padding-top: 34px !important; padding-bottom: 28px !important; }
+
+  /* Comparison tray and floating controls stay inside the viewport. */
+  .compare-bar,
+  [class*="compare-bar"] {
+    max-width: calc(100vw - 16px);
+  }
+  .allure-site .fixed { max-width: 100vw; }
+}
+
+@media screen and (max-width: 390px) {
+  .allure-header-inner { padding-left: 12px !important; padding-right: 12px !important; }
+  .allure-brand img { width: 32px !important; height: 32px !important; }
+  .allure-brand > span > span:first-child { font-size: 18px !important; }
+  .allure-header-inner > div.col-start-3 { gap: 10px !important; }
+  .allure-site main [class~="grid-cols-2"],
+  .allure-admin-theme [class~="grid-cols-2"],
+  .allure-client-theme [class~="grid-cols-2"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .allure-footer .grid { grid-template-columns: minmax(0, 1fr) !important; }
+}
+
+/* Mobile corrective pass: keep the desktop navigation strictly desktop-only.
+   These overrides intentionally apply only below the tablet breakpoint. */
+@media screen and (max-width: 767px) {
+  .allure-header .allure-nav,
+  .allure-header nav.allure-nav {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  .allure-header-inner {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    align-items: center !important;
+    width: 100% !important;
+    min-height: 66px !important;
+    height: 66px !important;
+    gap: 8px !important;
+  }
+
+  .allure-brand {
+    justify-self: start !important;
+    max-width: 100% !important;
+    overflow: hidden;
+  }
+
+  .allure-header-inner > div.col-start-3 {
+    grid-column: 2 !important;
+    justify-self: end !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+
+  .allure-home .allure-hero {
+    width: 100%;
+    min-height: max(590px, calc(100svh - 66px)) !important;
+    padding: 28px 0 !important;
+  }
+
+  .allure-home .allure-hero > .relative.z-10 {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 48px 22px !important;
+    margin-inline: auto !important;
+  }
+
+  .allure-home .allure-hero > .relative.z-10 > div:first-child {
+    width: 100%;
+    max-width: 520px !important;
+  }
+
+  .allure-home .allure-hero h1 {
+    font-size: clamp(2.45rem, 10.2vw, 3.25rem) !important;
+    line-height: .99 !important;
+    margin-bottom: 22px !important;
+    overflow-wrap: normal !important;
+  }
+
+  .allure-home .allure-hero h1 + p {
+    max-width: 34rem !important;
+    font-size: 15px !important;
+    line-height: 1.6 !important;
+    margin-bottom: 28px !important;
+  }
+
+  .allure-home .allure-hero > .relative.z-10 > div:first-child > span {
+    margin-bottom: 22px !important;
+    font-size: 10px !important;
+    letter-spacing: .22em !important;
+  }
+
+  .allure-home .allure-hero > .relative.z-10 > div:first-child > div:last-child {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+  }
+
+  .allure-home .allure-hero button,
+  .allure-home .allure-hero a {
+    min-height: 46px;
+    padding: 12px 20px !important;
+    font-size: 13px !important;
+    white-space: nowrap !important;
+  }
+
+  .allure-home .allure-hero-frame {
+    inset: 10px !important;
+    border-radius: 22px !important;
+  }
+
+  /* Never allow a child section or decorative frame to create page overflow. */
+  .allure-site,
+  .allure-site main,
+  .allure-home,
+  .allure-home > section {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  .allure-home > section:not(.allure-hero)::after {
+    left: 8px !important;
+    right: 8px !important;
+    max-width: calc(100% - 16px) !important;
+  }
+}
+
+@media screen and (max-width: 390px) {
+  .allure-home .allure-hero > .relative.z-10 { padding-inline: 18px !important; }
+  .allure-home .allure-hero h1 { font-size: clamp(2.25rem, 10vw, 2.8rem) !important; }
+  .allure-home .allure-hero button,
+  .allure-home .allure-hero a { padding-inline: 16px !important; }
+}
+
+/* Footer mobile repair: prevent narrow brand wrapping and floating CTA overlap.
+   Desktop layout is intentionally unaffected. */
+@media screen and (max-width: 767px) {
+  .allure-footer {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 32px 16px 104px !important;
+  }
+
+  .allure-footer > div {
+    width: 100%;
+    max-width: 100% !important;
+    min-width: 0;
+  }
+
+  .allure-footer > div > .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    column-gap: 22px !important;
+    row-gap: 32px !important;
+  }
+
+  /* Give the logo and salon description the full row width. */
+  .allure-footer > div > .grid > div:first-child {
+    grid-column: 1 / -1 !important;
+    width: 100%;
+    max-width: none !important;
+    min-width: 0;
+  }
+
+  .allure-footer > div > .grid > div:first-child a {
+    flex-wrap: nowrap;
+    width: max-content;
+    max-width: 100%;
+  }
+
+  .allure-footer > div > .grid > div:first-child a > span {
+    min-width: max-content;
+  }
+
+  .allure-footer > div > .grid > div:first-child p {
+    max-width: 320px !important;
+    line-height: 1.7 !important;
+  }
+
+  .allure-footer h3 {
+    margin-bottom: 16px !important;
+    font-size: 11px !important;
+    line-height: 1.5;
+  }
+
+  .allure-footer .grid a,
+  .allure-footer .grid button {
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+  }
+
+  .allure-footer > div > div:last-child {
+    margin-top: 32px !important;
+    padding-top: 18px !important;
+    gap: 12px !important;
+    align-items: flex-start !important;
+  }
+
+  .allure-footer > div > div:last-child p,
+  .allure-footer > div > div:last-child a {
+    max-width: 100%;
+    line-height: 1.6;
+  }
+
+  /* The fixed booking action must remain a compact round control. */
+  button.allure-booking-cta.fixed {
+    width: 54px !important;
+    min-width: 54px !important;
+    height: 54px !important;
+    min-height: 54px !important;
+    padding: 0 !important;
+    display: grid !important;
+    place-items: center !important;
+    right: 16px !important;
+    bottom: 18px !important;
+    border-radius: 9999px !important;
+    white-space: nowrap;
+  }
+}
+
+@media screen and (max-width: 390px) {
+  .allure-footer > div > .grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    row-gap: 28px !important;
+  }
+  .allure-footer > div > .grid > div:first-child {
+    grid-column: 1 !important;
+  }
+}
+
+
+/* Button glow policy: only the primary booking action in the header glows. */
+.allure-site button {
+  box-shadow: none !important;
+  filter: none !important;
+}
+.allure-booking-cta::before,
+.allure-booking-cta:hover::before {
+  content: none !important;
+  display: none !important;
+}
+.allure-header button[class*="bg-gold"] {
+  box-shadow: 0 7px 22px rgb(198 166 107 / 22%) !important;
+}
+.allure-header button[class*="bg-gold"]:hover {
+  box-shadow: 0 10px 28px rgb(198 166 107 / 30%) !important;
+}
+
+/* The mobile-only floating calendar CTA is intentionally removed. */
+@media screen and (max-width: 1023px) {
+  button.allure-booking-cta { display: none !important; }
+}
+@media screen and (max-width: 767px) {
+  .allure-footer { padding-bottom: 28px !important; }
+}
+
+
+/* Admin mobile layout: keep data tables readable and scroll them inside their cards.
+   Desktop styles and desktop breakpoints are intentionally untouched. */
+@media screen and (max-width: 767px) {
+  .allure-admin-theme {
+    width: 100%;
+    min-width: 0;
+    overflow-x: clip;
+  }
+
+  .allure-admin-theme > div.max-w-7xl {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+
+  .allure-admin-theme aside nav {
+    max-width: 100%;
+    scrollbar-width: none;
+  }
+  .allure-admin-theme aside nav::-webkit-scrollbar { display: none; }
+  .allure-admin-theme aside nav a {
+    flex-shrink: 0;
+    white-space: nowrap !important;
+  }
+
+  .allure-admin-theme .overflow-x-auto {
+    max-width: 100%;
+    min-width: 0;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Prevent browser's narrow-screen table algorithm from squeezing each
+     column to a few characters (especially in the Clients section). */
+  .allure-admin-theme .overflow-x-auto > table {
+    width: max-content !important;
+    min-width: 680px !important;
+    table-layout: auto !important;
+  }
+  .allure-admin-theme .overflow-x-auto > table th {
+    white-space: nowrap !important;
+    min-width: 76px;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+  }
+  .allure-admin-theme .overflow-x-auto > table td {
+    min-width: 76px;
+    max-width: 240px;
+    word-break: normal !important;
+    overflow-wrap: anywhere;
+    vertical-align: middle;
+  }
+  .allure-admin-theme .overflow-x-auto > table th:first-child,
+  .allure-admin-theme .overflow-x-auto > table td:first-child {
+    min-width: 44px;
+  }
+
+  .allure-admin-theme h1 {
+    line-height: 1.15 !important;
+    overflow-wrap: anywhere;
+  }
+  .allure-admin-theme input,
+  .allure-admin-theme select,
+  .allure-admin-theme textarea {
+    max-width: 100%;
+    min-width: 0;
+  }
+  .allure-admin-theme button {
+    touch-action: manipulation;
+  }
+}
+
+
+/* Dialog overlays live at body level so page transitions and overflow wrappers
+   cannot clip them or let the site footer cover them on mobile. */
+@media screen and (max-width: 767px) {
+  body > .allure-modal-theme {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 9999 !important;
+    width: 100vw !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    padding: max(10px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom)) !important;
+    box-sizing: border-box !important;
+  }
+  body > .allure-modal-theme > [role="dialog"],
+  body > .allure-modal-theme > [role="alertdialog"] {
+    max-height: calc(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
+    margin: auto !important;
+    overflow-y: auto !important;
+  }
+}
+
+
+/* Admin CRUD dialogs: render through a body portal and keep the form inside
+   the visual viewport on phones, instead of letting the page footer overlap it. */
+@media screen and (max-width: 767px) {
+  body > .allure-admin-theme[aria-modal="true"] {
+    position: fixed !important;
+  }
+  body > .allure-admin-theme.fixed.inset-0 {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 10000 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    box-sizing: border-box !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  body > .allure-admin-theme.fixed.inset-0 > [role="dialog"] {
+    flex-shrink: 0;
+    max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
+    margin-top: max(0px, env(safe-area-inset-top));
+    margin-bottom: max(0px, env(safe-area-inset-bottom));
+  }
+  body > .allure-admin-theme.fixed.inset-0 > [role="dialog"] > form {
+    min-height: 0;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding: 18px !important;
+  }
+}

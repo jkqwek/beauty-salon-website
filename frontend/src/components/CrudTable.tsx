@@ -1,4 +1,5 @@
 import { useState, type FormEvent, type ReactNode } from "react"
+import { createPortal } from "react-dom"
 import { Download, Pencil, Plus, Search, Trash, X } from "lucide-react"
 import { api, fieldMessages, toApiError, type ApiError } from "@/api/client"
 import { useApi } from "@/api/useApi"
@@ -401,11 +402,11 @@ export function CrudTable({
         </div>
       )}
 
-      {editing && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm">
-          <div className="bg-rose-50 w-full max-w-lg max-h-[90vh] flex flex-col rounded-[2rem] shadow-2xl overflow-hidden">
+      {editing && createPortal(
+        <div className="allure-admin-theme fixed inset-0 z-[10000] flex items-start sm:items-center justify-center overflow-y-auto overscroll-contain p-3 sm:p-4 bg-black/60 backdrop-blur-sm">
+          <div role="dialog" aria-modal="true" aria-labelledby="crud-modal-title" className="bg-rose-50 w-full max-w-lg max-h-[calc(100dvh-24px)] sm:max-h-[90vh] flex flex-col rounded-[1.5rem] sm:rounded-[2rem] shadow-2xl overflow-hidden my-auto">
             <div className="bg-white p-6 border-b border-rose-100 flex items-center justify-between">
-              <h2 className="text-2xl font-serif text-foreground">{editing === "new" ? "Добавить" : "Изменить"}</h2>
+              <h2 id="crud-modal-title" className="text-2xl font-serif text-foreground">{editing === "new" ? "Добавить" : "Изменить"}</h2>
               <button
                 onClick={() => setEditing(null)}
                 aria-label="Закрыть"
@@ -434,7 +435,8 @@ export function CrudTable({
               </button>
             </form>
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </div>
   )

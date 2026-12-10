@@ -7,7 +7,7 @@ import {
   useNavigation,
   useLocation,
 } from "react-router"
-import { Calendar, Menu, X, LogOut, Search } from "lucide-react"
+import { Menu, X, LogOut, Search } from "lucide-react"
 import { useEffect, useState } from "react"
 import { HomePage } from "./pages/HomePage"
 import { MastersPage } from "./pages/MastersPage"
@@ -503,14 +503,6 @@ function Layout() {
           </div>
         </div>
       </footer>
-
-      {/* Sticky Book Now Button */}
-      <button
-        onClick={openBooking}
-        className="allure-booking-cta fixed bottom-6 right-6 lg:hidden z-50 bg-gold text-white p-4 rounded-full hover:bg-gold-hover transition-transform hover:scale-105 active:scale-95"
-      >
-        <Calendar className="size-6" />
-      </button>
 
       <BackToTopButton />
 

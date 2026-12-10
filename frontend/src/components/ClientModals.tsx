@@ -1,4 +1,5 @@
 import { useEffect, useState, type ChangeEvent, type ReactNode } from "react"
+import { createPortal } from "react-dom"
 import { ImagePlus, X } from "lucide-react"
 import { bookingApi, type Booking } from "@/api/api"
 import { toApiError, type ApiError } from "@/api/client"
@@ -21,7 +22,7 @@ export function ModalShell({
   children: ReactNode
   compact?: boolean
 }) {
-  return (
+  return createPortal(
     <div className="allure-modal-theme fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto bg-black/75 p-3 backdrop-blur-sm sm:items-center sm:p-4">
       <div
         role="dialog"
@@ -74,7 +75,8 @@ export function ModalShell({
           {children}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   )
 }
 

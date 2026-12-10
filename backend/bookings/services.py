@@ -244,12 +244,22 @@ def loyalty(user):
 # ---------- бонусы за отзыв и «приведи друга» ----------
 
 def sync_review_bonus(review):
-    """Баллы за отзыв — один раз, когда салон его опубликовал."""
-    if review.status == "published":
-        BonusOperation.objects.get_or_create(
-            review=review,
-            defaults={"client_id": review.booking.client_id, "amount": REVIEW_BONUS, "comment": "За отзыв"},
-        )
+    """Баллы за отзыв — только зарегистрированному клиенту и только за опубликованный отзыв."""
+
+    # Гостям бонусы не начисляются.
+    # Если отзыв сняли с публикации — ранее начисленный бонус удаляется.
+    if review.status != "published" or not review.booking.client_id:
+        BonusOperation.objects.filter(review=review).delete()
+        return
+
+    BonusOperation.objects.get_or_create(
+        review=review,
+        defaults={
+            "client_id": review.booking.client_id,
+            "amount": REVIEW_BONUS,
+            "comment": "За отзыв",
+        },
+    )
 
 
 REF_PREFIX = "ALLURE-"
@@ -268,18 +278,33 @@ def find_referrer(code):
 
 
 def reward_referral(booking):
-    """Первый выполненный визит приглашённого друга: баллы и ему, и пригласившему — один раз."""
-    if booking.status != "completed":
-        return
-    referral = Referral.objects.filter(friend_id=booking.client_id, rewarded=False).first()
-    if referral and Referral.objects.filter(pk=referral.pk, rewarded=False).update(rewarded=True):
-        BonusOperation.objects.create(client_id=referral.referrer_id, amount=REFERRAL_BONUS,
-                                      comment="Приведи друга: друг пришёл на визит")
-        BonusOperation.objects.create(client_id=referral.friend_id, amount=REFERRAL_BONUS,
-                                      comment="Приведи друга: бонус за первый визит")
+    """Первый выполненный визит приглашённого друга: баллы ему и пригласившему."""
 
-    if not booking.client_id:
+    # Гостевые записи не участвуют в реферальной программе.
+    if not booking.client_id or booking.status != "completed":
         return
+
+    referral = Referral.objects.filter(
+        friend_id=booking.client_id,
+        rewarded=False,
+    ).first()
+
+    if referral and Referral.objects.filter(
+        pk=referral.pk,
+        rewarded=False,
+    ).update(rewarded=True):
+
+        BonusOperation.objects.create(
+            client_id=referral.referrer_id,
+            amount=REFERRAL_BONUS,
+            comment="Приведи друга: друг пришёл на визит",
+        )
+
+        BonusOperation.objects.create(
+            client_id=referral.friend_id,
+            amount=REFERRAL_BONUS,
+            comment="Приведи друга: бонус за первый визит",
+        )
 
 def guest_busy(phone, day, start, end):
     """Есть ли у гостя с этим телефоном другая активная запись, пересекающаяся с интервалом."""

@@ -362,7 +362,10 @@ export function ServicesPage() {
         )}
 
         {/* Suggest service */}
-        <div className="mt-20 border-t border-white/[0.08] pt-14 md:mt-24 md:pt-16">
+        <div
+          className="mt-20 border-t border-white/[0.08] pt-14 md:mt-24 md:pt-16"
+          style={{ boxShadow: "none" }}
+        >
           <div className="mx-auto mb-9 max-w-2xl text-center">
             <div className="mb-4 flex items-center justify-center gap-3">
               <span className="h-px w-7 bg-[#c6a66b]/60" />
@@ -383,7 +386,10 @@ export function ServicesPage() {
             </p>
           </div>
 
-          <div className="mx-auto max-w-3xl">
+          <div
+            className="mx-auto max-w-3xl [&_*]:!shadow-none"
+            style={{ boxShadow: "none" }}
+          >
             <SuggestServiceForm />
           </div>
         </div>

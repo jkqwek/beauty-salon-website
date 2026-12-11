@@ -57,7 +57,10 @@ export function ReviewCard({
   const [opened, setOpened] = useState<string | null>(null)
 
   return (
-    <article className="flex flex-col rounded-2xl border border-[#c6a66b]/20 bg-[#211f22] p-5 transition-all duration-300 hover:border-[#c6a66b]/40 md:p-7">
+    <article
+      style={{ boxShadow: "none" }}
+      className="flex flex-col rounded-2xl border border-[#c6a66b]/20 bg-[#211f22] p-5 !shadow-none transition-all duration-300 hover:border-[#c6a66b]/40 hover:!shadow-none md:p-7"
+    >
       <header className="mb-5 flex flex-wrap items-start gap-3">
         <div className="rounded-full border border-[#c6a66b]/35 p-0.5">
           <Avatar

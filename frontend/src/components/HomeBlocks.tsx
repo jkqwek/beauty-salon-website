@@ -1,7 +1,6 @@
-
 import { t } from "@/lib/text"
 import { NavLink } from "react-router"
-import { BadgePercent, Info, ArrowRight } from "lucide-react"
+import { Info, ArrowRight } from "lucide-react"
 import {
   bookingApi,
   promotionsApi,
@@ -151,7 +150,10 @@ export function PromotionsSection({
           {promotions.map((p) => (
             <article
               key={p.id}
-              className="group relative flex min-w-0 flex-col overflow-hidden rounded-xl border border-[#c6a66b]/25 bg-[#191719] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#c6a66b]/55 hover:shadow-[0_12px_35px_rgba(0,0,0,0.2)] md:p-6"
+              style={{
+                boxShadow: "none",
+              }}
+              className="group relative flex min-w-0 flex-col overflow-hidden rounded-xl border border-[#c6a66b]/25 bg-[#191719] p-5 !shadow-none transition-all duration-300 hover:-translate-y-1 hover:border-[#c6a66b]/55 hover:!shadow-none md:p-6"
             >
               <div className="pointer-events-none absolute right-0 top-0 h-28 w-28 rounded-full bg-[#c6a66b]/[0.06] blur-3xl" />
 

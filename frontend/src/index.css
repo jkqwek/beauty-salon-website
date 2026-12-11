@@ -1473,7 +1473,7 @@ h6,
   .allure-home .allure-hero > .relative.z-10 {
     width: 100% !important;
     max-width: 100% !important;
-    padding: 48px 22px !important;
+    padding: 48px 16px !important;
     margin-inline: auto !important;
   }
 
@@ -1537,7 +1537,7 @@ h6,
 }
 
 @media screen and (max-width: 390px) {
-  .allure-home .allure-hero > .relative.z-10 { padding-inline: 18px !important; }
+  .allure-home .allure-hero > .relative.z-10 { padding-inline: 16px !important; }
   .allure-home .allure-hero h1 { font-size: clamp(2.25rem, 10vw, 2.8rem) !important; }
   .allure-home .allure-hero button,
   .allure-home .allure-hero a { padding-inline: 16px !important; }
@@ -1795,5 +1795,89 @@ h6,
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
     padding: 18px !important;
+  }
+}
+
+
+/* Homepage section copy: match the FAQ block's text inset and vertical rhythm. */
+.allure-home .allure-section-copy-inset {
+  padding-inline: 1rem;
+}
+.allure-home .allure-section-copy > span:first-child {
+  margin-bottom: 1rem;
+}
+.allure-home .allure-section-copy > h2 {
+  font-size: 1.875rem;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+.allure-home .allure-section-copy > p {
+  margin-top: 1.25rem;
+  max-width: 36rem;
+  font-size: 13px;
+  line-height: 1.5rem;
+}
+@media (min-width: 640px) {
+  .allure-home .allure-section-copy > span:first-child { margin-bottom: 1.25rem; }
+  .allure-home .allure-section-copy > h2 { font-size: 2.25rem; }
+  .allure-home .allure-section-copy > p {
+    margin-top: 1.75rem;
+    font-size: 0.875rem;
+    line-height: 1.75rem;
+  }
+}
+@media (min-width: 768px) {
+  .allure-home .allure-section-copy-inset { padding-inline: 0; }
+  .allure-home .allure-section-copy > h2 { font-size: 3rem; }
+  .allure-home .allure-section-copy > p { font-size: 1rem; }
+}
+@media (min-width: 1024px) {
+  .allure-home .allure-section-copy > h2 { font-size: 3.75rem; }
+}
+
+
+/* Homepage: give promotion cards a small mobile gutter without changing section geometry. */
+@media screen and (max-width: 767px) {
+  .allure-home .allure-promotions-grid {
+    width: calc(100% - 20px) !important;
+    margin-inline: auto !important;
+  }
+}
+
+/* Service detail cards: keep their booking action visible on mobile.
+   The generic mobile rule hides booking CTAs used by the floating control;
+   this scoped exception restores only the action inside a service card. */
+@media screen and (max-width: 1023px) {
+  .allure-category-page article button.allure-booking-cta {
+    display: inline-flex !important;
+  }
+}
+
+
+/* Homepage hero: show the right-hand side of the background photo on mobile only.
+   Desktop object positioning remains the original object-center. */
+@media screen and (max-width: 767px) {
+  .allure-home .allure-hero img {
+    object-position: 84% center !important;
+  }
+}
+
+
+/* Homepage hero copy: align its mobile horizontal inset with other section headings. */
+@media screen and (max-width: 767px) {
+  .allure-home .allure-hero > .relative.z-10 {
+    box-sizing: border-box !important;
+    padding-inline: 16px !important;
+  }
+}
+
+
+/* Header on tablets: the page links duplicate the burger menu, so hide them.
+   The rule at ".allure-header .allure-nav { display: flex !important }" overrides
+   Tailwind's "hidden lg:flex" between 768px and 1023px. Desktop (1024px+) is untouched. */
+@media screen and (min-width: 768px) and (max-width: 1023px) {
+  .allure-header .allure-nav,
+  .allure-header nav.allure-nav {
+    display: none !important;
   }
 }

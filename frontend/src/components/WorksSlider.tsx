@@ -1,3 +1,4 @@
+
 import { useCallback, useEffect, useRef, useState } from "react"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { ImageWithFallback } from "./ImageWithFallback"
@@ -128,7 +129,7 @@ export function WorksSlider({ works }: { works: Work[] }) {
   }
 
   const arrowClass =
-    "grid size-10 shrink-0 place-items-center rounded-full border border-[#c6a66b]/45 text-[#e4c98f] transition-all duration-300 hover:border-[#c6a66b] hover:bg-[#c6a66b] hover:text-[#171619] disabled:pointer-events-none disabled:opacity-25 md:size-11"
+    "grid size-9 shrink-0 place-items-center rounded-full border border-[#c6a66b]/45 text-[#e4c98f] transition-all duration-300 hover:border-[#c6a66b] hover:bg-[#c6a66b] hover:text-[#171619] disabled:pointer-events-none disabled:opacity-25 sm:size-10 md:size-11"
 
   if (!works.length) return null
 
@@ -137,7 +138,7 @@ export function WorksSlider({ works }: { works: Work[] }) {
       role="region"
       aria-roledescription="carousel"
       aria-label="Работы наших мастеров"
-      className="relative"
+      className="relative min-w-0"
     >
       <div
         ref={trackRef}
@@ -148,7 +149,7 @@ export function WorksSlider({ works }: { works: Work[] }) {
         onMouseUp={stopDragging}
         onMouseLeave={stopDragging}
         tabIndex={0}
-        className={`flex gap-4 overflow-x-auto snap-x snap-mandatory hide-scrollbar focus-visible:outline-2 focus-visible:outline-[#c6a66b] sm:gap-5 lg:gap-6 ${
+        className={`flex gap-3 overflow-x-auto snap-x snap-mandatory hide-scrollbar focus-visible:outline-2 focus-visible:outline-[#c6a66b] sm:gap-5 lg:gap-6 ${
           isDragging
             ? "cursor-grabbing snap-none scroll-auto select-none"
             : "cursor-grab scroll-smooth"
@@ -157,7 +158,7 @@ export function WorksSlider({ works }: { works: Work[] }) {
         {works.map((work, i) => (
           <div
             key={`${work.title}-${i}`}
-            className="group relative aspect-[4/5] w-[62%] shrink-0 snap-start overflow-hidden rounded-xl bg-[#302c30] sm:w-[calc((100%-1.25rem)/2)] md:w-[calc((100%-2.5rem)/3)] lg:w-[calc((100%-4.5rem)/4)]"
+            className="group relative aspect-[4/5] w-[72%] shrink-0 snap-start overflow-hidden rounded-xl bg-[#302c30] min-[420px]:w-[62%] sm:w-[calc((100%-1.25rem)/2)] md:w-[calc((100%-2.5rem)/3)] lg:w-[calc((100%-4.5rem)/4)]"
           >
             <ImageWithFallback
               src={work.image}
@@ -168,41 +169,43 @@ export function WorksSlider({ works }: { works: Work[] }) {
         ))}
       </div>
 
-      <div className="mt-7 flex items-center justify-between md:mt-9">
-        <div className="flex items-center gap-3">
-          <span className="font-serif text-xl tabular-nums text-[#e4c98f] md:text-2xl">
+      <div className="mt-5 flex items-center justify-between sm:mt-7 md:mt-9">
+        <div className="flex items-center gap-2 sm:gap-3">
+          <span className="font-serif text-lg tabular-nums text-[#e4c98f] sm:text-xl md:text-2xl">
             {String(active + 1).padStart(2, "0")}
           </span>
 
-          <span className="h-px w-7 bg-[#c6a66b]/40" />
+          <span className="h-px w-5 bg-[#c6a66b]/40 sm:w-7" />
 
-          <span className="text-xs tabular-nums tracking-wider text-[#8f8588]">
+          <span className="text-[11px] tabular-nums tracking-wider text-[#8f8588] sm:text-xs">
             {String(pages).padStart(2, "0")}
           </span>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
           <button
+            type="button"
             onClick={() => goTo(active - 1)}
             disabled={atStart}
             aria-label="Предыдущие работы"
             className={arrowClass}
           >
-            <ChevronLeft className="size-5" />
+            <ChevronLeft className="size-4 sm:size-5" />
           </button>
 
           <button
+            type="button"
             onClick={() => goTo(active + 1)}
             disabled={atEnd}
             aria-label="Следующие работы"
             className={arrowClass}
           >
-            <ChevronRight className="size-5" />
+            <ChevronRight className="size-4 sm:size-5" />
           </button>
         </div>
       </div>
 
-      <div className="mt-4 h-px w-full bg-[#c6a66b]/15">
+      <div className="mt-3 h-px w-full bg-[#c6a66b]/15 sm:mt-4">
         <div
           className="h-px bg-[#c6a66b] transition-all duration-500"
           style={{

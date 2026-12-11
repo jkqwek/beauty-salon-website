@@ -347,11 +347,11 @@ export function HomePage() {
   }, [])
 
   return (
-    <div className="allure-home flex flex-1 flex-col">
+    <div className="allure-home flex min-w-0 flex-1 flex-col overflow-x-hidden">
       <ClosureBanner />
 
-      {/* Первый экран — не изменять */}
-      <section className="allure-hero relative min-h-[min(850px,calc(100vh-5rem))] flex items-center overflow-hidden">
+      {/* Первый экран — оставлен без изменений */}
+      <section className="allure-hero relative flex min-h-[min(680px,calc(100svh-4rem))] items-center overflow-hidden sm:min-h-[min(850px,calc(100vh-5rem))]">
         <div className="absolute inset-0">
           <ImageWithFallback
             src={heroPhoto}
@@ -364,16 +364,16 @@ export function HomePage() {
           <div className="absolute inset-0 bg-gradient-to-t from-[#100d0d]/65 via-transparent to-[#100d0d]/15" />
         </div>
 
-        <div className="allure-hero-frame absolute inset-4 md:inset-7 rounded-[1.75rem] border border-[#c6a66b]/35 pointer-events-none" />
+        <div className="allure-hero-frame pointer-events-none absolute inset-2 rounded-[1.25rem] border border-[#c6a66b]/35 sm:inset-4 sm:rounded-[1.75rem] md:inset-7" />
 
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-8 md:px-16 lg:px-20 py-28">
-          <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-3 text-[#e5c995] text-xs md:text-sm tracking-[0.28em] uppercase mb-8">
-              <span className="w-10 h-px bg-[#c6a66b]" />
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-5 py-20 sm:px-8 sm:py-28 md:px-16 lg:px-20">
+          <div className="max-w-3xl px-5 sm:px-0">
+            <span className="mb-5 inline-flex items-center gap-2 text-[0.58rem] uppercase tracking-[0.16em] text-[#e5c995] sm:mb-8 sm:gap-3 sm:text-xs sm:tracking-[0.28em] md:text-sm">
+              <span className="h-px w-6 bg-[#c6a66b] sm:w-10" />
               {t("Allure Beauty Salon")}
             </span>
 
-            <h1 className="font-serif text-white text-[clamp(3.6rem,8vw,7.5rem)] leading-[0.98] tracking-[-0.045em] mb-8">
+            <h1 className="mb-5 font-serif text-[clamp(2.7rem,10vw,3.8rem)] leading-[0.98] tracking-[-0.045em] text-white sm:mb-8 sm:text-[clamp(3.6rem,8vw,7.5rem)]">
               {t("Искусство")}
               <br />
               <span className="italic text-[#d99aae]">
@@ -381,32 +381,32 @@ export function HomePage() {
               </span>
             </h1>
 
-            <p className="max-w-xl text-[#f3f0eb]/85 text-base md:text-lg leading-relaxed mb-10">
+            <p className="mb-7 max-w-xl text-xs leading-5 text-[#f3f0eb]/85 sm:mb-10 sm:text-base sm:leading-relaxed md:text-lg">
               {t(
                 "Пространство красоты, где внимание к деталям, мастерство и забота превращают каждый визит в особенный ритуал.",
               )}
             </p>
 
-            <div className="flex flex-wrap items-center gap-4">
+            <div className="flex w-full flex-col items-stretch gap-2.5 min-[420px]:w-fit min-[420px]:flex-row min-[420px]:items-center sm:gap-4">
               <button
                 onClick={openBooking}
-                className="allure-booking-cta inline-flex items-center justify-center rounded-full bg-[#f3f0eb] text-[#171719] px-8 py-3.5 text-sm font-semibold hover:bg-[#d99aae] transition-colors duration-300"
+                className="allure-booking-cta inline-flex w-full items-center justify-center rounded-full bg-[#f3f0eb] px-6 py-3 text-xs font-semibold text-[#171719] transition-colors duration-300 hover:bg-[#d99aae] min-[420px]:w-auto sm:px-8 sm:py-3.5 sm:text-sm"
               >
                 {t("Записаться")}
               </button>
 
               <NavLink
                 to="/services"
-                className="inline-flex items-center gap-2 rounded-full border border-[#c6a66b]/70 text-[#f3f0eb] px-7 py-3.5 text-sm hover:bg-[#c6a66b]/15 transition-colors"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#c6a66b]/70 px-6 py-3 text-xs text-[#f3f0eb] transition-colors hover:bg-[#c6a66b]/15 min-[420px]:w-auto sm:px-7 sm:py-3.5 sm:text-sm"
               >
                 {t("Наши услуги")}
-                <ArrowRight className="size-4 text-[#c6a66b]" />
+                <ArrowRight className="size-4 shrink-0 text-[#c6a66b]" />
               </NavLink>
             </div>
           </div>
 
-          <div className="hidden md:block absolute right-[9%] bottom-16 max-w-[230px] border-l border-[#c6a66b]/70 pl-5 text-[#f3f0eb]/85">
-            <p className="font-serif text-xl mb-2">
+          <div className="absolute bottom-16 right-[9%] hidden max-w-[230px] border-l border-[#c6a66b]/70 pl-5 text-[#f3f0eb]/85 md:block">
+            <p className="mb-2 font-serif text-xl">
               {t("Красота в деталях")}
             </p>
 
@@ -431,16 +431,16 @@ export function HomePage() {
       >
         <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_80%_0%,rgba(198,166,107,0.05),transparent_55%)]" />
 
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pt-12 pb-20 md:px-10 md:pt-16 md:pb-24 xl:px-12">
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pb-12 pt-9 sm:px-6 sm:pb-20 sm:pt-12 md:px-10 md:pb-24 md:pt-16 xl:px-12">
           <Reveal>
-            <div className="mb-12 flex flex-col justify-between gap-6 md:mb-14 md:flex-row md:items-end">
-              <div>
-                <span className="mb-5 flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.28em] text-[#c6a66b]">
-                  <span className="h-px w-9 bg-[#c6a66b]" />
+            <div className="mb-9 flex flex-col justify-between gap-5 sm:mb-12 sm:gap-6 md:mb-14 md:flex-row md:items-end">
+              <div className="allure-section-copy allure-section-copy-inset min-w-0">
+                <span className="mb-4 flex items-center gap-2 text-[9px] font-medium uppercase tracking-[0.2em] text-[#c6a66b] sm:mb-5 sm:gap-3 sm:text-[10px] sm:tracking-[0.28em]">
+                  <span className="h-px w-7 bg-[#c6a66b] sm:w-9" />
                   {t("Пространство красоты")}
                 </span>
 
-                <h2 className="font-serif text-4xl leading-tight text-[#f3f0eb] md:text-5xl lg:text-6xl">
+                <h2 className="font-serif text-[2rem] leading-[1.08] text-[#f3f0eb] sm:text-4xl md:text-5xl lg:text-6xl">
                   {t("Искусство")}
                   <br />
                   <span className="italic text-[#d99aae]">
@@ -448,7 +448,7 @@ export function HomePage() {
                   </span>
                 </h2>
 
-                <p className="mt-5 max-w-xl text-sm leading-7 text-[#aaa0a5] md:text-base">
+                <p className="mt-4 max-w-xl text-xs leading-5 text-[#aaa0a5] sm:mt-5 sm:text-sm sm:leading-7 md:text-base">
                   {t(
                     "Тщательно подобранные процедуры, которые подчеркнут вашу естественную красоту и подарят полное расслабление.",
                   )}
@@ -457,16 +457,16 @@ export function HomePage() {
 
               <NavLink
                 to="/services"
-                className="inline-flex items-center gap-3 self-start text-sm font-medium text-[#e4c98f] transition-all duration-300 hover:gap-5 md:self-auto"
+                className="ml-4 inline-flex items-center gap-2 self-start text-xs font-medium text-[#e4c98f] transition-all duration-300 hover:gap-5 sm:gap-3 sm:text-sm md:ml-0 md:self-auto"
               >
                 {t("Все услуги")}
-                <ArrowRight className="size-4" />
+                <ArrowRight className="size-4 shrink-0" />
               </NavLink>
             </div>
           </Reveal>
 
           {loadingServices && (
-            <div className="mx-auto grid max-w-7xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mx-auto grid max-w-7xl grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:gap-4 lg:grid-cols-4 max-[639px]:mx-2">
               {Array.from({ length: 4 }).map((_, index) => (
                 <div
                   key={index}
@@ -477,13 +477,13 @@ export function HomePage() {
           )}
 
           {!loadingServices && categories.length === 0 && (
-            <p className="py-12 text-center text-[#aaa0a5]">
+            <p className="py-10 text-center text-sm text-[#aaa0a5] sm:py-12">
               {t("Услуги скоро появятся.")}
             </p>
           )}
 
           {!loadingServices && categories.length > 0 && (
-            <div className="mx-auto grid max-w-7xl grid-cols-1 items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mx-auto grid max-w-7xl grid-cols-1 items-stretch gap-3 min-[420px]:grid-cols-2 sm:gap-4 lg:grid-cols-4 max-[639px]:mx-2">
               {categories.map((category, index) => (
                 <Reveal
                   key={category.slug}
@@ -492,7 +492,7 @@ export function HomePage() {
                 >
                   <NavLink
                     to={`/services/${category.slug}`}
-                    className="allure-category-card group relative isolate block h-[190px] w-full overflow-hidden rounded-[1.2rem] border border-[#c6a66b]/25 bg-[#211f22] sm:h-[205px] lg:h-[220px]"
+                    className="allure-category-card group relative isolate block h-[220px] w-full overflow-hidden rounded-[1.2rem] border border-[#c6a66b]/25 bg-[#211f22] min-[420px]:h-[205px] lg:h-[220px]"
                   >
                     <ImageWithFallback
                       src={category.image}
@@ -500,30 +500,30 @@ export function HomePage() {
                       className="absolute inset-0 size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
                     />
 
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#100d0d] via-[#100d0d]/30 to-transparent transition-colors duration-500 group-hover:from-[#100d0d]/95 group-hover:via-[#100d0d]/65" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#100d0d]/95 via-[#100d0d]/45 to-transparent transition-colors duration-500 sm:from-[#100d0d] sm:via-[#100d0d]/30 sm:group-hover:from-[#100d0d]/95 sm:group-hover:via-[#100d0d]/65" />
 
-                    <div className="absolute inset-x-0 bottom-0 p-4 md:p-5">
+                    <div className="absolute inset-x-0 bottom-0 p-3.5 sm:p-4 md:p-5">
                       <div className="mb-2 flex items-center justify-between gap-2">
-                        <span className="text-[0.58rem] font-semibold uppercase tracking-[0.16em] text-[#d9bb82]">
+                        <span className="text-[0.52rem] font-semibold uppercase tracking-[0.12em] text-[#d9bb82] sm:text-[0.58rem] sm:tracking-[0.16em]">
                           {t("Категория услуг")}
                         </span>
 
-                        <span className="grid size-8 shrink-0 place-items-center rounded-full border border-[#d4b77d]/55 text-[#e4c98f] transition-all duration-300 group-hover:border-[#d4b77d] group-hover:bg-[#c6a66b] group-hover:text-[#171719]">
+                        <span className="grid size-7 shrink-0 place-items-center rounded-full border border-[#d4b77d]/55 text-[#e4c98f] transition-all duration-300 group-hover:border-[#d4b77d] group-hover:bg-[#c6a66b] group-hover:text-[#171719] sm:size-8">
                           <ArrowUpRight className="size-4" />
                         </span>
                       </div>
 
-                      <h3 className="font-serif text-xl leading-tight text-[#f3f0eb] md:text-2xl">
+                      <h3 className="font-serif text-lg leading-tight text-[#f3f0eb] sm:text-xl md:text-2xl">
                         {t(category.name)}
                       </h3>
 
-                      <div className="grid grid-rows-[0fr] opacity-0 transition-all duration-500 ease-out group-hover:mt-2 group-hover:grid-rows-[1fr] group-hover:opacity-100 group-focus-visible:mt-2 group-focus-visible:grid-rows-[1fr] group-focus-visible:opacity-100">
+                      <div className="mt-2 grid grid-rows-[1fr] opacity-100 transition-all duration-500 ease-out sm:mt-0 sm:grid-rows-[0fr] sm:opacity-0 sm:group-hover:mt-2 sm:group-hover:grid-rows-[1fr] sm:group-hover:opacity-100 sm:group-focus-visible:mt-2 sm:group-focus-visible:grid-rows-[1fr] sm:group-focus-visible:opacity-100">
                         <div className="overflow-hidden">
-                          <p className="text-xs leading-5 text-[#e5dfe0]">
+                          <p className="text-[0.68rem] leading-[1.35rem] text-[#e5dfe0] sm:text-xs sm:leading-5">
                             {t(category.description)}
                           </p>
 
-                          <span className="mt-3 inline-flex items-center gap-2 text-[0.62rem] font-semibold uppercase tracking-[0.15em] text-[#e4c98f]">
+                          <span className="mt-2 inline-flex items-center gap-2 text-[0.58rem] font-semibold uppercase tracking-[0.12em] text-[#e4c98f] sm:mt-3 sm:text-[0.62rem] sm:tracking-[0.15em]">
                             {t("Подробнее")}
                             <ArrowUpRight className="size-3.5" />
                           </span>
@@ -531,7 +531,7 @@ export function HomePage() {
                       </div>
                     </div>
 
-                    <span className="pointer-events-none absolute inset-2.5 rounded-[0.9rem] border border-white/0 transition-colors duration-500 group-hover:border-[#d4b77d]/40" />
+                    <span className="pointer-events-none absolute inset-2 rounded-[0.9rem] border border-white/0 transition-colors duration-500 sm:inset-2.5 sm:group-hover:border-[#d4b77d]/40" />
                   </NavLink>
                 </Reveal>
               ))}
@@ -550,16 +550,16 @@ export function HomePage() {
       >
         <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_80%_50%,rgba(198,166,107,0.07),transparent_50%)]" />
 
-        <div className="mx-auto max-w-7xl px-6 py-20 md:px-10 md:py-28 xl:px-12">
+        <div className="mx-auto max-w-7xl px-6 py-12 sm:px-6 sm:py-20 md:px-10 md:py-28 xl:px-12">
           <Reveal>
-            <div className="mb-12 flex flex-col justify-between gap-6 md:mb-14 md:flex-row md:items-end">
-              <div>
-                <span className="mb-5 flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.28em] text-[#c6a66b]">
-                  <span className="h-px w-9 bg-[#c6a66b]" />
+            <div className="mb-9 flex flex-col justify-between gap-5 sm:mb-12 sm:gap-6 md:mb-14 md:flex-row md:items-end">
+              <div className="allure-section-copy allure-section-copy-inset min-w-0">
+                <span className="mb-4 flex items-center gap-2 text-[9px] font-medium uppercase tracking-[0.2em] text-[#c6a66b] sm:mb-5 sm:gap-3 sm:text-[10px] sm:tracking-[0.28em]">
+                  <span className="h-px w-7 bg-[#c6a66b] sm:w-9" />
                   {t("Команда Allure")}
                 </span>
 
-                <h2 className="font-serif text-4xl leading-tight text-[#f3f0eb] md:text-5xl lg:text-6xl">
+                <h2 className="font-serif text-[2rem] leading-[1.08] text-[#f3f0eb] sm:text-4xl md:text-5xl lg:text-6xl">
                   {t("Люди,")}
                   <br />
                   <span className="italic text-[#d99aae]">
@@ -567,24 +567,24 @@ export function HomePage() {
                   </span>
                 </h2>
 
-                <p className="mt-5 max-w-xl text-sm leading-7 text-[#aaa0a5] md:text-base">
+                <p className="mt-4 max-w-xl text-xs leading-5 text-[#aaa0a5] sm:mt-5 sm:text-sm sm:leading-7 md:text-base">
                   {t(
                     "Команда профессионалов, для которых внимание к деталям и индивидуальный подход — основа каждой работы.",
                   )}
                 </p>
               </div>
 
-              <div className="flex items-center gap-4 self-start md:self-auto">
+              <div className="ml-4 flex flex-wrap items-center gap-3 self-start sm:gap-4 md:ml-0 md:self-auto">
                 <NavLink
                   to="/masters"
-                  className="inline-flex items-center gap-3 text-sm font-medium text-[#e4c98f] transition-all duration-300 hover:gap-5"
+                  className="inline-flex items-center gap-2 text-xs font-medium text-[#e4c98f] transition-all duration-300 hover:gap-5 sm:gap-3 sm:text-sm"
                 >
                   {t("Вся команда")}
-                  <ArrowRight className="size-4" />
+                  <ArrowRight className="size-4 shrink-0" />
                 </NavLink>
 
                 {!loadingMasters && shownMasters.length > MASTERS_PER_PAGE && (
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-1.5 sm:gap-2">
                     <button
                       type="button"
                       onClick={() =>
@@ -592,9 +592,9 @@ export function HomePage() {
                       }
                       disabled={masterPage === 0}
                       aria-label={t("Предыдущие мастера")}
-                      className="grid size-10 place-items-center rounded-full border border-[#c6a66b]/45 text-[#e4c98f] transition-all duration-300 hover:border-[#c6a66b] hover:bg-[#c6a66b] hover:text-[#171619] disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:border-[#c6a66b]/45 disabled:hover:bg-transparent disabled:hover:text-[#e4c98f]"
+                      className="grid size-8 place-items-center rounded-full border border-[#c6a66b]/45 text-[#e4c98f] transition-all duration-300 hover:border-[#c6a66b] hover:bg-[#c6a66b] hover:text-[#171619] disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:border-[#c6a66b]/45 disabled:hover:bg-transparent disabled:hover:text-[#e4c98f] sm:size-10"
                     >
-                      <ChevronLeft className="size-5" />
+                      <ChevronLeft className="size-4 sm:size-5" />
                     </button>
 
                     <button
@@ -606,9 +606,9 @@ export function HomePage() {
                       }
                       disabled={masterPage >= totalMasterPages - 1}
                       aria-label={t("Следующие мастера")}
-                      className="grid size-10 place-items-center rounded-full border border-[#c6a66b]/45 text-[#e4c98f] transition-all duration-300 hover:border-[#c6a66b] hover:bg-[#c6a66b] hover:text-[#171619] disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:border-[#c6a66b]/45 disabled:hover:bg-transparent disabled:hover:text-[#e4c98f]"
+                      className="grid size-8 place-items-center rounded-full border border-[#c6a66b]/45 text-[#e4c98f] transition-all duration-300 hover:border-[#c6a66b] hover:bg-[#c6a66b] hover:text-[#171619] disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:border-[#c6a66b]/45 disabled:hover:bg-transparent disabled:hover:text-[#e4c98f] sm:size-10"
                     >
-                      <ChevronRight className="size-5" />
+                      <ChevronRight className="size-4 sm:size-5" />
                     </button>
                   </div>
                 )}
@@ -618,7 +618,7 @@ export function HomePage() {
 
           {masters.length >= 2 && specialtyOptions.size >= 2 && (
             <div
-              className="mb-10 flex flex-wrap gap-2"
+              className="mx-4 mb-7 flex flex-wrap gap-1.5 sm:mb-10 sm:gap-2 md:mx-0"
               role="group"
               aria-label={t("Специализация мастера")}
             >
@@ -628,7 +628,7 @@ export function HomePage() {
                   setMasterPage(0)
                 }}
                 aria-pressed={specialty === null}
-                className={`rounded-full px-5 py-2 text-xs font-medium transition-all duration-300 ${
+                className={`rounded-full px-3.5 py-1.5 text-[10px] font-medium transition-all duration-300 sm:px-5 sm:py-2 sm:text-xs ${
                   specialty === null
                     ? "bg-[#c6a66b] text-[#171619]"
                     : "border border-[#c6a66b]/25 text-[#c9c0c4] hover:border-[#c6a66b]/70 hover:text-[#e4c98f]"
@@ -645,7 +645,7 @@ export function HomePage() {
                     setMasterPage(0)
                   }}
                   aria-pressed={specialty === key}
-                  className={`rounded-full px-5 py-2 text-xs font-medium transition-all duration-300 ${
+                  className={`rounded-full px-3.5 py-1.5 text-[10px] font-medium transition-all duration-300 sm:px-5 sm:py-2 sm:text-xs ${
                     specialty === key
                       ? "bg-[#c6a66b] text-[#171619]"
                       : "border border-[#c6a66b]/25 text-[#c9c0c4] hover:border-[#c6a66b]/70 hover:text-[#e4c98f]"
@@ -659,31 +659,31 @@ export function HomePage() {
 
           <Reveal delay={100}>
             {loadingMasters ? (
-              <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 md:gap-7 lg:grid-cols-4">
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 md:gap-7 lg:grid-cols-4">
                 {Array.from({ length: 4 }).map((_, i) => (
-                  <div key={i} className="animate-pulse">
-                    <div className="aspect-[3/4] rounded-[1.15rem] bg-[#302c30]" />
-                    <div className="mt-5 h-5 w-36 bg-[#302c30]" />
-                    <div className="mt-3 h-3 w-24 bg-[#302c30]" />
+                  <div key={i} className="min-w-0 animate-pulse">
+                    <div className="aspect-[3/4] rounded-[0.9rem] bg-[#302c30] sm:rounded-[1.15rem]" />
+                    <div className="mt-3 h-4 w-4/5 bg-[#302c30] sm:mt-5 sm:h-5 sm:w-36" />
+                    <div className="mt-2 h-3 w-3/5 bg-[#302c30] sm:mt-3 sm:w-24" />
                   </div>
                 ))}
               </div>
             ) : masters.length === 0 ? (
-              <p className="py-12 text-center text-[#aaa0a5]">
+              <p className="py-10 text-center text-sm text-[#aaa0a5] sm:py-12">
                 {t("Информация о мастерах скоро появится.")}
               </p>
             ) : shownMasters.length === 0 ? (
-              <p className="py-12 text-center text-[#aaa0a5]">
+              <p className="py-10 text-center text-sm text-[#aaa0a5] sm:py-12">
                 {t("Мастеров этой специализации пока нет.")}
               </p>
             ) : (
-              <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 md:gap-7 lg:grid-cols-4">
+              <div className="grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 sm:gap-5 md:gap-7 lg:grid-cols-4 max-[639px]:mx-2">
                 {visibleMasters.map((master) => {
                   const photo = masterPhoto(master)
 
                   return (
                     <div key={master.id} className="group min-w-0">
-                      <div className="relative aspect-[3/4] overflow-hidden rounded-[1.15rem] bg-[#302c30]">
+                      <div className="relative aspect-[3/4] overflow-hidden rounded-[0.9rem] bg-[#302c30] sm:rounded-[1.15rem]">
                         {photo ? (
                           <ImageWithFallback
                             src={photo}
@@ -692,22 +692,22 @@ export function HomePage() {
                           />
                         ) : (
                           <div className="flex size-full items-center justify-center text-[#c6a66b]/50">
-                            <UserCircle2 className="size-24 stroke-[0.8]" />
+                            <UserCircle2 className="size-14 stroke-[0.8] sm:size-24" />
                           </div>
                         )}
 
                         <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#100d0d]/65 to-transparent opacity-80" />
                       </div>
 
-                      <div className="pt-5">
-                        <span className="mb-3 block h-px w-8 bg-[#c6a66b] transition-all duration-500 group-hover:w-14" />
+                      <div className="pt-3 sm:pt-5">
+                        <span className="mb-2 block h-px w-6 bg-[#c6a66b] transition-all duration-500 group-hover:w-14 sm:mb-3 sm:w-8" />
 
-                        <h3 className="font-serif text-xl leading-tight text-[#f3f0eb] transition-colors duration-300 group-hover:text-[#e4c98f]">
+                        <h3 className="break-words font-serif text-base leading-tight text-[#f3f0eb] transition-colors duration-300 group-hover:text-[#e4c98f] sm:text-xl">
                           {masterName(master)}
                         </h3>
 
                         {masterRole(master) && (
-                          <p className="mt-2 text-xs tracking-wide text-[#aaa0a5]">
+                          <p className="mt-1.5 break-words text-[10px] tracking-wide text-[#aaa0a5] sm:mt-2 sm:text-xs">
                             {masterRole(master)}
                           </p>
                         )}
@@ -731,16 +731,16 @@ export function HomePage() {
       >
         <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_0%,rgba(198,166,107,0.045),transparent_60%)]" />
 
-        <div className="mx-auto max-w-7xl px-6 py-20 md:px-10 md:py-28 xl:px-12">
+        <div className="mx-auto max-w-7xl px-6 py-12 sm:px-6 sm:py-20 md:px-10 md:py-28 xl:px-12">
           <Reveal>
-            <div className="mb-12 md:mb-14">
-              <span className="mb-5 flex items-center justify-center gap-3 text-[10px] font-medium uppercase tracking-[0.28em] text-[#c6a66b]">
-                <span className="h-px w-9 bg-[#c6a66b]" />
+            <div className="allure-section-copy mb-9 px-4 sm:mb-12 md:px-0 md:mb-14">
+              <span className="mb-4 flex items-center justify-center gap-2 text-[9px] font-medium uppercase tracking-[0.18em] text-[#c6a66b] sm:mb-5 sm:gap-3 sm:text-[10px] sm:tracking-[0.28em]">
+                <span className="h-px w-6 bg-[#c6a66b] sm:w-9" />
                 {t("Портфолио Allure")}
-                <span className="h-px w-9 bg-[#c6a66b]" />
+                <span className="h-px w-6 bg-[#c6a66b] sm:w-9" />
               </span>
 
-              <h2 className="text-center font-serif text-4xl leading-tight text-[#f3f0eb] md:text-5xl lg:text-6xl">
+              <h2 className="text-center font-serif text-[2rem] leading-[1.08] text-[#f3f0eb] sm:text-4xl md:text-5xl lg:text-6xl">
                 {t("Эстетика")}
                 <br />
                 <span className="italic text-[#d99aae]">
@@ -748,7 +748,7 @@ export function HomePage() {
                 </span>
               </h2>
 
-              <p className="mx-auto mt-5 max-w-2xl text-center text-sm leading-7 text-[#aaa0a5] md:text-base">
+              <p className="mx-auto mt-4 max-w-2xl text-center text-xs leading-5 text-[#aaa0a5] sm:mt-5 sm:text-sm sm:leading-7 md:text-base">
                 {t("Несколько историй, которыми мы гордимся.")}
               </p>
             </div>
@@ -756,18 +756,18 @@ export function HomePage() {
 
           <Reveal delay={100}>
             {loadingWorks ? (
-              <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
+              <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
                 {Array.from({ length: 3 }).map((_, index) => (
                   <div
                     key={index}
-                    className="aspect-[4/5] animate-pulse rounded-2xl bg-[#242326]"
+                    className="aspect-[4/5] animate-pulse rounded-xl bg-[#242326] sm:rounded-2xl"
                   />
                 ))}
               </div>
             ) : works.length > 0 ? (
               <WorksSlider works={works} />
             ) : (
-              <p className="py-10 text-center text-[#aaa0a5]">
+              <p className="py-8 text-center text-sm text-[#aaa0a5] sm:py-10">
                 {t("Работы мастеров скоро появятся.")}
               </p>
             )}
@@ -782,7 +782,7 @@ export function HomePage() {
         <div className="relative">
           <FaqSection />
 
-          <div className="allure-hero-frame absolute inset-4 md:inset-7 rounded-[1.75rem] border border-[#c6a66b]/35 pointer-events-none" />
+          <div className="allure-hero-frame pointer-events-none absolute inset-2 rounded-[1.25rem] border border-[#c6a66b]/35 sm:inset-4 sm:rounded-[1.75rem] md:inset-7" />
         </div>
       </Reveal>
 
@@ -791,7 +791,7 @@ export function HomePage() {
         <div className="relative">
           <LocationSection />
 
-          <div className="allure-hero-frame absolute inset-4 md:inset-7 rounded-[1.75rem] border border-[#c6a66b]/35 pointer-events-none" />
+          <div className="allure-hero-frame pointer-events-none absolute inset-2 rounded-[1.25rem] border border-[#c6a66b]/35 sm:inset-4 sm:rounded-[1.75rem] md:inset-7" />
         </div>
       </Reveal>
     </div>

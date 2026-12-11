@@ -53,14 +53,14 @@ export function FaqSection() {
     >
       <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_10%_50%,rgba(198,166,107,0.07),transparent_55%)]" />
 
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-6 py-20 md:grid-cols-[0.8fr_1.2fr] md:gap-16 md:px-10 md:py-28 xl:px-12">
-        <div className="md:sticky md:top-28 md:self-start">
-          <span className="mb-5 flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.28em] text-[#c6a66b]">
-            <span className="h-px w-9 bg-[#c6a66b]" />
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-6 py-12 sm:gap-10 sm:px-6 sm:py-16 md:grid-cols-[0.8fr_1.2fr] md:gap-16 md:px-10 md:py-28 xl:px-12">
+        <div className="min-w-0 px-4 md:px-0 md:sticky md:top-28 md:self-start">
+          <span className="mb-4 flex items-center gap-2.5 text-[9px] font-medium uppercase tracking-[0.22em] text-[#c6a66b] sm:mb-5 sm:gap-3 sm:text-[10px] sm:tracking-[0.28em]">
+            <span className="h-px w-7 bg-[#c6a66b] sm:w-9" />
             {t("Allure Beauty Salon")}
           </span>
 
-          <h2 className="max-w-md font-serif text-4xl leading-[1.08] tracking-tight text-[#f3f0eb] md:text-5xl lg:text-6xl">
+          <h2 className="max-w-md font-serif text-3xl leading-[1.08] tracking-tight text-[#f3f0eb] sm:text-4xl md:text-5xl lg:text-6xl">
             {t("Частые")}
             <br />
             <span className="italic text-[#d99aae]">
@@ -68,19 +68,19 @@ export function FaqSection() {
             </span>
           </h2>
 
-          <p className="mt-7 max-w-sm text-sm leading-7 text-[#aaa0a5] md:text-base">
+          <p className="mt-5 max-w-sm text-[13px] leading-6 text-[#aaa0a5] sm:mt-7 sm:text-sm sm:leading-7 md:text-base">
             {t(
               "Мы собрали ответы на вопросы, которые помогут подготовиться к визиту и чувствовать себя комфортно на каждом этапе.",
             )}
           </p>
 
-          <div className="mt-9 flex items-center gap-3 text-xs tracking-wide text-[#c6a66b]">
+          <div className="mt-7 flex items-center gap-3 text-[11px] tracking-wide text-[#c6a66b] sm:mt-9 sm:text-xs">
             <span className="h-px w-10 bg-[#c6a66b]/60" />
             {t("Забота начинается с деталей")}
           </div>
         </div>
 
-        <div className="border-t border-[#c6a66b]/25">
+        <div className="min-w-0 border-t border-[#c6a66b]/25 px-4 md:px-0">
           {FAQ.map((item, i) => {
             const isOpen = openIndex === i
 
@@ -90,12 +90,13 @@ export function FaqSection() {
                 className="border-b border-[#c6a66b]/20"
               >
                 <button
+                  type="button"
                   onClick={() => toggle(i)}
                   aria-expanded={isOpen}
-                  className="group flex w-full items-center justify-between gap-5 py-6 text-left md:py-7"
+                  className="group flex w-full items-center justify-between gap-3 py-5 text-left sm:gap-5 sm:py-6 md:py-7"
                 >
                   <span
-                    className={`font-serif text-lg leading-snug transition-colors duration-300 md:text-xl ${
+                    className={`min-w-0 font-serif text-base leading-snug transition-colors duration-300 sm:text-lg md:text-xl ${
                       isOpen
                         ? "text-[#e4c98f]"
                         : "text-[#f3f0eb] group-hover:text-[#e4c98f]"
@@ -105,7 +106,7 @@ export function FaqSection() {
                   </span>
 
                   <span
-                    className={`grid size-9 shrink-0 place-items-center rounded-full border transition-all duration-300 ${
+                    className={`grid size-8 shrink-0 place-items-center rounded-full border transition-all duration-300 sm:size-9 ${
                       isOpen
                         ? "rotate-180 border-[#c6a66b] bg-[#c6a66b] text-[#171619]"
                         : "border-[#c6a66b]/35 text-[#c6a66b] group-hover:border-[#c6a66b] group-hover:bg-[#c6a66b]/10"
@@ -123,7 +124,7 @@ export function FaqSection() {
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <p className="max-w-2xl pb-7 pr-10 text-sm leading-7 text-[#aaa0a5] md:text-[15px]">
+                    <p className="max-w-2xl pb-5 text-[13px] leading-6 text-[#aaa0a5] sm:pb-7 sm:pr-10 sm:text-sm sm:leading-7 md:text-[15px]">
                       {t(item.a, { days: MAX_DAYS_AHEAD })}
                     </p>
                   </div>

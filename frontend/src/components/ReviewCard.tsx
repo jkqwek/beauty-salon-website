@@ -59,20 +59,22 @@ export function ReviewCard({
   return (
     <article
       style={{ boxShadow: "none" }}
-      className="flex flex-col rounded-2xl border border-[#c6a66b]/20 bg-[#211f22] p-5 !shadow-none transition-all duration-300 hover:border-[#c6a66b]/40 hover:!shadow-none md:p-7"
+      className="flex min-w-0 flex-col rounded-2xl border border-[#c6a66b]/20 bg-[#211f22] p-5 !shadow-none transition-all duration-300 hover:border-[#c6a66b]/40 hover:!shadow-none sm:p-5 md:p-7"
     >
-      <header className="mb-5 flex flex-wrap items-start gap-3">
-        <div className="rounded-full border border-[#c6a66b]/35 p-0.5">
+      <header className="mb-4 flex min-w-0 flex-wrap items-start gap-2.5 sm:mb-5 sm:gap-3">
+        <div className="shrink-0 rounded-full border border-[#c6a66b]/35 p-0.5">
           <Avatar
             src={r.author_avatar}
             name={r.author}
-            className="size-11 text-sm"
+            className="size-10 text-xs sm:size-11 sm:text-sm"
           />
         </div>
 
         <div className="min-w-0 flex-1">
-          <p className="font-medium text-[#f3f0eb]">{r.author}</p>
-          <p className="mt-1 text-xs leading-5 text-[#aaa0a5]">
+          <p className="break-words text-sm font-medium text-[#f3f0eb] sm:text-base">
+            {r.author}
+          </p>
+          <p className="mt-1 break-words text-[10px] leading-4 text-[#aaa0a5] sm:text-xs sm:leading-5">
             {formatDate(r.created_at.slice(0, 10))}
             {" · "}
             {t(r.service_name)}
@@ -81,13 +83,13 @@ export function ReviewCard({
           </p>
         </div>
 
-        <div className="rounded-full border border-[#c6a66b]/25 bg-[#171619] px-3 py-1.5">
+        <div className="shrink-0 rounded-full border border-[#c6a66b]/25 bg-[#171619] px-2 py-1 sm:px-3 sm:py-1.5">
           <StarRating value={r.rating} />
         </div>
       </header>
 
       <p
-        className={`whitespace-pre-line text-sm leading-7 text-[#ded7d9] ${
+        className={`min-w-0 break-words whitespace-pre-line text-[13px] leading-6 text-[#ded7d9] sm:text-sm sm:leading-7 ${
           compact ? "line-clamp-4" : ""
         }`}
       >
@@ -95,14 +97,14 @@ export function ReviewCard({
       </p>
 
       {r.photos.length > 0 && (
-        <div className="mt-5 flex flex-wrap gap-3">
+        <div className="mt-4 flex flex-wrap gap-2.5 sm:mt-5 sm:gap-3">
           {r.photos.map((p) => (
             <button
               key={p.id}
               onClick={() => setOpened(p.url)}
               aria-label={t("Открыть фото")}
               className={`${
-                compact ? "size-16" : "size-20"
+                compact ? "size-14 sm:size-16" : "size-16 sm:size-20"
               } cursor-zoom-in overflow-hidden rounded-xl border border-[#c6a66b]/20 transition-all duration-300 hover:border-[#c6a66b]`}
             >
               <img
@@ -117,12 +119,12 @@ export function ReviewCard({
       )}
 
       {r.reply && !compact && (
-        <div className="mt-6 border-l-2 border-[#c6a66b]/60 bg-[#171619]/60 py-3 pl-4 pr-3">
-          <p className="mb-2 text-xs font-medium uppercase tracking-[0.16em] text-[#c6a66b]">
+        <div className="mt-5 min-w-0 border-l-2 border-[#c6a66b]/60 bg-[#171619]/60 py-3 pl-4 pr-3 sm:mt-6">
+          <p className="mb-2 text-[10px] font-medium uppercase tracking-[0.16em] text-[#c6a66b] sm:text-xs">
             {t("Ответ салона")}
           </p>
 
-          <p className="whitespace-pre-line text-sm leading-6 text-[#aaa0a5]">
+          <p className="break-words whitespace-pre-line text-[13px] leading-6 text-[#aaa0a5] sm:text-sm">
             {r.reply}
           </p>
         </div>
